@@ -1,0 +1,22 @@
+{
+  "name": "rabatt-innhenting",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hent": "tsx src/hent.ts",
+    "test": "vitest run && python3 posisjoner/test_posisjoner.py",
+    "typecheck": "tsc --noEmit",
+    "posisjoner": "python3 posisjoner/posisjoner.py"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

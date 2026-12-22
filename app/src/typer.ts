@@ -1,0 +1,48 @@
+// Formatet på filene i data/. Kilden er innhenting/src/typer.ts; hold de to like.
+
+export type Programtype = 'fagforening' | 'kredittkort' | 'medlemskap' | 'kundeklubb';
+export type Program = { id: string; navn: string; type: Programtype; url: string };
+
+export type Verdi = {
+  enhet: 'prosent' | 'kroner' | 'øre/liter' | 'øre/kWh';
+  tall: number;
+  opptil: boolean;
+  /** Sant når verdien gis som bonus til senere kjøp, ikke som avslag i prisen. */
+  bonus: boolean;
+};
+
+export type Rabatt = {
+  id: string;
+  programId: string;
+  butikkId: string | null;
+  tittel: string;
+  beskrivelse: string;
+  verdi: Verdi | null;
+  url: string;
+  førstSett: string;
+  sistEndret: string;
+};
+
+export type Endring = {
+  dato: string;
+  type: 'ny' | 'endret' | 'fjernet';
+  rabattId: string;
+  programId: string;
+  tittel: string;
+  før: string | null;
+  etter: string | null;
+};
+
+export type Rabattfil = {
+  oppdatert: string;
+  programmer: Program[];
+  kilder: { programId: string; sistHentet: string | null; feil: string | null }[];
+  rabatter: Rabatt[];
+  endringer: Endring[];
+};
+
+export type Butikk = { id: string; navn: string };
+export type Punkt = [bredde: number, lengde: number];
+export type Posisjoner = Record<string, Punkt[]>;
+
+export type Data = { rabatter: Rabattfil; butikker: Butikk[]; posisjoner: Posisjoner };

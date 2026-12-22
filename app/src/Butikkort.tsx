@@ -1,0 +1,60 @@
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import type { Gruppe } from './logikk/naerhet';
+import { visAvstand, visVerdi } from './logikk/visning';
+import { useFarger } from './tema';
+import type { Program } from './typer';
+
+const VED_BUTIKKEN_M = 150;
+
+type Props = { gruppe: Gruppe; programmer: Map<string, Program> };
+
+export function Butikkort({ gruppe, programmer }: Props) {
+  const f = useFarger();
+  const ved = gruppe.avstand !== null && gruppe.avstand <= VED_BUTIKKEN_M;
+  return (
+    <View style={[stil.kort, { backgroundColor: f.flate, borderColor: ved ? f.aksent : f.strek }, ved && stil.ved]}>
+      <View style={stil.topp}>
+        <Text accessibilityRole="header" style={[stil.navn, { color: f.tekst }]}>
+          {gruppe.navn}
+        </Text>
+        {gruppe.avstand !== null && (
+          <Text style={[stil.avstand, { color: ved ? f.aksent : f.dempet }]}>
+            {ved ? 'Du er her' : visAvstand(gruppe.avstand)}
+          </Text>
+        )}
+      </View>
+      {gruppe.rabatter.map((rabatt) => (
+        <Pressable
+          key={rabatt.id}
+          accessibilityRole="link"
+          accessibilityHint="Åpner vilkårene hos kilden"
+          onPress={() => void Linking.openURL(rabatt.url)}
+          style={({ pressed }) => [stil.rabatt, { borderColor: f.strek, opacity: pressed ? 0.6 : 1 }]}
+        >
+          <View style={stil.linje}>
+            <Text style={[stil.program, { color: f.dempet }]}>{programmer.get(rabatt.programId)?.navn}</Text>
+            {rabatt.verdi && (
+              <Text style={[stil.verdi, { backgroundColor: f.aksentFlate, color: f.aksent }]}>
+                {visVerdi(rabatt.verdi)}
+              </Text>
+            )}
+          </View>
+          <Text style={[stil.tekst, { color: f.tekst }]}>{rabatt.beskrivelse || rabatt.tittel}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+const stil = StyleSheet.create({
+  kort: { borderRadius: 16, borderWidth: 1, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 },
+  ved: { borderWidth: 2 },
+  topp: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, marginBottom: 10 },
+  navn: { flexShrink: 1, fontSize: 19, fontWeight: '700' },
+  avstand: { fontSize: 15, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  rabatt: { borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: 12, gap: 6 },
+  linje: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  program: { flexShrink: 1, fontSize: 14, fontWeight: '600' },
+  verdi: { borderRadius: 8, overflow: 'hidden', paddingHorizontal: 9, paddingVertical: 3, fontSize: 15, fontWeight: '700' },
+  tekst: { fontSize: 15, lineHeight: 21 },
+});

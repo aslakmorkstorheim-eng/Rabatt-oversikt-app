@@ -1,0 +1,98 @@
+import { createHash } from 'node:crypto';
+import { finnButikk } from './kobling.ts';
+import type { Butikk, Endring, Program, Rabatt, Rabattfil, RåRabatt } from './typer.ts';
+import { visVerdi } from './verdi.ts';
+
+const BEHOLD_ENDRINGER_DAGER = 90;
+
+export type Kilderesultat = { program: Program } & (
+  | { ok: true; rabatter: RåRabatt[] }
+  | { ok: false; feil: string }
+);
+
+export const rabattId = (programId: string, url: string) =>
+  `${programId}-${createHash('sha256').update(url).digest('hex').slice(0, 10)}`;
+
+const oppsummer = (r: Pick<Rabatt, 'verdi' | 'beskrivelse'>) => visVerdi(r.verdi) ?? r.beskrivelse;
+
+/**
+ * Slår dagens innhenting sammen med forrige fil. En kilde som feiler, eller som plutselig
+ * mangler over halvparten av rabattene, beholder gårsdagens data og merkes med feil. Ellers
+ * ville en omlagt nettside sett ut som om alle rabattene var borte.
+ */
+export function sammenstill(
+  forrige: Rabattfil | null,
+  resultater: Kilderesultat[],
+  butikker: Butikk[],
+  nå: Date,
+): Rabattfil {
+  const dato = nå.toISOString().slice(0, 10);
+  const rabatter: Rabatt[] = [];
+  const nye: Endring[] = [];
+  const kilder: Rabattfil['kilder'] = [];
+
+  for (const resultat of resultater) {
+    const { program } = resultat;
+    const gamle = (forrige?.rabatter ?? []).filter((r) => r.programId === program.id);
+    const unike = resultat.ok ? [...new Map(resultat.rabatter.map((r) => [r.url, r])).values()] : [];
+
+    let feil = resultat.ok ? null : resultat.feil;
+    if (!feil && unike.length === 0) feil = 'Fant ingen rabatter';
+    if (!feil && gamle.length >= 4 && unike.length < gamle.length / 2) {
+      feil = `Fant bare ${unike.length} rabatter, mot ${gamle.length} sist`;
+    }
+    if (feil) {
+      const sistHentet = forrige?.kilder.find((k) => k.programId === program.id)?.sistHentet ?? null;
+      kilder.push({ programId: program.id, sistHentet, feil });
+      rabatter.push(...gamle);
+      continue;
+    }
+    kilder.push({ programId: program.id, sistHentet: nå.toISOString(), feil: null });
+
+    const gamlePerId = new Map(gamle.map((r) => [r.id, r]));
+    for (const rå of unike) {
+      const id = rabattId(program.id, rå.url);
+      const gammel = gamlePerId.get(id);
+      gamlePerId.delete(id);
+      const endret =
+        !!gammel &&
+        (gammel.beskrivelse !== rå.beskrivelse || JSON.stringify(gammel.verdi) !== JSON.stringify(rå.verdi));
+      const rabatt: Rabatt = {
+        id,
+        programId: program.id,
+        butikkId: finnButikk(rå, butikker),
+        ...rå,
+        førstSett: gammel?.førstSett ?? dato,
+        sistEndret: gammel && !endret ? gammel.sistEndret : dato,
+      };
+      rabatter.push(rabatt);
+      const felles = { dato, rabattId: id, programId: program.id, tittel: rå.tittel };
+      if (endret) {
+        nye.push({ ...felles, type: 'endret', før: oppsummer(gammel), etter: oppsummer(rabatt) });
+      } else if (!gammel && gamle.length > 0) {
+        // Første gang en kilde hentes er alt nytt. Det er ikke en endring å melde fra om.
+        nye.push({ ...felles, type: 'ny', før: null, etter: oppsummer(rabatt) });
+      }
+    }
+    for (const borte of gamlePerId.values()) {
+      nye.push({
+        dato,
+        type: 'fjernet',
+        rabattId: borte.id,
+        programId: program.id,
+        tittel: borte.tittel,
+        før: oppsummer(borte),
+        etter: null,
+      });
+    }
+  }
+
+  const grense = new Date(nå.getTime() - BEHOLD_ENDRINGER_DAGER * 86_400_000).toISOString().slice(0, 10);
+  return {
+    oppdatert: nå.toISOString(),
+    programmer: resultater.map((r) => r.program),
+    kilder,
+    rabatter,
+    endringer: [...nye, ...(forrige?.endringer ?? []).filter((e) => e.dato >= grense)],
+  };
+}
