@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import { lesStort, skrivStort, slett } from './lager';
+import { lesStort, skrivStort, slett } from './storlager';
 import type { Butikk, Data, Datafil, Posisjoner, Rabattfil } from './typer';
 
 const URL_BASE =

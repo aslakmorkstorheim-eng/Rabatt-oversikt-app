@@ -3,6 +3,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useFarger, useMørk } from '../tema';
 import { Tilstandsgiver } from '../tilstand';
 
+/** Åpnes en side direkte, ligger fanene under, så det går an å gå tilbake. */
+export const unstable_settings = { anchor: '(faner)' };
+
 export default function Oppsett() {
   const f = useFarger();
   const grunn = useMørk() ? DarkTheme : DefaultTheme;

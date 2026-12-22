@@ -14,13 +14,24 @@ nærmest deg først. Står du ved Vianor, ligger Vianor øverst. Rabattene kan o
 Rabattene oppdateres av seg selv hver dag, og nye versjoner av appen hentes når du åpner den. En sjelden gang ber appen
 deg laste den ned på nytt. Da installeres den fra samme lenke, oppå den gamle.
 
+## Bruke appen på iPhone
+
+Apple lar ikke apper installeres fra en fil. På iPhone brukes derfor nettversjonen, som legges på Hjem-skjermen og åpnes som en app:
+
+1. Åpne [aslakmorkstorheim-eng.github.io/Rabatt-oversikt-app](https://aslakmorkstorheim-eng.github.io/Rabatt-oversikt-app/) i Safari.
+2. Trykk på Del (på nyere iPhoner under de tre prikkene), og velg «Legg til på Hjem-skjermen».
+3. Åpne appen fra Hjem-skjermen før du velger kort og medlemskap. Det som velges i Safari, blir ikke med over.
+
+Den viser det samme som Android-appen og kan åpnes uten nett, men kan ikke varsle når du går forbi en butikk. Det får bare apper
+fra App Store lov til. Lenken deles fra «Del appen med andre» under «Mine fordeler».
+
 ## Slik henger det sammen
 
 | Mappe | Innhold |
 | --- | --- |
 | `innhenting/` | Henter rabattene fra kildene, finner endringer og skriver til `data/` |
 | `data/` | Rabatter, butikker og butikkposisjoner. Appen laster ned filene herfra |
-| `app/` | Mobilappen (Expo, iOS og Android) |
+| `app/` | Mobilappen (Expo) for Android, og nettversjonen for iPhone |
 
 GitHub Actions kjører innhentingen hver natt (`.github/workflows/daglig-innhenting.yml`) og lagrer
 resultatet på `main`. Det koster ingenting og krever ingen server. Posisjonen til brukeren blir på
@@ -136,6 +147,10 @@ Samme jobb legger ut en oppdatering som installerte apper henter når de åpnes 
 ikke hodet `expo-protocol-version`, og derfor er `expo-updates` endret i `app/patches/` til å klare seg uten. Endres
 Android-delen, for eksempel med en ny Expo-pakke eller tillatelse, får appen en ny `runtimeVersion`. Da passer ikke
 oppdateringen til installerte apper, og «Rabatter» ber brukeren laste ned appen på nytt.
+
+`.github/workflows/nett.yml` bygger nettversjonen, prøver den i motoren til Safari (`app/test/iphone.mjs`) og legger den ut på
+GitHub Pages fra `main`. Pages må være slått på under Settings → Pages, med «GitHub Actions» som kilde.
+`app/skript/lag-nettsted.mjs` lager filen som gjør at appen kan åpnes uten nett.
 
 Varsler i bakgrunnen virker ikke i Expo Go. Under utvikling trengs en egen utviklingsversjon på telefonen:
 

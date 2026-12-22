@@ -1,8 +1,8 @@
 import * as Location from 'expo-location';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { hentData, lesLagretData } from './data';
-import { lagreMine, lesMine } from './lager';
+import { lagreMine, lagrePosisjonPå, lesMine, lesPosisjonPå } from './lager';
 import { mineProgrammer } from './logikk/kort';
 import { avstandMeter } from './logikk/naerhet';
 import type { Data, Punkt } from './typer';
@@ -86,6 +86,12 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     return pågår.current;
   }, []);
 
+  const slåPåPosisjon = useCallback(async () => {
+    const { granted } = await Location.requestForegroundPermissionsAsync();
+    settPosisjonsstatus(granted ? 'på' : 'nektet');
+    if (Platform.OS === 'web') await lagrePosisjonPå(granted);
+  }, []);
+
   useEffect(() => {
     void (async () => {
       const [lagret, ider] = await Promise.all([lesLagretData(), lesMine()]);
@@ -97,17 +103,20 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
       settKlar(true);
       await oppdater();
     })();
-    void Location.getForegroundPermissionsAsync().then((tillatelse) => {
+    void (async () => {
+      const tillatelse = await Location.getForegroundPermissionsAsync();
       if (tillatelse.granted) settPosisjonsstatus('på');
       else if (!tillatelse.canAskAgain) settPosisjonsstatus('nektet');
-    });
+      // Safari svarer alltid at tillatelsen ikke er gitt. Da må det spørres på nytt.
+      else if (Platform.OS === 'web' && (await lesPosisjonPå())) await slåPåPosisjon();
+    })();
     // Appen kan ligge åpen i dagevis. Se etter nye rabatter når brukeren kommer tilbake til den.
     const lytter = AppState.addEventListener('change', (status) => {
       // Android melder fra også ved oppstart. Da er ikke de lagrede rabattene lest ennå, og alt ville blitt lastet ned.
       if (status === 'active' && lest.current && Date.now() - sistHentet.current > HENT_IGJEN_MS) void oppdater();
     });
     return () => lytter.remove();
-  }, [oppdater]);
+  }, [oppdater, slåPåPosisjon]);
 
   // Uten lagrede rabatter er appen tom. Prøv igjen til telefonen får nett.
   useEffect(() => {
@@ -115,11 +124,6 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     const klokke = setTimeout(() => void oppdater(), 5000);
     return () => clearTimeout(klokke);
   }, [data, henter, hentingFeilet, oppdater]);
-
-  const slåPåPosisjon = useCallback(async () => {
-    const tillatelse = await Location.requestForegroundPermissionsAsync();
-    settPosisjonsstatus(tillatelse.granted ? 'på' : 'nektet');
-  }, []);
 
   useEffect(() => {
     if (posisjonsstatus !== 'på') return;

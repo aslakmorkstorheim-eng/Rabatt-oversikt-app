@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rabattoversikt</title>
+    <meta name="description" content="Rabattene du har gjennom fagforening, foreninger, kundeklubber og kort, med de nærmeste butikkene først." />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A211D" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Rabatter" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/ikon-180.png" />
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      /* Appen ruller listene selv. */
+      body {
+        overflow: hidden;
+        background: #f4f5f2;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0f1411;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>Appen trenger JavaScript. Slå det på i innstillingene til nettleseren.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
