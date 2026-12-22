@@ -113,6 +113,13 @@ Innhentingen følger robots.txt og venter ett sekund mellom hver side på samme 
 **Ny butikk:** legg den til i `data/butikker.json`, og kjør `npm run posisjoner` og `npm run hent`. Er navnet også
 et vanlig ord, som SPAR, settes `vanligOrd`. Da kobles butikken bare til rabatter der kilden oppgir den.
 
+### Vurderingen
+
+Med «Vis vurdering» under «Mine fordeler» får hvert valg poeng fra 1 til 100. For hver kjede teller den høyeste rabatten,
+vektet med antall butikker kjeden har i Norge (`data/posisjoner.json`). Det beste valget får 100, og de andre måles mot det.
+Satser over 30 % teller som 30 %, «opptil» teller halvt, og en lokal avtale teller som én butikk. Rabatter uten oppgitt sats,
+kronebeløp og butikker som ikke står i `data/butikker.json`, teller ikke. Utregningen ligger i `app/src/logikk/vurdering.ts`.
+
 ### Hvor sikre er tallene?
 
 - Tallene leses ut av teksten på kildens side. Er teksten uklar, vises den uten tall. Har siden flere

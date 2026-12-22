@@ -3,6 +3,7 @@ import { fordel, VIS_VERDIER, type Rad } from '../src/logikk/fordeling';
 import { finnGrupper, finnKort, lagStatus, mineProgrammer, VIS_FØRST } from '../src/logikk/kort';
 import { avstandMeter, butikkerInnen, grupper, mineButikker, sorteringsnøkkel } from '../src/logikk/naerhet';
 import { FLYTTET, MAKS_OMRÅDER, velgOmråder } from '../src/logikk/regioner';
+import { lagVurderinger } from '../src/logikk/vurdering';
 import { listeOpp, visAvstand, visDato, visTittel, visVerdi } from '../src/logikk/visning';
 import type { Data, Kort, Punkt, Rabatt } from '../src/typer';
 
@@ -220,4 +221,30 @@ test('forteller hvor mange rabatter et valg gir', () => {
     '4 rabatter, sist oppdatert 1. jan.',
     'Rabattene er ikke hentet ennå',
   ]);
+});
+
+test('vurderer kortene etter rabattene hos de mest utbredte kjedene', () => {
+  const kort = (id: string, programmer: string[]): Kort => ({ id, navn: id, type: 'medlemskap', programmer, alias: [] });
+  const vurder = (rabatter: Rabatt[], valg: Kort[]) =>
+    lagVurderinger({
+      ...data,
+      butikker: [{ id: 'stor', navn: 'Stor' }, { id: 'liten', navn: 'Liten' }],
+      posisjoner: { stor: Array(100).fill(OSLO), liten: [OSLO] },
+      rabatter: { ...data.rabatter, kort: valg, rabatter },
+    });
+  const alle = ['a', 'b', 'c', 'd'].map((id) => kort(id, [id]));
+
+  const v = vurder([rabatt('1', 'a', ['stor'], 20), rabatt('2', 'b', ['liten'], 20), rabatt('3', 'c', ['stor'], 5), rabatt('4', 'd', ['stor'], null)], alle);
+  expect(v.get('a')).toEqual({ poeng: 100, mest: ['Stor'] });
+  expect(v.get('c')!.poeng).toBe(50);
+  expect(v.get('b')!.poeng).toBe(10);
+  // Uten oppgitt sats er det ingenting å vurdere.
+  expect(v.has('d')).toBe(false);
+
+  const opptil = rabatt('2', 'b', ['stor'], 20);
+  opptil.verdi!.opptil = true;
+  const lokal = { ...rabatt('3', 'c', ['stor'], 20), tittel: 'Stor Narvik' };
+  const w = vurder([rabatt('1', 'a', ['stor'], 20), rabatt('5', 'a', ['stor'], 10), opptil, lokal], alle);
+  expect([w.get('a')!.poeng, w.get('b')!.poeng, w.get('c')!.poeng]).toEqual([100, 71, 10]);
+  expect(vurder([], alle).size).toBe(0);
 });

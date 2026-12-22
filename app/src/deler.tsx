@@ -38,21 +38,39 @@ export function Boks({ children }: { children: ReactNode }) {
   return <View style={[stil.boks, { backgroundColor: f.flate, borderColor: f.strek }]}>{children}</View>;
 }
 
-type Brytervalg = { navn: string; tekst?: string; på: boolean; endre: (på: boolean) => void; åpne?: () => void };
+type Brytervalg = {
+  navn: string;
+  tekst?: string;
+  /** Vurderingen fra 1 til 100. Vises ved siden av navnet. */
+  poeng?: number;
+  på: boolean;
+  endre: (på: boolean) => void;
+  åpne?: () => void;
+};
 
 /** Et navn med en bryter. Med `åpne` kan også teksten trykkes på, og fører til en egen side. */
-export function Bryter({ navn, tekst, på, endre, åpne }: Brytervalg) {
+export function Bryter({ navn, tekst, poeng, på, endre, åpne }: Brytervalg) {
   const f = useFarger();
   return (
     <View style={stil.rad}>
       <Pressable
         disabled={!åpne}
         accessibilityRole={åpne ? 'link' : undefined}
-        accessibilityLabel={åpne && `Se fordelene med ${navn}, ${tekst}`}
+        accessibilityLabel={åpne && `Se fordelene med ${navn}, ${tekst}${poeng ? `, vurdering ${poeng} av 100` : ''}`}
         onPress={åpne}
         style={({ pressed }) => [stil.radtekst, { opacity: pressed ? 0.6 : 1 }]}
       >
-        <Text style={[stil.radnavn, { color: f.tekst }]}>{navn}</Text>
+        <View style={stil.navnelinje}>
+          <Text style={[stil.radnavn, { color: f.tekst }]}>{navn}</Text>
+          {poeng !== undefined && (
+            <Text
+              accessibilityLabel={`Vurdering ${poeng} av 100`}
+              style={[stil.poeng, poeng >= 50 ? { backgroundColor: f.aksentFlate, color: f.aksent } : { backgroundColor: f.strek, color: f.tekst }]}
+            >
+              {poeng}/100
+            </Text>
+          )}
+        </View>
         {tekst && <Text style={[stil.liten, { color: åpne ? f.aksent : f.dempet }]}>{åpne ? `${tekst}  ›` : tekst}</Text>}
       </Pressable>
       <Switch accessibilityLabel={navn} value={på} onValueChange={endre} trackColor={{ true: f.aksent, false: f.strek }} />
@@ -108,7 +126,9 @@ const stil = StyleSheet.create({
   boks: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 4 },
   rad: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60 },
   radtekst: { flex: 1, gap: 2, minHeight: 60, justifyContent: 'center', paddingVertical: 8 },
-  radnavn: { fontSize: 16, fontWeight: '600' },
+  navnelinje: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  radnavn: { flexShrink: 1, fontSize: 16, fontWeight: '600' },
+  poeng: { flexShrink: 0, borderRadius: 7, overflow: 'hidden', paddingHorizontal: 7, paddingVertical: 2, fontSize: 13, fontWeight: '700', fontVariant: ['tabular-nums'] },
   liten: { fontSize: 14 },
   velger: { flexDirection: 'row', borderRadius: 12, padding: 3, gap: 3 },
   velgerknapp: { flex: 1, minHeight: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
