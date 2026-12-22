@@ -5,7 +5,10 @@ import { hentData, lesLagretData } from './data';
 import { lagreMine, lesMine } from './lager';
 import { mineProgrammer } from './logikk/kort';
 import { avstandMeter } from './logikk/naerhet';
+import { merk, mål } from './maal';
 import type { Data, Punkt } from './typer';
+
+let målt = false;
 import { oppdaterOvervåking } from './varsler';
 
 /** Rabattene endres én gang i døgnet, så det holder å se etter nye en gang i blant. */
@@ -72,6 +75,9 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
       sistHentet.current = Date.now();
       settData(sisteData.current);
       settHentingFeilet(false);
+      merk('hentet og klar');
+      if (!målt) setTimeout(() => void mål(sisteData.current!), 4000);
+      målt = true;
     } catch (feil) {
       console.warn('Henting feilet:', feil);
       settHentingFeilet(true);
@@ -88,6 +94,7 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
       sisteValgte.current = new Set(ider);
       settValgte(sisteValgte.current);
       settKlar(true);
+      merk('lagrede data lest');
       await oppdater();
     })();
     void Location.getForegroundPermissionsAsync().then((tillatelse) => {
