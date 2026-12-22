@@ -5,10 +5,7 @@ import { hentData, lesLagretData } from './data';
 import { lagreMine, lesMine } from './lager';
 import { mineProgrammer } from './logikk/kort';
 import { avstandMeter } from './logikk/naerhet';
-import { merk, mål } from './maal';
 import type { Data, Punkt } from './typer';
-
-let målt = false;
 import { oppdaterOvervåking } from './varsler';
 
 /** Rabattene endres én gang i døgnet, så det holder å se etter nye en gang i blant. */
@@ -67,34 +64,37 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
 
   const sisteData = useRef<Data | null>(null);
   const sistHentet = useRef(0);
+  const lest = useRef(false);
 
-  const oppdater = useCallback(async () => {
-    settHenter(true);
-    try {
-      sisteData.current = await hentData(sisteData.current);
-      sistHentet.current = Date.now();
-      settData(sisteData.current);
-      settHentingFeilet(false);
-      merk('hentet og klar');
-      if (!målt) setTimeout(() => void mål(sisteData.current!), 4000);
-      målt = true;
-    } catch (feil) {
-      console.warn('Henting feilet:', feil);
-      settHentingFeilet(true);
-    } finally {
-      settHenter(false);
-    }
+  const pågår = useRef<Promise<void> | null>(null);
+  const oppdater = useCallback(() => {
+    pågår.current ??= (async () => {
+      settHenter(true);
+      try {
+        sisteData.current = await hentData(sisteData.current);
+        sistHentet.current = Date.now();
+        settData(sisteData.current);
+        settHentingFeilet(false);
+      } catch (feil) {
+        console.warn('Henting feilet:', feil);
+        settHentingFeilet(true);
+      } finally {
+        pågår.current = null;
+        settHenter(false);
+      }
+    })();
+    return pågår.current;
   }, []);
 
   useEffect(() => {
     void (async () => {
       const [lagret, ider] = await Promise.all([lesLagretData(), lesMine()]);
+      lest.current = true;
       sisteData.current ??= lagret;
       settData(sisteData.current);
       sisteValgte.current = new Set(ider);
       settValgte(sisteValgte.current);
       settKlar(true);
-      merk('lagrede data lest');
       await oppdater();
     })();
     void Location.getForegroundPermissionsAsync().then((tillatelse) => {
@@ -103,7 +103,8 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     });
     // Appen kan ligge åpen i dagevis. Se etter nye rabatter når brukeren kommer tilbake til den.
     const lytter = AppState.addEventListener('change', (status) => {
-      if (status === 'active' && Date.now() - sistHentet.current > HENT_IGJEN_MS) void oppdater();
+      // Android melder fra også ved oppstart. Da er ikke de lagrede rabattene lest ennå, og alt ville blitt lastet ned.
+      if (status === 'active' && lest.current && Date.now() - sistHentet.current > HENT_IGJEN_MS) void oppdater();
     });
     return () => lytter.remove();
   }, [oppdater]);

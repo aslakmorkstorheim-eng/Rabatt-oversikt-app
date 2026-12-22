@@ -109,15 +109,6 @@ skall('cmd', 'statusbar', 'expand-notifications');
 await vent(1500);
 bilde('7-varsel');
 
-// MIDLERTIDIG: måler oppstart og beregninger.
-for (let i = 0; i < 3; i++) {
-  skall('am', 'force-stop', APP);
-  skall('logcat', '-c');
-  console.log(skall('am', 'start', '-W', '-n', `${APP}/.MainActivity`));
-  await vent(30_000);
-  console.log(skall('logcat', '-d', '-v', 'time').split('\n').filter((l) => /MAALT|Displayed no.rab|START u0.*rabatt|Running "main/.test(l)).join('\n'));
-}
-
 const oppdatering = process.argv[3];
 if (oppdatering) {
   skall('cmd', 'statusbar', 'collapse');
