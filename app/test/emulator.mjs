@@ -25,6 +25,15 @@ function skjerm() {
   });
 }
 
+/** Meldinger som kom før de ble slått av, blir liggende. En feil i appen selv skal derimot stoppe prøven. */
+function lukkMelding() {
+  const alt = skjerm();
+  const melding = alt.find((n) => /isn.t responding$/.test(n.tekst) && !n.tekst.startsWith('Rabattoversikt'));
+  if (!melding) return;
+  console.log(`lukker: ${melding.tekst}`);
+  trykk(alt.find((n) => n.tekst === 'Wait'));
+}
+
 async function til(hva, sjekk, sekunder = 40) {
   for (const slutt = Date.now() + sekunder * 1000; Date.now() < slutt; await vent(1500)) {
     try {
@@ -33,6 +42,7 @@ async function til(hva, sjekk, sekunder = 40) {
         console.log(`ok: ${hva}`);
         return svar;
       }
+      lukkMelding();
     } catch {
       // Skjermen kan ikke leses midt i en overgang. Prøv igjen.
     }
@@ -49,13 +59,13 @@ const åpne = (side) => skall('am', 'start', '-W', '-a', 'android.intent.action.
 const gåTil = ([bredde, lengde]) => adb('emu', 'geo', 'fix', String(lengde), String(bredde));
 const varsler = () => [...skall('dumpsys', 'notification', '--noredact').matchAll(/android\.title=String \((Du har rabatt[^\n]*)\)/g)].map((t) => t[1]);
 
+// Emulatoren er treg rett etter oppstart, og meldinger om det legger seg over appen.
+skall('settings', 'put', 'global', 'hide_error_dialogs', '1');
 adb('install', '-r', process.argv[2]);
 for (const lov of ['ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'ACCESS_BACKGROUND_LOCATION', 'POST_NOTIFICATIONS']) {
   skall('pm', 'grant', APP, `android.permission.${lov}`);
 }
 gåTil(VED_KIWI);
-// Emulatoren er treg rett etter oppstart, og meldinger om det legger seg over appen.
-skall('settings', 'put', 'global', 'hide_error_dialogs', '1');
 
 åpne('mine');
 // Emulatoren mangler ofte nett det første minuttet. Appen skal da prøve igjen av seg selv.
