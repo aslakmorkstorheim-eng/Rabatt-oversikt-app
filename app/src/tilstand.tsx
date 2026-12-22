@@ -53,7 +53,8 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     try {
       settData(await hentData());
       settHentingFeilet(false);
-    } catch {
+    } catch (feil) {
+      console.warn('Henting feilet:', feil);
       settHentingFeilet(true);
     } finally {
       settHenter(false);
@@ -80,6 +81,13 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     return () => lytter.remove();
   }, [oppdater]);
 
+  // Uten lagrede rabatter er appen tom. Prøv igjen til telefonen får nett.
+  useEffect(() => {
+    if (data || henter || !hentingFeilet) return;
+    const klokke = setTimeout(() => void oppdater(), 5000);
+    return () => clearTimeout(klokke);
+  }, [data, henter, hentingFeilet, oppdater]);
+
   const slåPåPosisjon = useCallback(async () => {
     const tillatelse = await Location.requestForegroundPermissionsAsync();
     settPosisjonsstatus(tillatelse.granted ? 'på' : 'nektet');
@@ -95,7 +103,8 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
         const sist = await Location.getLastKnownPositionAsync();
         if (sist && !avsluttet) flytt(sist);
         const nytt = await Location.watchPositionAsync(
-          { accuracy: Location.Accuracy.Balanced, distanceInterval: 25 },
+          // Balanced treffer på rundt 100 meter. Det er for grovt til å skille butikker i samme gate.
+          { accuracy: Location.Accuracy.High, distanceInterval: 25 },
           flytt,
         );
         if (avsluttet) nytt.remove();

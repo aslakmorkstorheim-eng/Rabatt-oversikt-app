@@ -106,3 +106,6 @@ Appen henter data fra `main` på GitHub. Sett `EXPO_PUBLIC_DATA_URL` for å bruk
 Telefonen overvåker de 19 nærmeste stedene der du har rabatt, siden iOS tillater 20 områder per app. Det
 siste området ligger rundt deg selv. Når du går ut av det, velges de nærmeste stedene på nytt. Hver butikk
 varsles høyst én gang i døgnet.
+
+Emulatorprøven dekker varsler med appen åpen. Varsler med appen i bakgrunnen må prøves på en ekte telefon, fordi
+emulatoren ikke har posisjon fra mobilmaster og wifi.
