@@ -81,6 +81,13 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     return () => lytter.remove();
   }, [oppdater]);
 
+  // Uten lagrede rabatter er appen tom. Prøv igjen til telefonen får nett.
+  useEffect(() => {
+    if (data || henter || !hentingFeilet) return;
+    const klokke = setTimeout(() => void oppdater(), 5000);
+    return () => clearTimeout(klokke);
+  }, [data, henter, hentingFeilet, oppdater]);
+
   const slåPåPosisjon = useCallback(async () => {
     const tillatelse = await Location.requestForegroundPermissionsAsync();
     settPosisjonsstatus(tillatelse.granted ? 'på' : 'nektet');

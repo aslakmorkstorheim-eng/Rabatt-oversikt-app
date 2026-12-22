@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
       - run: gh run download 51048211443 -n apk -R ${{ github.repository }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -18,17 +19,8 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           cat > d.sh <<'S'
-          adb shell ping -c 2 -W 3 raw.githubusercontent.com
-          adb shell dumpsys connectivity | grep -E "NetworkAgentInfo|VALIDATED" | head -8 | cut -c1-400
-          adb install -r rabattoversikt.apk
-          vis() { adb exec-out uiautomator dump /dev/tty | grep -o 'text="[^"]\+"' | head -12 | tr '\n' ' '; echo; }
-          for r in 1 2 3; do
-            echo "== runde $r"; adb logcat -c; adb shell am force-stop no.rabattoversikt.app
-            adb shell am start -W -a android.intent.action.VIEW -d rabattoversikt:///mine no.rabattoversikt.app
-            sleep 25; vis
-            adb logcat -d --pid=$(adb shell pidof no.rabattoversikt.app) | grep -v -E "GraphicsEnv|nativeloader" | tail -70 | cut -c1-300
-          done
-          adb shell ping -c 2 -W 3 raw.githubusercontent.com
+          until adb shell ping -c 1 -W 3 raw.githubusercontent.com; do sleep 3; done
+          node app/test/emulator.mjs rabattoversikt.apk
           S
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -37,3 +29,8 @@ jobs:
           arch: x86_64
           profile: pixel_7
           script: bash d.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skjermbilder
+          path: skjermbilder

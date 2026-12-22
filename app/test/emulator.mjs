@@ -52,9 +52,12 @@ for (const lov of ['ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'ACCESS_BAC
   skall('pm', 'grant', APP, `android.permission.${lov}`);
 }
 gåTil(VED_KIWI);
+// Emulatoren er treg rett etter oppstart, og meldinger om det legger seg over appen.
+skall('settings', 'put', 'global', 'hide_error_dialogs', '1');
 
 åpne('mine');
-trykk(await til('viser søkefeltet', finn(/^Søk etter fagforening/, 'EditText')));
+// Emulatoren mangler ofte nett det første minuttet. Appen skal da prøve igjen av seg selv.
+trykk(await til('viser søkefeltet', finn(/^Søk etter fagforening/, 'EditText'), 150));
 skall('input', 'text', 'trumf');
 trykk(await til('finner Trumf-kortet', finn(/^Trumf Kredittkort$/, 'Switch')));
 bilde('1-mine-kort');

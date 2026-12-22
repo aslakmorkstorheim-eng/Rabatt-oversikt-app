@@ -70,7 +70,7 @@ function Varselvalg() {
 
 export default function Mine() {
   const f = useFarger();
-  const { data, henter, hentingFeilet, oppdater, valgte, velg } = useTilstand();
+  const { data, hentingFeilet, oppdater, valgte, velg } = useTilstand();
   const [søk, settSøk] = useState('');
   const [visAlle, settVisAlle] = useState(false);
   const { kort = [], kilder = [], rabatter = [] } = data?.rabatter ?? {};
@@ -97,7 +97,7 @@ export default function Mine() {
           <Varselvalg />
         </View>
       )}
-      {!data && hentingFeilet && !henter ? (
+      {!data && hentingFeilet ? (
         <Melding tittel="Fikk ikke hentet kortene" tekst="Sjekk at telefonen har nett, og prøv igjen.">
           <Knapp tekst="Prøv igjen" onPress={() => void oppdater()} />
         </Melding>
