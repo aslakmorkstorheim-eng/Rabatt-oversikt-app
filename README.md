@@ -3,6 +3,15 @@
 App som samler rabattene du har gjennom fagforening, foreninger og kort, og viser dem for butikkene
 nærmest deg først. Står du ved Vianor, ligger Vianor øverst.
 
+## Installere på Android
+
+1. Åpne [rabattoversikt.apk](https://github.com/aslakmorkstorheim-eng/rabatt-oversikt-app/releases/download/android/rabattoversikt.apk)
+   på telefonen. Filen legges ut når appen er bygget fra `main`.
+2. Android spør om nettleseren får installere apper. Godta det, gå tilbake og velg «Installer».
+3. Velg kortene dine, og slå på posisjon. For varsler må posisjon stå på «Tillat hele tiden».
+
+Rabattene oppdateres av seg selv hver dag. En ny versjon av selve appen installeres fra samme lenke, oppå den gamle.
+
 ## Slik henger det sammen
 
 | Mappe | Innhold |
@@ -80,7 +89,11 @@ npm test && npm run typecheck
 npx expo start
 ```
 
-Varsler i bakgrunnen virker ikke i Expo Go. De krever en egen utviklingsversjon på telefonen:
+`.github/workflows/android.yml` bygger Android-appen når noe i `app/` endres, og prøver den på en emulator
+(`app/test/emulator.mjs`). Bygg fra `main` legges ut på lenken øverst. Appen er signert med standardnøkkelen fra
+Expo-malen. Det holder for å installere den selv, men Google Play krever en egen nøkkel.
+
+Varsler i bakgrunnen virker ikke i Expo Go. Under utvikling trengs en egen utviklingsversjon på telefonen:
 
 ```bash
 npx eas-cli@latest build --profile development --platform android   # eller ios
