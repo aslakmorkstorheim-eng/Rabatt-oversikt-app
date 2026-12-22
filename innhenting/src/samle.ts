@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio';
 import { Utilgjengelig, type Henter } from './nett.ts';
 import type { Program, RåRabatt } from './typer.ts';
-import { delSetninger, finnVerdi, RABATTORD } from './verdi.ts';
+import { delSetninger, finnPris, finnVerdi, RABATTORD } from './verdi.ts';
 
 const MAKS_SIDER = 400;
 const MAKS_BESKRIVELSE = 280;
@@ -90,7 +90,9 @@ function lesInnhold($: cheerio.CheerioAPI, utenLenker: boolean) {
   $(`script, style, noscript, nav, header, footer, form${utenLenker ? ', a' : ''}`).remove();
   // Uten linjeskift mellom blokkene ville overskrifter og avsnitt gli sammen til én setning.
   $(BLOKKER).after('\n');
-  return $('main').length > 0 ? $('main').first() : $('body');
+  // Noen sider merker også menyen som hovedinnhold. Den lengste teksten er da den riktige.
+  const [lengst] = $('main').toArray().sort((a, b) => $(b).text().length - $(a).text().length);
+  return lengst ? $(lengst) : $('body');
 }
 
 const lesLinjer = (tekst: string) => tekst.split('\n').map(rens).filter(Boolean);
@@ -141,14 +143,17 @@ export function lesFordel(html: string, url: string, { ingress: egenIngress, seB
     .replace(LES_MER, '');
   if (![tittel, ingress, ...linjer].some((l) => RABATTORD.test(l))) return null;
 
+  // Ingressen er redaksjonens egen oppsummering og går foran tall lenger nede på siden.
+  const kort = `${tittel}\n${ingress}`;
+  const verdi = finnVerdi(kort) ?? finnVerdi(linjer.join('\n'));
   return {
     url,
     tittel: medNavn(tittel, url),
     beskrivelse: [forkort(ingress), linjer.some((l) => BARE_ENKELTE.test(l)) && 'Gjelder bare enkelte butikker.']
       .filter(Boolean)
       .join(' '),
-    // Ingressen er redaksjonens egen oppsummering og går foran tall lenger nede på siden.
-    verdi: finnVerdi(`${tittel}\n${ingress}`) ?? finnVerdi(linjer.join('\n')),
+    verdi,
+    pris: verdi ? null : (finnPris(kort) ?? finnPris(linjer.join('\n'))),
   };
 }
 
@@ -169,11 +174,13 @@ export function lesListe(html: string, url: string, kilde: Omit<Listekilde, 'pro
     if (!tittel || kilde.utelat?.test(tittel) || ![tittel, ...linjer].some((l) => RABATTORD.test(l))) continue;
     const tekst = linjer.filter((l) => l.length > 20);
     const beskrivelse = tekst.find((l) => finnVerdi(l)) ?? tekst.find((l) => RABATTORD.test(l)) ?? tekst[0] ?? '';
+    const verdi = finnVerdi([tittel, ...linjer].join('\n'));
     rabatter.push({
       url: delAvSide(url, tittel),
       tittel,
       beskrivelse: forkort(beskrivelse),
-      verdi: finnVerdi([tittel, ...linjer].join('\n')),
+      verdi,
+      pris: verdi ? null : finnPris([tittel, ...linjer].join('\n')),
     });
   }
   return rabatter;
@@ -192,7 +199,15 @@ export function lesUtdrag(html: string, { url, tittel, mønster, butikker, gjeld
   // Hopper over reklamesetninger foran selve fordelen.
   const setninger = delSetninger(linje).filter((s) => !SKJULT_ADRESSE.test(s));
   const tekst = setninger.slice(Math.max(0, setninger.findIndex((s) => mønster.test(s)))).join(' ');
-  return { url: delAvSide(url, tittel), tittel, beskrivelse: [avslutt(forkort(tekst), gjelder), gjelder].filter(Boolean).join(' '), verdi: finnVerdi(tekst), butikker };
+  const verdi = finnVerdi(tekst);
+  return {
+    url: delAvSide(url, tittel),
+    tittel,
+    beskrivelse: [avslutt(forkort(tekst), gjelder), gjelder].filter(Boolean).join(' '),
+    verdi,
+    pris: verdi ? null : finnPris(tekst),
+    butikker,
+  };
 }
 
 export async function samle(kilde: Kilde, hent: Henter): Promise<RåRabatt[]> {

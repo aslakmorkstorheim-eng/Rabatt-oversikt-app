@@ -33,10 +33,12 @@ export function Butikkort({ gruppe, programmer }: Props) {
         >
           <View style={stil.linje}>
             <Text style={[stil.program, { color: f.dempet }]}>{programmer.get(rabatt.programId)?.navn}</Text>
-            {rabatt.verdi && (
+            {rabatt.verdi || rabatt.pris ? (
               <Text style={[stil.verdi, { backgroundColor: f.aksentFlate, color: f.aksent }]}>
-                {visVerdi(rabatt.verdi)}
+                {rabatt.verdi ? visVerdi(rabatt.verdi) : rabatt.pris}
               </Text>
+            ) : (
+              <Text style={[stil.ukjent, { color: f.dempet }]}>Sats ikke oppgitt</Text>
             )}
           </View>
           <Text style={[stil.tekst, { color: f.tekst }]}>{rabatt.beskrivelse || rabatt.tittel}</Text>
@@ -55,6 +57,7 @@ const stil = StyleSheet.create({
   rabatt: { borderTopWidth: StyleSheet.hairlineWidth, paddingVertical: 12, gap: 6 },
   linje: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   program: { flexShrink: 1, fontSize: 14, fontWeight: '600' },
+  ukjent: { fontSize: 13 },
   verdi: { borderRadius: 8, overflow: 'hidden', paddingHorizontal: 9, paddingVertical: 3, fontSize: 15, fontWeight: '700' },
   tekst: { fontSize: 15, lineHeight: 21 },
 });

@@ -7,7 +7,7 @@ const IKKE_RABATT = /\brente|effektiv|\bmva\b|merverdiavgift|egenandel|gebyr|sta
 // «Benyttes av 60 % av medlemmene» sier hvor mange som bruker avtalen, ikke hva de sparer.
 const ANDEL = /^\s*av\s+((alle|våre)\s+)*\S*(medlemmene|medlemmer|kundene|kunder)\b/i;
 
-const RETT_FORAN = /(spar|rabatt på|avslag på)\s+((opptil|inntil)\s+)?$/i;
+const RETT_FORAN = /(spar|sparer du|rabatt på|avslag på)\s+((opptil|inntil)\s+)?$/i;
 
 const tall = (tekst: string) => Number(tekst.replace(/[\s\u00a0]/g, '').replace(',', '.'));
 
@@ -55,6 +55,40 @@ export function finnVerdi(tekst: string): Verdi | null {
     }
   }
   return resultat?.verdi ?? null;
+}
+
+// Tallet må ha «kr» på en av sidene, ellers blir «for deg under 34 år» en pris.
+const TALL = String.raw`\d{1,3}(?:[\s\u00a0]\d{3})+|\d{2,5}`;
+const PERIODE = String.raw`(?:i|per|pr\.?|\/)\s*(?:måneden|måned|mn?d|året|år)\b`;
+const BELØP = String.raw`(?:kr\.?\s*(${TALL})|(${TALL})\s*(?:kr\b|kroner|,[-–]))\s*(${PERIODE})?`;
+const PRISER = [
+  // «Fra 100 kroner for voksne (ordinær pris 220–350 kroner)»
+  new RegExp(String.raw`(\bfra\s+)?${BELØP}[^.()]{0,40}\(ordinær\s?pris`, 'i'),
+  // «OBOS-pris på høstbilletter: fra 415 kroner», «Fast lav månedspris: 369 kr»
+  new RegExp(String.raw`(?:medlems|avtale|måneds|[a-zæøå]-)pris(?:\s+(?:på|til)(?:\s+[^.:\d]{1,50})?)?(?::|\s+er)?\s+(fra\s+)?${BELØP}`, 'i'),
+  // «til kun 379 kroner i måneden». Uten periode er det oftere prisen på én enkelt vare.
+  new RegExp(String.raw`(?:for|til)\s+(?:kun|bare)\s+(fra\s+)?${BELØP}(?<=${PERIODE})`, 'i'),
+];
+
+/**
+ * Medlemsprisen eller tilbudet, for rabatter der kilden ikke sier hvor mye man sparer. Et beløp vises som «Pris 415 kr»,
+ * så det ikke forveksles med 415 kroner i avslag.
+ */
+export function finnPris(tekst: string): string | null {
+  // Bare i starten av teksten. Lenger nede gjelder det gjerne noe annet, som et tillegg til halv pris.
+  const start = tekst.split('\n').slice(0, 2).join('\n');
+  if (/\b2 for 1\b/i.test(start)) return '2 for 1';
+  if (/\bhalv pris\b/i.test(start)) return 'Halv pris';
+  const gratis = /\bgratis (inngang|heiskort)\b/i.exec(start);
+  if (gratis) return `Gratis ${gratis[1]!.toLowerCase()}`;
+  for (const mønster of PRISER) {
+    const treff = mønster.exec(tekst);
+    if (!treff) continue;
+    const [helt, fra, etterKr, førKr, periode = ''] = treff;
+    const per = /år/i.test(periode) ? '/år' : periode || /månedspris/i.test(helt) ? '/md.' : '';
+    return `${fra ? 'Fra' : 'Pris'} ${(etterKr ?? førKr)!.replace(/\u00a0/g, ' ')} kr${per}`;
+  }
+  return null;
 }
 
 export function visVerdi(verdi: Verdi | null): string | null {

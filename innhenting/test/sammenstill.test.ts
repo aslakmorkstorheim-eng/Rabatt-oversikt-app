@@ -15,6 +15,7 @@ const rå = (slug: string, tall: number): RåRabatt => ({
   tittel: slug,
   beskrivelse: 'Rabatt',
   verdi: { enhet: 'prosent', tall, opptil: false, bonus: false },
+  pris: null,
 });
 const ok = (...rabatter: RåRabatt[]): Kilderesultat => ({ program, ok: true, rabatter });
 const dag = (n: number) => new Date(Date.UTC(2026, 0, n, 5));
@@ -38,6 +39,14 @@ test('fanger opp nye, endrede og fjernede rabatter', () => {
   const b = andre.rabatter.find((r) => r.tittel === 'b')!;
   expect([b.førstSett, b.sistEndret]).toEqual(['2026-01-01', '2026-01-02']);
   expect(andre.rabatter.find((r) => r.tittel === 'a')!.sistEndret).toBe('2026-01-01');
+});
+
+test('ny medlemspris er en endring, men ikke første gang prisen leses', () => {
+  const med = (pris: string) => ok({ ...rå('a', 1), verdi: null, pris });
+  const første = kjør(null, med('Pris 100 kr'), 1);
+  const uten = { ...første, rabatter: første.rabatter.map(({ pris: _, ...r }) => r) };
+  expect(kjør(uten, med('Pris 100 kr'), 2).endringer).toEqual([]);
+  expect(kjør(første, med('Pris 120 kr'), 2).endringer).toMatchObject([{ før: 'Pris 100 kr', etter: 'Pris 120 kr' }]);
 });
 
 test('beholder gamle data når kilden feiler eller nesten alt er borte', () => {

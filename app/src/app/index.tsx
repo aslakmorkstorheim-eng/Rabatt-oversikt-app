@@ -38,7 +38,7 @@ export default function NærDeg() {
           tittel="Hvilke kort og medlemskap har du?"
           tekst="Velg fagforening, foreninger og kredittkort, så samler appen rabattene og viser butikkene nærmest deg først."
         >
-          <Knapp tekst="Velg mine kort" onPress={() => router.navigate('/mine')} />
+          <Knapp tekst="Velg mine fordeler" onPress={() => router.navigate('/mine')} />
         </Melding>
       </View>
     );
@@ -87,9 +87,9 @@ export default function NærDeg() {
       }
       ListEmptyComponent={
         søk ? (
-          <Melding tittel={`Ingen treff på «${søk.trim()}»`} tekst="Prøv et annet ord, eller sjekk om du mangler et kort." />
+          <Melding tittel={`Ingen treff på «${søk.trim()}»`} tekst="Prøv et annet ord, eller sjekk om du mangler noe under «Mine fordeler»." />
         ) : (
-          <Melding tittel="Ingen rabatter ennå" tekst="Kortene du har valgt har ingen registrerte rabatter akkurat nå." />
+          <Melding tittel="Ingen rabatter ennå" tekst="Det du har valgt under «Mine fordeler», har ingen registrerte rabatter akkurat nå." />
         )
       }
     />

@@ -31,6 +31,34 @@ function Bryter({ navn, tekst, på, endre }: Valg) {
   );
 }
 
+/** Alt brukeren har huket av, samlet øverst. Et trykk fjerner valget. */
+function Valgte({ kort, fjern }: { kort: Kort[]; fjern: (id: string) => void }) {
+  const f = useFarger();
+  return (
+    <View style={stil.del}>
+      <Text accessibilityRole="header" style={[stil.overskrift, { color: f.dempet }]}>
+        {kort.length > 0 ? `Du har valgt ${kort.length}` : 'Du har ikke valgt noe ennå'}
+      </Text>
+      {kort.length > 0 && (
+        <View style={stil.brikker}>
+          {kort.map((k) => (
+            <Pressable
+              key={k.id}
+              accessibilityRole="button"
+              accessibilityLabel={`Fjern ${k.navn}`}
+              onPress={() => fjern(k.id)}
+              style={({ pressed }) => [stil.brikke, { backgroundColor: f.aksentFlate, opacity: pressed ? 0.6 : 1 }]}
+            >
+              <Text style={[stil.brikketekst, { color: f.aksent }]}>{k.navn}</Text>
+              <Text style={[stil.kryss, { color: f.aksent }]}>✕</Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
+    </View>
+  );
+}
+
 function Varselvalg() {
   const { her, valgte, slåPåPosisjon } = useTilstand();
   const [på, settPå] = useState(false);
@@ -87,30 +115,35 @@ export default function Mine() {
 
   const deler = TYPER.map(([type, overskrift]) => ({ type, overskrift, ...finnKort(kort, type, valgte, { søk, visAlle }) }));
 
+  const valgteKort = TYPER.flatMap(([type]) => kort.filter((k) => k.type === type && valgte.has(k.id)));
+
   return (
     <ScrollView
       contentContainerStyle={stil.innhold}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
+      // Ellers hopper listen under fingeren når boksen øverst vokser.
+      maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
     >
+      {kort.length > 0 && <Valgte kort={valgteKort} fjern={(id) => velg(id, false)} />}
       {kanVarsle && (
         <View style={[stil.boks, { backgroundColor: f.flate, borderColor: f.strek }]}>
           <Varselvalg />
         </View>
       )}
       {!data && hentingFeilet ? (
-        <Melding tittel="Fikk ikke hentet kortene" tekst="Sjekk at telefonen har nett, og prøv igjen.">
+        <Melding tittel="Fikk ikke hentet listen" tekst="Sjekk at telefonen har nett, og prøv igjen.">
           <Knapp tekst="Prøv igjen" onPress={() => void oppdater()} />
         </Melding>
       ) : kort.length === 0 ? (
-        <Melding tittel="Ingen kort å velge ennå" tekst="Listen vises så snart appen har fått hentet rabattene." />
+        <Melding tittel="Ingenting å velge ennå" tekst="Listen vises så snart appen har fått hentet rabattene." />
       ) : (
         <TextInput
           value={søk}
           onChangeText={settSøk}
-          placeholder="Søk etter fagforening eller kort"
+          placeholder="Søk etter forbund, forsikring eller kort"
           placeholderTextColor={f.dempet}
-          accessibilityLabel="Søk etter fagforening eller kort"
+          accessibilityLabel="Søk etter forbund, forsikring eller kort"
           autoCorrect={false}
           clearButtonMode="while-editing"
           style={[stil.søk, { backgroundColor: f.flate, borderColor: f.strek, color: f.tekst }]}
@@ -159,6 +192,10 @@ const stil = StyleSheet.create({
   radtekst: { flex: 1, gap: 2 },
   navn: { fontSize: 16, fontWeight: '600' },
   liten: { fontSize: 14 },
+  brikker: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  brikke: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, borderRadius: 22, paddingHorizontal: 16, maxWidth: '100%' },
+  brikketekst: { fontSize: 15, fontWeight: '600', flexShrink: 1 },
+  kryss: { fontSize: 13, fontWeight: '700' },
   søk: { borderWidth: 1, borderRadius: 12, minHeight: 48, paddingHorizontal: 14, fontSize: 16 },
   visAlle: { minHeight: 52, justifyContent: 'center' },
 });

@@ -57,10 +57,11 @@ skall('settings', 'put', 'global', 'hide_error_dialogs', '1');
 
 åpne('mine');
 // Emulatoren mangler ofte nett det første minuttet. Appen skal da prøve igjen av seg selv.
-trykk(await til('viser søkefeltet', finn(/^Søk etter fagforening/, 'EditText'), 150));
+trykk(await til('viser søkefeltet', finn(/^Søk etter forbund/, 'EditText'), 150));
 skall('input', 'text', 'trumf');
 trykk(await til('finner Trumf-kortet', finn(/^Trumf Kredittkort$/, 'Switch')));
-bilde('1-mine-kort');
+await til('viser valget øverst', finn(/^Fjern Trumf Kredittkort$/));
+bilde('1-mine-fordeler');
 
 åpne('');
 gåTil(VED_KIWI);

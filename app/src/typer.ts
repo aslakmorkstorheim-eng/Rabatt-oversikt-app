@@ -23,6 +23,8 @@ export type Rabatt = {
   tittel: string;
   beskrivelse: string;
   verdi: Verdi | null;
+  /** Medlemsprisen eller tilbudet når kilden ikke oppgir hvor stor rabatten er: «Fra 415 kr», «2 for 1». */
+  pris?: string | null;
   url: string;
   førstSett: string;
   sistEndret: string;

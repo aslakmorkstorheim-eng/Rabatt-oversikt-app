@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { finnVerdi, visVerdi } from '../src/verdi.ts';
+import { finnPris, finnVerdi, visVerdi } from '../src/verdi.ts';
 
 test.each([
   ['Få 15 % rabatt på maling', { enhet: 'prosent', tall: 15, opptil: false, bonus: false }],
@@ -8,6 +8,7 @@ test.each([
   ['Opptill 15 % rabatt på leiebil', { enhet: 'prosent', tall: 15, opptil: true, bonus: false }],
   ['10–20 prosent rabatt på leiebil', { enhet: 'prosent', tall: 20, opptil: true, bonus: false }],
   ['Spar 1 500 kroner på alarm', { enhet: 'kroner', tall: 1500, opptil: false, bonus: false }],
+  ['Som medlem sparer du 1500,- på laderen', { enhet: 'kroner', tall: 1500, opptil: false, bonus: false }],
   ['12,5 % rabatt', { enhet: 'prosent', tall: 12.5, opptil: false, bonus: false }],
   ['10 % rabatt på varer. 25 % rabatt på gardiner.', { enhet: 'prosent', tall: 25, opptil: true, bonus: false }],
   ['350-500 kr i rabatt per reisende', { enhet: 'kroner', tall: 500, opptil: true, bonus: false }],
@@ -41,4 +42,26 @@ test.each([
 
 test('viser verdien på norsk', () => {
   expect(visVerdi({ enhet: 'prosent', tall: 12.5, opptil: true, bonus: false })).toBe('opptil 12,5 %');
+});
+
+test.each([
+  ['OBOS-pris på datofestede høstbilletter: fra 415 kroner per billett.', 'Fra 415 kr'],
+  ['100 kroner for voksne (ordinær pris 220–350 kroner).', 'Pris 100 kr'],
+  ['Basisabonnement til kun 379 kroner i måneden (ordinærpris 459 kroner)', 'Pris 379 kr/md.'],
+  ['Fast lav månedspris: 369 kr', 'Pris 369 kr/md.'],
+  ['Tilgang til alle sentrene for kun 369,- i måneden', 'Pris 369 kr/md.'],
+  ['Medlemspris kr 240 // Ikke-medlem kr 320', 'Pris 240 kr'],
+  ['Rabattert medlemspris til 199 kr i året (Ordinær pris 299,-)', 'Pris 199 kr/år'],
+  ['0 kr i månedspris på dagligbankpakken for deg under 34 år', null],
+  ['Medlemspris på billån hos Nordea 10.06.2020', null],
+  ['Nyhet! 1 GB for kun 99,- til de minste', null],
+  ['Innboforsikring\nFor studenter\nUbegrenset forsikringssum til halv pris', null],
+  ['Du får 2 for 1 på billetter', '2 for 1'],
+  ['Som medlem får du halv pris på kampene', 'Halv pris'],
+  ['Gratis heiskort i alpinparken', 'Gratis heiskort'],
+  ['Rabatt trekkes fra gjeldende lukepris, fra kr 619,–', null],
+  ['Du får ekstra gode avtalepriser på standardrom', null],
+  ['Avtaleprisene inkluderer fri kjørelengde (inntil 2000 km per leieforhold)', null],
+])('leser prisen i «%s»', (tekst, ventet) => {
+  expect(finnPris(tekst)).toBe(ventet);
 });
