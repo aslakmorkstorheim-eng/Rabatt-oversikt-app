@@ -1,0 +1,18 @@
+diff --git a/node_modules/expo-updates/android/src/main/java/expo/modules/updates/manifest/UpdateFactory.kt b/node_modules/expo-updates/android/src/main/java/expo/modules/updates/manifest/UpdateFactory.kt
+index eed5a92..980c5ee 100644
+--- a/node_modules/expo-updates/android/src/main/java/expo/modules/updates/manifest/UpdateFactory.kt
++++ b/node_modules/expo-updates/android/src/main/java/expo/modules/updates/manifest/UpdateFactory.kt
+@@ -12,12 +12,7 @@ import org.json.JSONObject
+ object UpdateFactory {
+   @Throws(Exception::class)
+   fun getUpdate(manifestJson: JSONObject, responseHeaderData: ResponseHeaderData, extensions: JSONObject?, configuration: UpdatesConfiguration): Update {
+-    return when (val expoProtocolVersion = responseHeaderData.protocolVersion) {
+-      // TODO(wschurman): remove error in a few major releases after SDK 51 when it's unlikely classic updates
+-      // may erroneously be served
+-      null -> {
+-        throw Exception("Legacy manifests are no longer supported")
+-      }
++    return when (val expoProtocolVersion = responseHeaderData.protocolVersion ?: 1) {
+       0, 1 -> {
+         ExpoUpdatesUpdate.fromExpoUpdatesManifest(ExpoUpdatesManifest(manifestJson), extensions, configuration)
+       }

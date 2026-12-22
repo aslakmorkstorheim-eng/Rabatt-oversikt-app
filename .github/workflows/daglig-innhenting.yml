@@ -47,4 +47,6 @@ jobs:
           git add ../data
           git diff --cached --quiet && exit 0
           git commit -m "Oppdater rabatter $(date -u +%F)"
+          # Hentingen tar noen minutter, og i mellomtiden kan noe annet være lagt ut.
+          git pull --rebase
           git push

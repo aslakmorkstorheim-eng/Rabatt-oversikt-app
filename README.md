@@ -1,6 +1,6 @@
 # Rabattoversikt
 
-App som samler rabattene du har gjennom fagforening, foreninger og kort, og viser dem for butikkene
+App som samler rabattene du har gjennom fagforening, boligbyggelag, foreninger, kundeklubber og kort, og viser dem for butikkene
 nærmest deg først. Står du ved Vianor, ligger Vianor øverst.
 
 ## Installere på Android
@@ -10,7 +10,8 @@ nærmest deg først. Står du ved Vianor, ligger Vianor øverst.
 2. Android spør om nettleseren får installere apper. Godta det, gå tilbake og velg «Installer».
 3. Velg medlemskapene og kortene dine under «Mine fordeler», og slå på posisjon. For varsler må posisjon stå på «Tillat hele tiden».
 
-Rabattene oppdateres av seg selv hver dag. En ny versjon av selve appen installeres fra samme lenke, oppå den gamle.
+Rabattene oppdateres av seg selv hver dag, og nye versjoner av appen hentes når du åpner den. En sjelden gang ber appen
+deg laste den ned på nytt. Da installeres den fra samme lenke, oppå den gamle.
 
 ## Slik henger det sammen
 
@@ -38,12 +39,25 @@ Brukeren velger kort og medlemskap. Hvert valg gir rabattene fra én eller flere
 | Tekna, NITO, Econa, Juristforbundet, Finansforbundet | Forbundets egne sider |
 | Lederne, Farmaceutene, Norsk Journalistlag, Jordmorforeningen, Filmforbundet, Skuespillerforbundet, Norske Dansekunstnere | Forbundets egne sider |
 | NOF, Flygerforbundet, Manuellterapeutforeningen, YTF, SAFE, BFO, Ergoterapeutforbundet, Logopedforbundet, Arkitektenes fagforbund | Forbundets egne sider i tillegg til LOfavør, YS, Unio eller Akademikerne Pluss |
-| OBOS, NAF | Egne sider |
+| OBOS, Vebl, Usbl, TOBB, Bate, BORI, NBBO, BONORD, ABBL, LABO | Lagets egne sider |
+| 18 andre boligbyggelag, fra Bosør til Rjukan og Tinn | Fordeler for medlemmer (fordelerformedlemmer.no) |
+| Huseierne, Norges Hytteforbund | Egne sider |
+| NAF, KNA, Redningsselskapet, Kongelig Norsk Båtforbund, LMK, AMCAR, Norges Taxiforbund | Egne sider |
+| Norges Jeger- og Fiskerforbund, Skiforeningen, Syklistforeningen, golfklubb, rideklubb | Egne sider |
+| Studentkortet, ANSA, Pensjonistforbundet | Egne sider |
+| 20 pasientforeninger, og «Annen forening i FFO» | Hotellavtalene til FFO, og foreningens egne sider når den har flere avtaler |
+| Norges Bondelag, Bygdekvinnelaget, Bygdeungdomslaget, Felleskjøpet Agri | Agrol, og Bondelagets egne sider |
+| Småbrukarlaget, Norsk Kennel Klub, Husflidslaget, Hageselskapet, Sanitetskvinnene, Fortidsminneforeningen, Musikkorps Forbund, Korforbundet, NROF, NRRL | Egne sider |
+| Trumf, Coop, REMA 1000, Circle K EXTRA, Strawberry, Vy Grønn Reise | Kundeklubbens egne sider |
+| Talkmore, ice, NTE, Haugaland Kraft, Ishavskraft | Selskapets sider om kundefordeler |
+| Aftenposten, Bergens Tidende, Stavanger Aftenblad, Fædrelandsvennen, Agderposten | Avisens fordelssider for abonnenter |
 | Gjensidige, If, SpareBank 1 Forsikring (Fremtind), Tryg, Storebrand, Frende, Agria | Selskapets sider om kundefordeler |
-| Trumf Kredittkort, Coop Mastercard, Circle K EXTRA Mastercard, Esso Mastercard, Nordea Mastercard, Bank Norwegian, re:member, SpareBank 1 Ung, LOfavør Ung | Kortets egne sider |
+| Trumf Kredittkort, Coop Mastercard, Circle K EXTRA Mastercard, Esso Mastercard, Nordea Mastercard, Bank Norwegian, re:member, Instabank, Handelsbanken, SpareBank 1 Ung, LOfavør Ung | Kortets egne sider |
 
 Hele listen ligger i `innhenting/src/kort.ts`. Forbundene er sortert etter medlemstall per 31.12.2025 fra
-[SSB, tabell 03546](https://www.ssb.no/statbank/table/03546).
+[SSB, tabell 03546](https://www.ssb.no/statbank/table/03546), og boligbyggelagene etter årsstatistikken til NBBL.
+Gruppene på «Mine fordeler» ligger i samme fil og følger med dataene, så nye grupper og valg vises uten at appen
+må installeres på nytt.
 
 Dette er ikke med:
 
@@ -51,22 +65,33 @@ Dette er ikke med:
   poeng, ikke rabatt.
 - **Rabatter på forsikring gjennom arbeidsgiver eller forening:** Forsikringsvalgene viser fordelene alle kunder får.
   Noen krever en bestemt forsikring, og da står det i teksten.
+- **DNT og Norsk elbilforening:** Nettstedene avviser automatiske besøk.
+- **Kundeklubber med skiftende tilbud:** Bare de faste fordelene er med, ikke ukens tilbud.
+- **Bedriftsavtaler, hotell- og flybonus:** Fordeler for bedriftsmedlemmer (NHO, Virke, SMB Norge) og poengprogrammer er
+  holdt utenfor.
 - **Rabatter bak innlogging:** Finansforbundet og Politiets Fellesforbund har egne rabattportaler i tillegg til det
   som står åpent.
 - **Forbund uten åpne rabatter:** Norsk Flygelederforening har fordelene bak innlogging. Norsk Flytekniker
   Organisasjon, Norsk Helikopteransattes Forbund, Folkehøgskoleforbundet, Noregs Kristelege Folkehøgskolelag og
   Regiforbundet har ingen rabatter på de åpne sidene sine.
+- **Foreninger uten åpne rabatter:** Blant annet Naturvernforbundet, BirdLife Norge, Seilforbundet, Klatreforbundet,
+  Padleforbundet, Dykkeforbundet, Friidrettsforbundet, caravan- og motorsykkelforbundene, Elevorganisasjonen og Seniornett.
 - **Lokale avtaler** i fylkeslag og klubber, med mindre de står på forbundets nasjonale sider.
 
 Butikkposisjonene kommer fra [Overture Maps](https://overturemaps.org) (CDLA Permissive 2.0 og Apache 2.0),
 med enkelte punkter fra [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
 
 **Ny rabattkilde:** legg den til i `innhenting/src/kilder.ts`, og la et valg i `innhenting/src/kort.ts` peke på
-den. Kjør `npm run hent` og se over resultatet. En kilde beskrives på én av tre måter:
+den. Kjør `npm run hent` og se over resultatet. Boligbyggelag, foreninger, kundeklubber og aviser står i
+`innhenting/src/medlemskap.ts`. En kilde beskrives på én av fire måter:
 
 - `start` og `lenke`: en oversikt som lenker til én side per fordel.
 - `sider`: alle fordelene står på samme side, delt med overskrifter.
+- `boligbyggelag`: koden til et lag på fordelerformedlemmer.no.
 - `utdrag`: enkeltsetninger på navngitte sider. Kilden melder feil hvis setningen forsvinner.
+
+Med de tre første kommer nye fordeler hos kilden med av seg selv neste natt, og fjernede forsvinner. `utdrag` følger bare
+fordelene som er lagt inn, og brukes der siden ikke lar seg dele opp.
 
 Innhentingen følger robots.txt og venter ett sekund mellom hver side på samme nettsted.
 
@@ -80,7 +105,8 @@ et vanlig ord, som SPAR, settes `vanligOrd`. Da kobles butikken bare til rabatte
 - Gjelder rabatten bare enkelte butikker i kjeden, står det i teksten når kilden oppgir det. Posisjonene dekker
   likevel hele kjeden.
 - Feiler en kilde, eller forsvinner over halvparten av rabattene på én gang, beholdes forrige versjon.
-  Appen viser da når kilden sist ble oppdatert, og kjøringen i GitHub Actions får en advarsel.
+  Appen viser da når kilden sist ble oppdatert, og kjøringen i GitHub Actions får en advarsel. Er det fortsatt få
+  rabatter etter tre dager, godtas den korte listen.
 
 ## Kjøre lokalt
 
@@ -88,7 +114,7 @@ et vanlig ord, som SPAR, settes `vanligOrd`. Da kobles butikken bare til rabatte
 cd innhenting
 npm ci && pip install -r posisjoner/requirements.txt
 npm test
-npm run hent         # oppdaterer data/rabatter.json, tar rundt tre minutter
+npm run hent         # oppdaterer data/rabatter.json, tar rundt sju minutter
 npm run posisjoner   # oppdaterer data/posisjoner.json
 
 cd ../app
@@ -100,6 +126,12 @@ npx expo start
 `.github/workflows/android.yml` bygger Android-appen når noe i `app/` endres, og prøver den på en emulator
 (`app/test/emulator.mjs`). Bygg fra `main` legges ut på lenken øverst. Appen er signert med standardnøkkelen fra
 Expo-malen. Det holder for å installere den selv, men Google Play krever en egen nøkkel.
+
+Samme jobb legger ut en oppdatering som installerte apper henter når de åpnes (`expo-updates`). Filene lages av
+`app/skript/lag-oppdatering.mjs` og ligger i utgivelsen `oppdatering`, så det trengs ingen konto hos Expo. GitHub sender
+ikke hodet `expo-protocol-version`, og derfor er `expo-updates` endret i `app/patches/` til å klare seg uten. Endres
+Android-delen, for eksempel med en ny Expo-pakke eller tillatelse, får appen en ny `runtimeVersion`. Da passer ikke
+oppdateringen til installerte apper, og «Nær deg» ber brukeren laste ned appen på nytt.
 
 Varsler i bakgrunnen virker ikke i Expo Go. Under utvikling trengs en egen utviklingsversjon på telefonen:
 

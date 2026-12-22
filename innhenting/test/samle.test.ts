@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { Utilgjengelig } from '../src/nett.ts';
-import { finnLenker, lesFordel, samle } from '../src/samle.ts';
+import { finnLenker, lesAvtaler, lesFordel, lesListe, samle } from '../src/samle.ts';
 
 const kilde = {
   program: { id: 'test', navn: 'Test', url: 'https://eksempel.no' },
@@ -36,6 +36,10 @@ test('setter navnet foran et slagord', () => {
   const tittel = (t: string, slug: string) => lesFordel(side(t, '20 % rabatt'), `https://eksempel.no/${slug}`)?.tittel;
   expect(tittel('Ekte skiglede!', 'alpina')).toBe('Alpina: Ekte skiglede!');
   expect(tittel('Flügger farve', 'flugger-farve')).toBe('Flügger farve');
+  // Adressen er feil, og tittelen sier nok.
+  expect(tittel('Rabatt på Thon Hotels', 'interoptik')).toBe('Rabatt på Thon Hotels');
+  const mat = side('Trippel bonus på torsdager', 'Få 3 % bonus hos Lerøy Mat.');
+  expect(lesFordel(mat, 'https://eksempel.no/leroy-mat')?.tittel).toBe('Lerøy Mat: Trippel bonus på torsdager');
 });
 
 test('leser innholdet, men ikke menyen', () => {
@@ -143,4 +147,83 @@ test('leser utdrag, og feiler når teksten er borte', async () => {
   );
   expect(mat?.beskrivelse).toBe('5 % rabatt på mat.');
   await expect(les('<p>Nytt design</p>')).rejects.toThrow('Drivstoff');
+});
+
+test('nye fordeler på siden kommer med, og fjernede forsvinner, uten at kilden endres', async () => {
+  const program = { id: 'test', navn: 'Test', url: 'https://eksempel.no' };
+  const liste = (...navn: string[]) => async () => `<main>${navn.map((n) => `<h3>${n}</h3><p>10 % rabatt til medlemmer.</p>`).join('')}</main>`;
+  const titler = async (...navn: string[]) =>
+    (await samle({ program, sider: ['https://eksempel.no/fordeler'] }, liste(...navn))).map((r) => r.tittel);
+  expect(await titler('Hotell', 'Leiebil')).toEqual(['Hotell', 'Leiebil']);
+  expect(await titler('Leiebil', 'Briller')).toEqual(['Leiebil', 'Briller']);
+});
+
+test('leser kort med egen lenke, og holder dato og sats fra hverandre', () => {
+  const html = `<main>
+    <a class="kort" href="/fordel/show"><small>20. jan</small><small>20 % rabatt</small><h2>🎄 Juleshow</h2><small>20. jan</small><small>20% rabatt</small></a>
+    <a class="kort" href="https://annet.no/x"><h2>Museum</h2><p>15 % rabatt på billetter</p></a>
+    <a class="kort" href="/nytt"><h2>Alle fordeler</h2><p>Spar penger</p></a></main>`;
+  const valg = { område: 'a.kort', overskrift: 'h2', skill: 'a.kort small', lenker: true };
+  expect(lesListe(html, 'https://eksempel.no/fordel', valg)).toMatchObject([
+    { tittel: 'Juleshow', url: 'https://eksempel.no/fordel/show', verdi: { tall: 20 } },
+    // Lenker ut av nettstedet kan være sporing eller skifte, så da brukes siden selv.
+    { tittel: 'Museum', url: 'https://eksempel.no/fordel#museum', verdi: { tall: 15 } },
+  ]);
+});
+
+test('ser bort fra tilfeldige andre fordeler, som ellers ville sett ut som en endring hver dag', () => {
+  const html = side('Telt', 'Medlemmer får 20 % rabatt på telt.</p><div class="kort"><p>45 % rabatt på briller hos en annen.</p></div><p>');
+  expect(lesFordel(html, 'https://eksempel.no/telt', { fjern: '.kort' })?.verdi).toMatchObject({ tall: 20, opptil: false });
+});
+
+test('leser tall og ord som står i hver sin blokk', () => {
+  const html = '<main><h1>Byggevarer</h1><div>5 %</div><div>bonus</div><p>Handle hos en av butikkene deres.</p></main>';
+  expect(lesFordel(html, 'https://eksempel.no/byggevarer')?.verdi).toMatchObject({ tall: 5, bonus: true });
+});
+
+test('bruker ikke sammendrag som er likt på alle sidene', async () => {
+  const lenker = ['a', 'b', 'c'].map((x) => `<a href="/fordeler/${x}">${x}</a>`).join('');
+  const hent = async (url: string) =>
+    url.endsWith('/fordeler')
+      ? lenker
+      : `<meta name="description" content="Alt du trenger å vite om foreningen, og litt om rabatt."><main><h1>Fordel ${url.at(-1)}</h1><p>Medlemmer får 15 % rabatt på alle varer i butikken.</p></main>`;
+  expect((await samle(kilde, hent)).map((r) => r.beskrivelse)).toEqual(Array(3).fill('Medlemmer får 15 % rabatt på alle varer i butikken.'));
+});
+
+const avtale = (mer: object) => ({
+  contractNo: 1,
+  contractType: 'National',
+  partnerType: 'Physical',
+  name: 'Butikken',
+  benefit: '<ul><li>✔ 5 % bonus på alt</li><li>10 % rabatt på maling</li></ul>',
+  ...mer,
+});
+
+test('leser avtalene til et boligbyggelag', () => {
+  const les = (mer: object) => lesAvtaler([avtale(mer)], 'https://eksempel.no/lag', '2026-06-01')[0];
+  expect(les({ bonusText: '5 % bonus', discountText: 'Rabatt' })).toEqual({
+    url: 'https://eksempel.no/lag#1',
+    tittel: 'Butikken',
+    beskrivelse: '5 % bonus på alt. 10 % rabatt på maling',
+    verdi: { enhet: 'prosent', tall: 10, opptil: true, bonus: false },
+    pris: null,
+  });
+  expect(les({ discountText: '20 %' })?.verdi?.tall).toBe(20);
+  expect(les({ contractType: 'Local' })?.beskrivelse).toMatch(/Lokal avtale\.$/);
+  expect(les({ partnerType: 'Online' })?.butikker).toEqual([]);
+  expect(les({ validTo: '2026-06-01T00:00:00' })).toBeDefined();
+  expect(les({ validTo: '2026-05-31T00:00:00' })).toBeUndefined();
+});
+
+test('henter avtalene til et boligbyggelag også når siden er tom', async () => {
+  const program = { id: 'lag', navn: 'Lag', url: 'https://eksempel.no' };
+  const pageProps = { propsInitialBblContracts: { contracts: [avtale({})] } };
+  const nesteside = (props: object) => `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ buildId: 'v1', props })}</script>`;
+  const les = (skall: object, data: object) =>
+    samle({ program, boligbyggelag: 'lag' }, async (url) =>
+      url.endsWith('/_next/data/v1/lag.json?subdomain=lag') ? JSON.stringify({ pageProps: data }) : nesteside({ pageProps: skall }),
+    );
+  await expect(les(pageProps, {})).resolves.toHaveLength(1);
+  await expect(les({}, pageProps)).resolves.toHaveLength(1);
+  await expect(les({}, {})).rejects.toThrow('Fant ikke avtalene');
 });

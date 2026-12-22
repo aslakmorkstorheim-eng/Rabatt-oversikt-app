@@ -37,6 +37,13 @@
       ],
       "expo-notifications"
     ],
-    "scheme": "rabattoversikt"
+    "scheme": "rabattoversikt",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://github.com/aslakmorkstorheim-eng/rabatt-oversikt-app/releases/download/oppdatering/android.json",
+      "fallbackToCacheTimeout": 3000
+    }
   }
 }

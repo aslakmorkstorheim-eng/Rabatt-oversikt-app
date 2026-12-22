@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { datafil, lesFil, skrivFil } from './filer.ts';
 import { kilder } from './kilder.ts';
-import { kort } from './kort.ts';
+import { grupper, kort } from './kort.ts';
 import { lagHenter } from './nett.ts';
 import { samle } from './samle.ts';
 import { sammenstill, type Kilderesultat } from './sammenstill.ts';
@@ -15,14 +15,15 @@ const hent = lagHenter();
 const resultater = await Promise.all(
   kilder.map(async (kilde): Promise<Kilderesultat> => {
     try {
-      return { program: kilde.program, ok: true, rabatter: await samle(kilde, hent) };
+      const rabatter = await samle(kilde, hent);
+      return { program: kilde.program, ok: true, rabatter, butikker: 'butikker' in kilde ? kilde.butikker : undefined };
     } catch (feil) {
       return { program: kilde.program, ok: false, feil: feil instanceof Error ? feil.message : String(feil) };
     }
   }),
 );
 
-const fil = Rabattfil.parse(sammenstill(forrige, resultater, butikker, kort, new Date()));
+const fil = Rabattfil.parse(sammenstill(forrige, resultater, butikker, { grupper, kort }, new Date()));
 await skrivFil(sti, fil);
 
 for (const { programId, feil } of fil.kilder) {

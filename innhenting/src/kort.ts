@@ -1,4 +1,4 @@
-import type { Kort } from './typer.ts';
+import type { Gruppe, Kort } from './typer.ts';
 
 type Forbund = [id: string, navn: string, ...alias: string[]];
 
@@ -11,6 +11,30 @@ const medEgenKilde =
 
 const kredittkort = medEgenKilde('kredittkort');
 const forsikring = medEgenKilde('forsikring');
+
+/** Overskriftene på «Mine fordeler», i den rekkefølgen de vises. Forbund, forsikring og kredittkort bruker typen sin. */
+export const grupper: Gruppe[] = [
+  { id: 'fagforening', navn: 'Fagforeninger' },
+  { id: 'bolig', navn: 'Boligbyggelag og bolig' },
+  { id: 'bil-og-bat', navn: 'Bil og båt' },
+  { id: 'friluft', navn: 'Friluft og idrett' },
+  { id: 'student-og-pensjonist', navn: 'Student og pensjonist' },
+  { id: 'helse', navn: 'Pasientforeninger' },
+  { id: 'forening', navn: 'Andre foreninger' },
+  { id: 'forsikring', navn: 'Forsikring' },
+  { id: 'kredittkort', navn: 'Kredittkort' },
+  { id: 'kundeklubb', navn: 'Kundeklubber' },
+  { id: 'mobil-og-strom', navn: 'Mobil og strøm' },
+  { id: 'avis', navn: 'Avisabonnement' },
+];
+
+type Medlemskap = [id: string, navn: string, programmer?: string[] | null, ...alias: string[]];
+
+/** Typen er den samme for alle, så apper fra før gruppene kom viser dem under «Foreninger og medlemskap». */
+const medlemskap = (gruppe: string, ...valg: Medlemskap[]) =>
+  valg.map(([id, navn, programmer, ...alias]): Kort => ({ id, navn, type: 'medlemskap', programmer: programmer ?? [id], alias, gruppe }));
+
+const lag = (kode: string) => [`bbl-${kode}`];
 
 /** Medlemmer per 31.12.2025 (SSB, tabell 03546). Appen viser de største forbundene først. */
 const STØRRELSE: Record<string, number> = {
@@ -162,8 +186,106 @@ const forbund: Kort[] = [
 /** Valgene i appen, i den rekkefølgen de vises. Id-ene lagres på telefonen og må ikke endres. */
 export const kort: Kort[] = [
   ...forbund.sort((a, b) => (STØRRELSE[b.id] ?? 0) - (STØRRELSE[a.id] ?? 0)),
-  { id: 'obos', navn: 'OBOS', type: 'medlemskap', programmer: ['obos'], alias: [] },
-  { id: 'naf', navn: 'NAF', type: 'medlemskap', programmer: ['naf'], alias: [] },
+  // Boligbyggelagene står etter medlemstall per 31.12.2024 (NBBLs årsstatistikk).
+  ...medlemskap(
+    'bolig',
+    ['obos', 'OBOS'],
+    ['vebl', 'Vebl', null, 'BOB', 'Vestbo', 'Bergen', 'Haugesund', 'Haubo'],
+    ['usbl', 'Usbl', null, 'Boligbyggelaget Usbl'],
+    ['huseierne', 'Huseierne', null, 'Huseiernes Landsforbund'],
+    ['tobb', 'TOBB', null, 'Trondheim og Omegn Boligbyggelag'],
+    ['bate', 'Bate', null, 'Stavanger', 'Sandnes'],
+    ['pbbl', 'Boligbyggelaget Grenland', lag('pbbl'), 'PBBL', 'Porsgrunn', 'Skien'],
+    ['bori', 'BORI', null, 'Lillestrøm', 'Romerike'],
+    ['nbbo', 'NBBO', null, 'Nedre Buskerud Boligbyggelag', 'Drammen'],
+    ['bonord', 'BONORD', null, 'Tromsø', 'Nord-Norge'],
+    ['sbbl', 'Bosør', lag('sbbl'), 'Sørlandet Boligbyggelag', 'SØBO', 'Arendal', 'Kristiansand'],
+    ['nobl', 'Nobl', lag('bodo'), 'Bodø Boligbyggelag', 'Indre Salten'],
+    ['sobbl', 'Sarpsborg og Omegn Boligbyggelag', lag('sobbl'), 'SOBBL'],
+    ['vansjobbl', 'Vansjø Boligbyggelag', lag('vansjobbl'), 'Moss'],
+    ['helgeland-bbl', 'Helgeland Boligbyggelag', lag('moborana'), 'HELBO', 'MOBO Rana', 'Mo i Rana'],
+    ['abbl', 'ABBL', ['abbl', 'bbl-abbl'], 'Asker og Bærum Boligbyggelag'],
+    ['labo', 'LABO', null, 'Larvik Boligbyggelag'],
+    ['gobb', 'GOBB', lag('gobb'), 'Gjøvik og Omegn Boligbyggelag'],
+    ['mobo', 'MOBO', lag('mobo'), 'Møre og Romsdal Boligbyggelag', 'Molde', 'Ålesund'],
+    ['kobbl', 'KOBBL', lag('kobbl'), 'Kongsvinger og Omegn Boligbyggelag'],
+    ['ringbo', 'RINGBO', lag('ringbo'), 'Ringerike Boligbyggelag', 'Hønefoss'],
+    ['habo', 'Halden Boligbyggelag', lag('habo'), 'HABO'],
+    ['kongsberg-bbl', 'Kongsberg Boligbyggelag', lag('kongsberg')],
+    ['kbbl', 'KBBL', lag('kbbl'), 'Kristiansund Boligbyggelag'],
+    ['omt', 'OMT Boligbyggelag', lag('omt'), 'Ofoten Midt-Troms', 'Narvik', 'Harstad'],
+    ['notodden-bbl', 'Notodden Boligbyggelag', lag('notodden')],
+    ['kragero-bbl', 'Kragerø Boligbyggelag', lag('kragero')],
+    ['aardal-bbl', 'Årdal Boligbyggelag', lag('aardal')],
+    ['rjukan-bbl', 'Rjukan og Tinn Boligbyggelag', lag('rjukantinn')],
+    ['hytteforbund', 'Norges Hytteforbund', null, 'hytteeier'],
+  ),
+  ...medlemskap(
+    'bil-og-bat',
+    ['naf', 'NAF', null, 'Norges Automobil-Forbund'],
+    ['redningsselskapet', 'Redningsselskapet', null, 'RS'],
+    ['kna', 'KNA', null, 'Kongelig Norsk Automobilklub'],
+    ['knbf', 'Kongelig Norsk Båtforbund', null, 'KNBF', 'båtforening'],
+    ['lmk', 'LMK, motorhistoriske klubber', null, 'veteranbil'],
+    ['amcar', 'AMCAR', null, 'American Car Club'],
+    ['taxiforbundet', 'Norges Taxiforbund', null, 'drosje'],
+  ),
+  ...medlemskap(
+    'friluft',
+    ['njff', 'Norges Jeger- og Fiskerforbund', null, 'NJFF', 'jakt fiske'],
+    ['golfforbundet', 'Golfklubb', null, 'Norges Golfforbund', 'NGF'],
+    ['skiforeningen', 'Skiforeningen'],
+    ['rytterforbundet', 'Rideklubb', null, 'Norges Rytterforbund', 'NRYF', 'hest'],
+    ['syklistforeningen', 'Syklistforeningen'],
+  ),
+  ...medlemskap(
+    'student-og-pensjonist',
+    ['studentkortet', 'Studentkortet', null, 'student'],
+    ['pensjonistforbundet', 'Pensjonistforbundet', null, 'senior'],
+    ['ansa', 'ANSA', null, 'student i utlandet'],
+  ),
+  // Medlemmene i FFO får de samme hotellavtalene, og noen av foreningene har egne avtaler i tillegg.
+  ...medlemskap(
+    'helse',
+    ['lhl', 'LHL', ['ffo', 'lhl'], 'Landsforeningen for hjerte- og lungesyke', 'hjerneslag'],
+    ['hlf', 'Hørselsforbundet', ['ffo', 'hlf'], 'HLF', 'Hørselshemmedes Landsforbund'],
+    ['diabetesforbundet', 'Diabetesforbundet', ['ffo', 'diabetesforbundet']],
+    ['revmatikerforbundet', 'Norsk Revmatikerforbund', ['ffo'], 'NRF'],
+    ['naaf', 'Norges Astma- og Allergiforbund', ['ffo', 'naaf'], 'NAAF'],
+    ['ncf', 'Norsk cøliakiforening', ['ffo', 'ncf'], 'NCF', 'glutenfri'],
+    ['blindeforbundet', 'Norges Blindeforbund', ['ffo', 'blindeforbundet']],
+    ['mental-helse', 'Mental Helse', ['ffo']],
+    ['ms-forbundet', 'MS-forbundet', ['ffo'], 'Multippel sklerose'],
+    ['adhd-norge', 'ADHD Norge', ['ffo']],
+    ['autismeforeningen', 'Autismeforeningen', ['ffo']],
+    ['dysleksi-norge', 'Dysleksi Norge', ['ffo']],
+    ['epilepsiforbundet', 'Epilepsiforbundet', ['ffo']],
+    ['parkinsonforbundet', 'Norges Parkinsonforbund', ['ffo']],
+    ['fibromyalgiforbundet', 'Norges Fibromyalgi Forbund', ['ffo']],
+    ['psoriasisforbundet', 'Psoriasis- og eksemforbundet', ['ffo', 'hudportalen'], 'Hudportalen'],
+    ['lnt', 'LNT', ['ffo', 'lnt'], 'Landsforeningen for nyrepasienter og transplanterte'],
+    ['mage-tarmforbundet', 'Mage-tarmforbundet', ['ffo'], 'LMF'],
+    ['ryggforeningen', 'Ryggforeningen i Norge', ['ffo']],
+    ['profo', 'Prostatakreftforeningen', ['ffo'], 'PROFO'],
+    ['annen-ffo', 'Annen forening i FFO', ['ffo'], 'Funksjonshemmedes Fellesorganisasjon', 'pasientforening'],
+  ),
+  ...medlemskap(
+    'forening',
+    ['nkk', 'Norsk Kennel Klub', null, 'NKK', 'hund', 'hundeklubb'],
+    ['bondelaget', 'Norges Bondelag', ['bondelaget', 'agrol'], 'Agrol'],
+    ['korpsforbundet', 'Norges Musikkorps Forbund', null, 'korps', 'NMF'],
+    ['korforbundet', 'Norges Korforbund', null, 'kor'],
+    ['sanitetskvinnene', 'Sanitetskvinnene', null, 'Norske Kvinners Sanitetsforening'],
+    ['husflidslaget', 'Norges Husflidslag'],
+    ['hageselskapet', 'Hageselskapet', null, 'Det norske hageselskap'],
+    ['bygdekvinnelaget', 'Norges Bygdekvinnelag', ['agrol'], 'Agrol'],
+    ['bygdeungdomslaget', 'Norges Bygdeungdomslag', ['agrol'], 'NBU', 'Agrol'],
+    ['smabrukarlaget', 'Norsk Bonde- og Småbrukarlag', null, 'NBS'],
+    ['felleskjopet', 'Felleskjøpet Agri, medlem', ['agrol'], 'Agrol'],
+    ['fortidsminneforeningen', 'Fortidsminneforeningen'],
+    ['nrof', 'Norske Reserveoffiserers Forbund', null, 'NROF'],
+    ['nrrl', 'Norsk Radio Relæ Liga', null, 'NRRL', 'radioamatør'],
+  ),
   forsikring('gjensidige', 'Gjensidige'),
   forsikring('if', 'If'),
   forsikring('sparebank1-forsikring', 'SpareBank 1 Forsikring', 'Fremtind'),
@@ -178,6 +300,33 @@ export const kort: Kort[] = [
   kredittkort('nordea-mastercard', 'Nordea Mastercard', 'Nordea Gold', 'Nordea Premium'),
   kredittkort('bank-norwegian', 'Bank Norwegian', 'Norwegian-kortet'),
   kredittkort('remember', 're:member', 'remember black', 'remember gold'),
+  kredittkort('instabank', 'Instabank'),
+  kredittkort('handelsbanken', 'Handelsbanken'),
   kredittkort('sparebank1-ung', 'SpareBank 1 Kredittkort Ung'),
   kredittkort('lofavor-ung', 'LOfavør Kredittkort Ung'),
+  ...medlemskap(
+    'kundeklubb',
+    ['trumf', 'Trumf', null, 'KIWI', 'MENY', 'SPAR', 'Joker'],
+    ['coop-medlem', 'Coop medlem', null, 'Extra', 'Coop Mega', 'Coop Prix', 'Obs'],
+    ['rema-1000', 'REMA 1000-appen'],
+    ['circle-k-extra', 'Circle K EXTRA'],
+    ['strawberry-medlem', 'Strawberry', null, 'Nordic Choice', 'hotell'],
+    ['vy-gronn-reise', 'Vy Grønn Reise', null, 'tog'],
+  ),
+  ...medlemskap(
+    'mobil-og-strom',
+    ['talkmore', 'Talkmore'],
+    ['ice', 'ice'],
+    ['nte', 'NTE', null, 'Trøndelag'],
+    ['haugaland-kraft', 'Haugaland Kraft', null, 'HK Kundefordel'],
+    ['ishavskraft', 'Ishavskraft'],
+  ),
+  ...medlemskap(
+    'avis',
+    ['aftenposten', 'Aftenposten', null, 'A-kortet'],
+    ['bergens-tidende', 'Bergens Tidende', null, 'BT'],
+    ['stavanger-aftenblad', 'Stavanger Aftenblad', null, 'Aftenbladet'],
+    ['fedrelandsvennen', 'Fædrelandsvennen', null, 'FVN'],
+    ['agderposten', 'Agderposten'],
+  ),
 ];

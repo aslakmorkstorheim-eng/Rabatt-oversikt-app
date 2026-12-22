@@ -13,6 +13,7 @@
     "expo-router": "~58.1.1",
     "expo-status-bar": "~58.0.6",
     "expo-task-manager": "~58.0.16",
+    "expo-updates": "~58.0.24",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",
@@ -22,10 +23,12 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "patch-package": "^8.0.1",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   },
   "scripts": {
+    "postinstall": "patch-package",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",

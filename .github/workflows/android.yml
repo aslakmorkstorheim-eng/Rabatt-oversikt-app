@@ -16,6 +16,12 @@ jobs:
   bygg:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      NODE_ENV: production
+      # Bygg fra en gren bruker dataene på grenen, så den kan prøves før den slås sammen med main.
+      EXPO_PUBLIC_DATA_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/data
+      # På en gren prøves det at appen oppdaterer seg selv, med en oppdatering fra maskinen her.
+      OPPDATERING_URL: ${{ github.ref != 'refs/heads/main' && 'http://10.0.2.2:8099/android.json' || '' }}
     defaults:
       run:
         working-directory: app
@@ -30,14 +36,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - run: npm ci
+      - run: npm ci --include=dev
       - run: npx expo prebuild --platform android --no-install
       - name: Bygg appen
         working-directory: app/android
-        env:
-          NODE_ENV: production
-          # Bygg fra en gren bruker dataene på grenen, så den kan prøves før den slås sammen med main.
-          EXPO_PUBLIC_DATA_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/data
         # x86_64 er for emulatoren under. Telefoner bruker de to andre.
         run: ./gradlew --no-daemon :app:assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
       - run: mv android/app/build/outputs/apk/release/app-release.apk ../rabattoversikt.apk
@@ -45,6 +47,15 @@ jobs:
         with:
           name: apk
           path: rabattoversikt.apk
+      - name: Lag oppdateringen til apper som er installert
+        run: |
+          npx expo export --platform android --output-dir ../eksport
+          node skript/lag-oppdatering.mjs ../eksport ../oppdatering \
+            "$(unzip -p ../rabattoversikt.apk assets/fingerprint)" ${{ github.ref != 'refs/heads/main' && '2030-01-01' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oppdatering
+          path: oppdatering
       - name: Gi emulatoren tilgang til maskinvaren
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
@@ -57,7 +68,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
-          script: node app/test/emulator.mjs rabattoversikt.apk
+          script: node app/test/emulator.mjs rabattoversikt.apk ${{ github.ref != 'refs/heads/main' && 'oppdatering' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,8 +89,20 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: oppdatering
+          path: oppdatering
       # Samme utgivelse oppdateres hver gang, så lenken til appen er fast.
       - run: |
           gh release view android || gh release create android --target main --title 'Rabattoversikt for Android' \
             --notes 'Last ned rabattoversikt.apk på telefonen og åpne filen. Nye versjoner kan installeres oppå den gamle.'
           gh release upload android rabattoversikt.apk --clobber
+      # Appen ser etter android.json når den åpnes. Den legges ut til slutt, når filene den viser til er på plass.
+      - run: |
+          gh release view oppdatering || gh release create oppdatering --target main --latest=false \
+            --title 'Oppdateringer til appen' \
+            --notes 'Filer som appen henter selv. Skal du installere appen, bruker du «Rabattoversikt for Android».'
+          mv oppdatering/android.json .
+          gh release upload oppdatering oppdatering/* --clobber
+          gh release upload oppdatering android.json --clobber
