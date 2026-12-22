@@ -51,6 +51,9 @@ adb('install', '-r', process.argv[2]);
 for (const lov of ['ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'ACCESS_BACKGROUND_LOCATION', 'POST_NOTIFICATIONS']) {
   skall('pm', 'grant', APP, `android.permission.${lov}`);
 }
+// Androids overvåking av områder krever Google-posisjonsnøyaktighet, som er av på en ny emulator.
+skall('settings', 'put', 'secure', 'location_mode', '3');
+skall('content', 'insert', '--uri', 'content://com.google.settings/partner', '--bind', 'name:s:network_location_opt_in', '--bind', 'value:s:1');
 gåTil(VED_KIWI);
 // Emulatoren er treg rett etter oppstart, og meldinger om det legger seg over appen.
 skall('settings', 'put', 'global', 'hide_error_dialogs', '1');
@@ -72,13 +75,25 @@ bilde('2-naer-deg');
 trykk(await til('viser varselbryteren', finn(/^Varsle meg ved butikker$/, 'Switch')));
 await vent(3000);
 bilde('3-varsler');
-skall('input', 'keyevent', 'HOME');
 
-// Den nærmeste SPAR-butikken ligger 760 meter unna.
 const { posisjoner } = JSON.parse(readFileSync('data/posisjoner.json', 'utf8'));
 const avstand = ([bredde, lengde]) => Math.hypot(bredde - VED_KIWI[0], (lengde - VED_KIWI[1]) / 2);
-const mål = posisjoner.spar.reduce((a, b) => (avstand(a) < avstand(b) ? a : b));
-await til('varsler ved SPAR', () => (gåTil(mål), varsler().some((v) => v.includes('SPAR'))), 240);
+const nærmeste = (id) => posisjoner[id].reduce((a, b) => (avstand(a) < avstand(b) ? a : b));
+const logg = () => {
+  console.log(skall('logcat', '-d').split('\n').filter((l) => /geofenc|TaskService|TaskManager|ReactNativeJS/i.test(l)).slice(-40).join('\n'));
+  console.log(skall('dumpsys', 'location').split('\n').filter((l) => /last location|rabatt|ProviderRequest/i.test(l)).slice(0, 30).join('\n'));
+};
+
+const spar = nærmeste('spar');
+try {
+  await til('varsler ved SPAR mens appen er åpen', () => (gåTil(spar), varsler().some((v) => v.includes('SPAR'))), 120);
+} catch (feil) {
+  logg();
+  console.log(feil.message);
+}
+skall('input', 'keyevent', 'HOME');
+const kiwi = nærmeste('kiwi');
+await til('varsler ved KIWI med appen i bakgrunnen', () => (gåTil(kiwi), varsler().some((v) => v.includes('KIWI'))), 240).finally(logg);
 console.log(varsler());
 skall('cmd', 'statusbar', 'expand-notifications');
 await vent(1500);
