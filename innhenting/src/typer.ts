@@ -14,7 +14,7 @@ export type Program = z.infer<typeof Program>;
 export const Kort = z.object({
   id: z.string(),
   navn: z.string(),
-  type: z.enum(['fagforening', 'kredittkort', 'medlemskap']),
+  type: z.enum(['fagforening', 'kredittkort', 'medlemskap', 'forsikring']),
   programmer: z.array(z.string()).min(1),
   /** Forkortelser og tidligere navn som det går an å søke på. */
   alias: z.array(z.string()).default([]),

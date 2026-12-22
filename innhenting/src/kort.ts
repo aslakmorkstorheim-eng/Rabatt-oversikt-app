@@ -5,13 +5,12 @@ type Forbund = [id: string, navn: string, ...alias: string[]];
 const medlemmer = (programmer: string[], ...forbund: Forbund[]) =>
   forbund.map(([id, navn, ...alias]): Kort => ({ id, navn, type: 'fagforening', programmer, alias }));
 
-const kredittkort = (id: string, navn: string, ...alias: string[]): Kort => ({
-  id,
-  navn,
-  type: 'kredittkort',
-  programmer: [id],
-  alias,
-});
+const medEgenKilde =
+  (type: Kort['type']) =>
+  (id: string, navn: string, ...alias: string[]): Kort => ({ id, navn, type, programmer: [id], alias });
+
+const kredittkort = medEgenKilde('kredittkort');
+const forsikring = medEgenKilde('forsikring');
 
 /** Medlemmer per 31.12.2025 (SSB, tabell 03546). Appen viser de største forbundene først. */
 const STØRRELSE: Record<string, number> = {
@@ -72,6 +71,13 @@ const STØRRELSE: Record<string, number> = {
   logopedforbundet: 862,
   manuellterapeutforeningen: 583,
   skatterevisorene: 498,
+  lederne: 19237,
+  journalistlaget: 8629,
+  farmaceutene: 5204,
+  jordmorforeningen: 2228,
+  filmforbundet: 1824,
+  skuespillerforbundet: 1662,
+  dansekunstnere: 868,
 };
 
 const forbund: Kort[] = [
@@ -89,21 +95,15 @@ const forbund: Kort[] = [
     ['sjomannsforbundet', 'Norsk Sjømannsforbund'],
     ['jernbaneforbundet', 'Norsk Jernbaneforbund', 'NJF'],
     ['creo', 'Creo', 'Musikernes fellesorganisasjon'],
-    ['nof', 'Norges offisers- og spesialistforbund (NOF)'],
     ['sjooffisersforbundet', 'Norsk Sjøoffisersforbund', 'NSOF'],
     ['skolenes-landsforbund', 'Skolenes landsforbund'],
     ['fengsels-og-friomsorgsforbundet', 'Norsk Fengsels- og Friomsorgsforbund', 'NFF'],
     ['lokomotivforerforbundet', 'Norsk Lokomotivførerforbund'],
-    ['flygerforbundet', 'Norsk Flygerforbund'],
-    ['manuellterapeutforeningen', 'Norsk Manuellterapeutforening'],
   ),
   ...medlemmer(
     ['ys'],
     ['delta', 'Delta', 'Negotia'],
     ['parat', 'Parat'],
-    ['ytf', 'Yrkestrafikkforbundet (YTF)'],
-    ['safe', 'SAFE'],
-    ['bfo', 'Befalets Fellesorganisasjon (BFO)'],
     ['skolelederforbundet', 'Skolelederforbundet'],
     ['ky', 'Kriminalomsorgens Yrkesforbund (KY)'],
     ['tollerforbundet', 'Norsk Tollerforbund'],
@@ -115,15 +115,12 @@ const forbund: Kort[] = [
   ...medlemmer(['unio', 'politiets-fellesforbund'], ['politiets-fellesforbund', 'Politiets Fellesforbund (PF)']),
   ...medlemmer(
     ['unio'],
-    ['fysioterapeutforbundet', 'Norsk Fysioterapeutforbund', 'NFF'],
     ['maskinistforbundet', 'Det norske maskinistforbund'],
     ['akademikerforbundet', 'Akademikerforbundet'],
-    ['ergoterapeutforbundet', 'Norsk Ergoterapeutforbund'],
     ['radiografforbundet', 'Norsk Radiografforbund'],
     ['spir', 'Spir', 'Presteforeningen Diakonforbundet Kirkelig Undervisningsforbund'],
     ['bibliotekarforbundet', 'Bibliotekarforbundet'],
     ['tannpleierforeningen', 'Norsk Tannpleierforening'],
-    ['logopedforbundet', 'Norsk logopedforbund'],
     ['skatterevisorene', 'Skatterevisorenes Forening'],
   ),
   ...medlemmer(
@@ -134,7 +131,6 @@ const forbund: Kort[] = [
     ['lektorlaget', 'Norsk Lektorlag'],
     ['naturviterne', 'Naturviterne'],
     ['tannlegeforeningen', 'Tannlegeforeningen', 'Den norske tannlegeforening'],
-    ['arkitektenes', 'Arkitektenes fagforbund (AFAG)'],
     ['veterinaerforeningen', 'Veterinærforeningen', 'Den norske veterinærforening'],
     ['samfunnsokonomene', 'Samfunnsøkonomene'],
     ['kol', 'Krigsskoleutdannede offiserers landsforening (KOL)'],
@@ -143,6 +139,23 @@ const forbund: Kort[] = [
   ...medlemmer(['nito'], ['nito', 'NITO', 'Norges Ingeniør- og Teknologorganisasjon']),
   ...medlemmer(['econa'], ['econa', 'Econa', 'Siviløkonomene']),
   ...medlemmer(['juristforbundet'], ['juristforbundet', 'Juristforbundet']),
+  ...medlemmer(['lofavor', 'nof'], ['nof', 'Norges offisers- og spesialistforbund (NOF)']),
+  ...medlemmer(['lofavor', 'flygerforbundet'], ['flygerforbundet', 'Norsk Flygerforbund']),
+  ...medlemmer(['lofavor', 'manuellterapeutforeningen'], ['manuellterapeutforeningen', 'Norsk Manuellterapeutforening']),
+  ...medlemmer(['ys', 'ytf'], ['ytf', 'Yrkestrafikkforbundet (YTF)']),
+  ...medlemmer(['ys', 'safe'], ['safe', 'SAFE']),
+  ...medlemmer(['ys', 'bfo'], ['bfo', 'Befalets Fellesorganisasjon (BFO)']),
+  ...medlemmer(['unio', 'fysioterapeutforbundet'], ['fysioterapeutforbundet', 'Norsk Fysioterapeutforbund', 'NFF']),
+  ...medlemmer(['unio', 'ergoterapeutforbundet'], ['ergoterapeutforbundet', 'Norsk Ergoterapeutforbund']),
+  ...medlemmer(['unio', 'logopedforbundet'], ['logopedforbundet', 'Norsk logopedforbund']),
+  ...medlemmer(['akademikerne-pluss', 'arkitektenes'], ['arkitektenes', 'Arkitektenes fagforbund (AFAG)']),
+  ...medlemmer(['lederne'], ['lederne', 'Lederne', 'Norges Arbeidslederforbund NALF']),
+  ...medlemmer(['farmaceutene'], ['farmaceutene', 'Farmaceutene', 'Norges Farmaceutiske Forening NFF']),
+  ...medlemmer(['journalistlaget'], ['journalistlaget', 'Norsk Journalistlag (NJ)']),
+  ...medlemmer(['jordmorforeningen'], ['jordmorforeningen', 'Den norske jordmorforening']),
+  ...medlemmer(['filmforbundet'], ['filmforbundet', 'Norsk Filmforbund']),
+  ...medlemmer(['skuespillerforbundet'], ['skuespillerforbundet', 'Norsk Skuespillerforbund']),
+  ...medlemmer(['dansekunstnere'], ['dansekunstnere', 'Norske Dansekunstnere']),
   ...medlemmer(['finansforbundet'], ['finansforbundet', 'Finansforbundet']),
 ];
 
@@ -151,6 +164,13 @@ export const kort: Kort[] = [
   ...forbund.sort((a, b) => (STØRRELSE[b.id] ?? 0) - (STØRRELSE[a.id] ?? 0)),
   { id: 'obos', navn: 'OBOS', type: 'medlemskap', programmer: ['obos'], alias: [] },
   { id: 'naf', navn: 'NAF', type: 'medlemskap', programmer: ['naf'], alias: [] },
+  forsikring('gjensidige', 'Gjensidige'),
+  forsikring('if', 'If'),
+  forsikring('sparebank1-forsikring', 'SpareBank 1 Forsikring', 'Fremtind'),
+  forsikring('tryg', 'Tryg'),
+  forsikring('storebrand-forsikring', 'Storebrand Forsikring'),
+  forsikring('frende', 'Frende'),
+  forsikring('agria', 'Agria Dyreforsikring'),
   kredittkort('trumf-kredittkort', 'Trumf Kredittkort', 'Trumf Visa', 'NorgesGruppen'),
   kredittkort('coop-mastercard', 'Coop Mastercard'),
   kredittkort('circle-k-mastercard', 'Circle K EXTRA Mastercard'),

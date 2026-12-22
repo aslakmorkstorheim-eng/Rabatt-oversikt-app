@@ -101,6 +101,12 @@ test('leser flere fordeler fra samme side', async () => {
   expect((await les({ utelat: /^rabatter/i })).map((r) => r.tittel)).toEqual(['H&M', 'Avis bilutleie', 'Andre tilbud']);
 });
 
+test('publiseringsdato klistret foran teksten blir ikke en del av rabatten', async () => {
+  const html = '<main><h1>Avtaler</h1><h3>Maling</h3><p>16.01.202015 % rabatt på maling</p></main>';
+  const [maling] = await samle({ program: kilde.program, sider: ['https://eksempel.no/avtaler'] }, async () => html);
+  expect(maling).toMatchObject({ beskrivelse: '15 % rabatt på maling', verdi: { tall: 15 } });
+});
+
 test('leser utdrag, og feiler når teksten er borte', async () => {
   const url = 'https://eksempel.no/kort';
   const les = (html: string) =>
@@ -117,5 +123,13 @@ test('leser utdrag, og feiler når teksten er borte', async () => {
       butikker: ['circle-k'],
     },
   ]);
+  const vilkår = { url, tittel: 'Dekk', mønster: /rabatt på dekk/, butikker: [], gjelder: 'Gjelder deg med bilforsikring.' };
+  const [dekk] = await samle({ program: kilde.program, utdrag: [vilkår] }, async () => '<li>10 % rabatt på dekk</li>');
+  expect(dekk?.beskrivelse).toBe('10 % rabatt på dekk. Gjelder deg med bilforsikring.');
+  const [mat] = await samle(
+    { program: kilde.program, utdrag: [{ url, tittel: 'Mat', mønster: /rabatt på mat/, butikker: [] }] },
+    async () => '<p>5 % rabatt på mat. Skriv til [email protected] for kode.</p>',
+  );
+  expect(mat?.beskrivelse).toBe('5 % rabatt på mat.');
   await expect(les('<p>Nytt design</p>')).rejects.toThrow('Drivstoff');
 });

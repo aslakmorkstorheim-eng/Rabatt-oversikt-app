@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-22T11:32:04.207Z",
+ "oppdatert": "2026-12-22T14:59:34.091Z",
  "kort": [
   {
    "id": "fagforbundet",
@@ -216,6 +216,17 @@
    "alias": []
   },
   {
+   "id": "lederne",
+   "navn": "Lederne",
+   "type": "fagforening",
+   "programmer": [
+    "lederne"
+   ],
+   "alias": [
+    "Norges Arbeidslederforbund NALF"
+   ]
+  },
+  {
    "id": "politiets-fellesforbund",
    "navn": "Politiets Fellesforbund (PF)",
    "type": "fagforening",
@@ -239,7 +250,8 @@
    "navn": "Yrkestrafikkforbundet (YTF)",
    "type": "fagforening",
    "programmer": [
-    "ys"
+    "ys",
+    "ytf"
    ],
    "alias": []
   },
@@ -248,7 +260,8 @@
    "navn": "SAFE",
    "type": "fagforening",
    "programmer": [
-    "ys"
+    "ys",
+    "safe"
    ],
    "alias": []
   },
@@ -268,7 +281,8 @@
    "navn": "Befalets Fellesorganisasjon (BFO)",
    "type": "fagforening",
    "programmer": [
-    "ys"
+    "ys",
+    "bfo"
    ],
    "alias": []
   },
@@ -297,7 +311,8 @@
    "navn": "Norsk Fysioterapeutforbund",
    "type": "fagforening",
    "programmer": [
-    "unio"
+    "unio",
+    "fysioterapeutforbundet"
    ],
    "alias": [
     "NFF"
@@ -308,7 +323,8 @@
    "navn": "Norges offisers- og spesialistforbund (NOF)",
    "type": "fagforening",
    "programmer": [
-    "lofavor"
+    "lofavor",
+    "nof"
    ],
    "alias": []
   },
@@ -318,6 +334,15 @@
    "type": "fagforening",
    "programmer": [
     "akademikerne-pluss"
+   ],
+   "alias": []
+  },
+  {
+   "id": "journalistlaget",
+   "navn": "Norsk Journalistlag (NJ)",
+   "type": "fagforening",
+   "programmer": [
+    "journalistlaget"
    ],
    "alias": []
   },
@@ -366,7 +391,8 @@
    "navn": "Arkitektenes fagforbund (AFAG)",
    "type": "fagforening",
    "programmer": [
-    "akademikerne-pluss"
+    "akademikerne-pluss",
+    "arkitektenes"
    ],
    "alias": []
   },
@@ -389,11 +415,23 @@
    "alias": []
   },
   {
+   "id": "farmaceutene",
+   "navn": "Farmaceutene",
+   "type": "fagforening",
+   "programmer": [
+    "farmaceutene"
+   ],
+   "alias": [
+    "Norges Farmaceutiske Forening NFF"
+   ]
+  },
+  {
    "id": "ergoterapeutforbundet",
    "navn": "Norsk Ergoterapeutforbund",
    "type": "fagforening",
    "programmer": [
-    "unio"
+    "unio",
+    "ergoterapeutforbundet"
    ],
    "alias": []
   },
@@ -467,11 +505,21 @@
    "alias": []
   },
   {
+   "id": "jordmorforeningen",
+   "navn": "Den norske jordmorforening",
+   "type": "fagforening",
+   "programmer": [
+    "jordmorforeningen"
+   ],
+   "alias": []
+  },
+  {
    "id": "flygerforbundet",
    "navn": "Norsk Flygerforbund",
    "type": "fagforening",
    "programmer": [
-    "lofavor"
+    "lofavor",
+    "flygerforbundet"
    ],
    "alias": []
   },
@@ -503,6 +551,15 @@
    "alias": []
   },
   {
+   "id": "filmforbundet",
+   "navn": "Norsk Filmforbund",
+   "type": "fagforening",
+   "programmer": [
+    "filmforbundet"
+   ],
+   "alias": []
+  },
+  {
    "id": "bibliotekarforbundet",
    "navn": "Bibliotekarforbundet",
    "type": "fagforening",
@@ -521,6 +578,15 @@
    "alias": []
   },
   {
+   "id": "skuespillerforbundet",
+   "navn": "Norsk Skuespillerforbund",
+   "type": "fagforening",
+   "programmer": [
+    "skuespillerforbundet"
+   ],
+   "alias": []
+  },
+  {
    "id": "tannpleierforeningen",
    "navn": "Norsk Tannpleierforening",
    "type": "fagforening",
@@ -530,11 +596,21 @@
    "alias": []
   },
   {
+   "id": "dansekunstnere",
+   "navn": "Norske Dansekunstnere",
+   "type": "fagforening",
+   "programmer": [
+    "dansekunstnere"
+   ],
+   "alias": []
+  },
+  {
    "id": "logopedforbundet",
    "navn": "Norsk logopedforbund",
    "type": "fagforening",
    "programmer": [
-    "unio"
+    "unio",
+    "logopedforbundet"
    ],
    "alias": []
   },
@@ -543,7 +619,8 @@
    "navn": "Norsk Manuellterapeutforening",
    "type": "fagforening",
    "programmer": [
-    "lofavor"
+    "lofavor",
+    "manuellterapeutforeningen"
    ],
    "alias": []
   },
@@ -571,6 +648,71 @@
    "type": "medlemskap",
    "programmer": [
     "naf"
+   ],
+   "alias": []
+  },
+  {
+   "id": "gjensidige",
+   "navn": "Gjensidige",
+   "type": "forsikring",
+   "programmer": [
+    "gjensidige"
+   ],
+   "alias": []
+  },
+  {
+   "id": "if",
+   "navn": "If",
+   "type": "forsikring",
+   "programmer": [
+    "if"
+   ],
+   "alias": []
+  },
+  {
+   "id": "sparebank1-forsikring",
+   "navn": "SpareBank 1 Forsikring",
+   "type": "forsikring",
+   "programmer": [
+    "sparebank1-forsikring"
+   ],
+   "alias": [
+    "Fremtind"
+   ]
+  },
+  {
+   "id": "tryg",
+   "navn": "Tryg",
+   "type": "forsikring",
+   "programmer": [
+    "tryg"
+   ],
+   "alias": []
+  },
+  {
+   "id": "storebrand-forsikring",
+   "navn": "Storebrand Forsikring",
+   "type": "forsikring",
+   "programmer": [
+    "storebrand-forsikring"
+   ],
+   "alias": []
+  },
+  {
+   "id": "frende",
+   "navn": "Frende",
+   "type": "forsikring",
+   "programmer": [
+    "frende"
+   ],
+   "alias": []
+  },
+  {
+   "id": "agria",
+   "navn": "Agria Dyreforsikring",
+   "type": "forsikring",
+   "programmer": [
+    "agria"
    ],
    "alias": []
   },
@@ -744,6 +886,126 @@
    "url": "https://www.finansforbundet.no/medlemskap/medlemsfordeler/"
   },
   {
+   "id": "lederne",
+   "navn": "Lederne",
+   "url": "https://lederne.no/medlemsfordel/"
+  },
+  {
+   "id": "farmaceutene",
+   "navn": "Farmaceutene",
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/"
+  },
+  {
+   "id": "journalistlaget",
+   "navn": "Norsk Journalistlag",
+   "url": "https://www.nj.no/medlemskap/medlemsfordeler/"
+  },
+  {
+   "id": "jordmorforeningen",
+   "navn": "Den norske jordmorforening",
+   "url": "https://jordmorforeningen.no/medlemskap/medlemsfordeler"
+  },
+  {
+   "id": "filmforbundet",
+   "navn": "Norsk Filmforbund",
+   "url": "https://filmforbundet.no/medlemsfordeler"
+  },
+  {
+   "id": "skuespillerforbundet",
+   "navn": "Norsk Skuespillerforbund",
+   "url": "https://www.skuespillerforbundet.no/medlemskap/medlemsfordeler"
+  },
+  {
+   "id": "dansekunstnere",
+   "navn": "Norske Dansekunstnere",
+   "url": "https://norskedansekunstnere.no/medlem/medlemsfordeler"
+  },
+  {
+   "id": "nof",
+   "navn": "Norges offisers- og spesialistforbund",
+   "url": "https://nof.no/medlemsfordeler"
+  },
+  {
+   "id": "flygerforbundet",
+   "navn": "Norsk Flygerforbund",
+   "url": "https://flyger.no/medlemskap/medlemsfordeler"
+  },
+  {
+   "id": "manuellterapeutforeningen",
+   "navn": "Norsk Manuellterapeutforening",
+   "url": "https://manuell.no/rabattavtaler"
+  },
+  {
+   "id": "ytf",
+   "navn": "Yrkestrafikkforbundet",
+   "url": "https://ytf.no/medlemsfordeler"
+  },
+  {
+   "id": "safe",
+   "navn": "SAFE",
+   "url": "https://safe.no/medlemsfordeler/safe-fordeler/"
+  },
+  {
+   "id": "bfo",
+   "navn": "Befalets Fellesorganisasjon",
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler"
+  },
+  {
+   "id": "fysioterapeutforbundet",
+   "navn": "Norsk Fysioterapeutforbund",
+   "url": "https://fysio.no/medlemskap/medlemsfordeler-og-rabatter"
+  },
+  {
+   "id": "ergoterapeutforbundet",
+   "navn": "Norsk Ergoterapeutforbund",
+   "url": "https://ergoterapeutene.org/medlemskap/medlemsfordeler"
+  },
+  {
+   "id": "logopedforbundet",
+   "navn": "Norsk logopedforbund",
+   "url": "https://norsklogopedforbund.no/medlem/medlemsfordeler"
+  },
+  {
+   "id": "arkitektenes",
+   "navn": "Arkitektenes fagforbund",
+   "url": "https://afag.no/medlemskap-i-afag/medlemsfordeler"
+  },
+  {
+   "id": "gjensidige",
+   "navn": "Gjensidige",
+   "url": "https://www.gjensidige.no/kundefordeler"
+  },
+  {
+   "id": "if",
+   "navn": "If",
+   "url": "https://www.if.no/privat/forsikring/kundefordeler"
+  },
+  {
+   "id": "sparebank1-forsikring",
+   "navn": "SpareBank 1 Forsikring",
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/kundefordeler.html"
+  },
+  {
+   "id": "tryg",
+   "navn": "Tryg",
+   "url": "https://www.tryg.no/fordeler-hos-tryg"
+  },
+  {
+   "id": "storebrand-forsikring",
+   "navn": "Storebrand Forsikring",
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler"
+  },
+  {
+   "id": "frende",
+   "navn": "Frende",
+   "url": "https://www.frende.no/fa-opptil-17-i-totalkunderabatt/"
+  },
+  {
+   "id": "agria",
+   "navn": "Agria Dyreforsikring",
+   "url": "https://www.agria.no/fordeler/"
+  },
+  {
    "id": "circle-k-mastercard",
    "navn": "Circle K EXTRA Mastercard",
    "url": "https://www.circlek.no/mastercard"
@@ -792,122 +1054,242 @@
  "kilder": [
   {
    "programId": "naf",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "obos",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "lofavor",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "ys",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "unio",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "akademikerne-pluss",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "nsf",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "utdanningsforbundet",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "forskerforbundet",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "politiets-fellesforbund",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "tekna",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "nito",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "econa",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "juristforbundet",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "finansforbundet",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "lederne",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "farmaceutene",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "journalistlaget",
+   "sistHentet": null,
+   "feil": "Fant ikke teksten om «EVO» på https://www.nj.no/medlemskap/medlemsfordeler/"
+  },
+  {
+   "programId": "jordmorforeningen",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "filmforbundet",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "skuespillerforbundet",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "dansekunstnere",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "nof",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "flygerforbundet",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "manuellterapeutforeningen",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "ytf",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "safe",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "bfo",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "fysioterapeutforbundet",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "ergoterapeutforbundet",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "logopedforbundet",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "arkitektenes",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "gjensidige",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "if",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "sparebank1-forsikring",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "tryg",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "storebrand-forsikring",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "frende",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
+   "feil": null
+  },
+  {
+   "programId": "agria",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "circle-k-mastercard",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "esso-mastercard",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "coop-mastercard",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "trumf-kredittkort",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "nordea-mastercard",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "bank-norwegian",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "remember",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "sparebank1-ung",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   },
   {
    "programId": "lofavor-ung",
-   "sistHentet": "2026-12-22T11:32:04.207Z",
+   "sistHentet": "2026-12-22T14:59:34.091Z",
    "feil": null
   }
  ],
@@ -2070,22 +2452,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-704f4e3d9e",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Liseberg Grand Curiosa Hotel",
-   "beskrivelse": "Som OBOS-medlem får du inntil 20 % rabatt på overnatting hos Liseberg Grand Curiosa Hotel i Gøteborg i Sverige.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": true,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/liseberg-grand-curiosa-hotel",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-fb585bd8ae",
    "programId": "obos",
    "butikker": [
@@ -2120,34 +2486,52 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-3818a6fb72",
+   "id": "obos-704f4e3d9e",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Hotel Hasselbacken",
-   "beskrivelse": "Som OBOS-medlem har du 20 % rabatt på rom på Hotel Hasselbacken i Stockholm. Medlemmer har gode medlemsfordeler både i Norge og Sverige.",
+   "tittel": "Liseberg Grand Curiosa Hotel",
+   "beskrivelse": "Som OBOS-medlem får du inntil 20 % rabatt på overnatting hos Liseberg Grand Curiosa Hotel i Gøteborg i Sverige.",
    "verdi": {
     "enhet": "prosent",
     "tall": 20,
-    "opptil": false,
+    "opptil": true,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/hotel-hasselbacken",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/liseberg-grand-curiosa-hotel",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-8d15e278a6",
+   "id": "obos-d3d8f32dde",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Backstage Hotel",
-   "beskrivelse": "Bo billigere med OBOS! Som medlem får du eksklusiv rabatt på Backstage Hotel. Opplev komfortabelt opphold til bedre pris og nyt hotelloppholdet ditt!",
+   "tittel": "Go Nordic Cruiseline",
+   "beskrivelse": "Som OBOS-medlem får du tilgang til faste rabatter og gode spesialtilbud på båtreiser hos Go Nordic Cruiseline.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 25,
+    "tall": 15,
     "opptil": true,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/backstage-hotel",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/go-nordic-cruiseline",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-b525a1f883",
+   "programId": "obos",
+   "butikker": [
+    "best-western"
+   ],
+   "tittel": "BWH Hotels",
+   "beskrivelse": "Som OBOS-medlem får du 10–20 % rabatt på overnatting ved alle hoteller med BWH Hotels.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/best-western-hotels--resorts",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2179,6 +2563,22 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-4d92a1d4ff",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Kristiania",
+   "beskrivelse": "20% på alle enkeltemner på nett med fleksibel oppstart, samt enkeltemner knyttet til erfaringsbasert master, MBA og Master of Science in Financial Management.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/hoyskolen-kristiania-nettstudier",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-3cf5f499c8",
    "programId": "obos",
    "butikker": [
@@ -2193,22 +2593,6 @@
     "bonus": false
    },
    "url": "https://www.obos.no/medlem/medlemsfordeler/fonus-begravelsesbyra",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-4d92a1d4ff",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Kristiania",
-   "beskrivelse": "20% på alle enkeltemner på nett med fleksibel oppstart, samt enkeltemner knyttet til erfaringsbasert master, MBA og Master of Science in Financial Management.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/hoyskolen-kristiania-nettstudier",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2231,24 +2615,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-3c5db0be89",
-   "programId": "obos",
-   "butikker": [
-    "byggmakker"
-   ],
-   "tittel": "Byggmakker",
-   "beskrivelse": "Pusse opp? Som OBOS-medlem får du 12 % fast rabatt på ordinære byggevarer hos Byggmakker, i varehus over hele landet.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 12,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/byggmakker",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-1d9bf2b167",
    "programId": "obos",
    "butikker": [
@@ -2267,34 +2633,54 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-f57451e1af",
+   "id": "obos-3c5db0be89",
    "programId": "obos",
-   "butikker": [],
-   "tittel": "Sector Alarm",
-   "beskrivelse": "Sikre hjemmet ditt mot innbrudd og brann med boligalarm fra Sector Alarm. Som OBOS-medlem kan du spare opptil 5670 kroner det første året.",
+   "butikker": [
+    "byggmakker"
+   ],
+   "tittel": "Byggmakker",
+   "beskrivelse": "Pusse opp? Som OBOS-medlem får du 12 % fast rabatt på ordinære byggevarer hos Byggmakker, i varehus over hele landet.",
    "verdi": {
-    "enhet": "kroner",
-    "tall": 5817,
-    "opptil": true,
+    "enhet": "prosent",
+    "tall": 12,
+    "opptil": false,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/sector-alarm",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/byggmakker",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-39612d126f",
+   "id": "obos-130a1e0335",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Samsung",
-   "beskrivelse": "Inntil 30 % rabatt på produkter fra Samsung, som: TV-er, smarttelefoner, nettbrett, wearables, skjermer, PC-er og hvitevarer.",
+   "tittel": "Kid Interiør",
+   "beskrivelse": "Som OBOS-medlem får du 30 % rabatt hos Kid Interiør. Et stort utvalg av gardiner, sengetøy og andre nyttige interiør til hjemmet. Finn nærmeste butikk.",
    "verdi": {
     "enhet": "prosent",
     "tall": 30,
-    "opptil": true,
+    "opptil": false,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/samsung",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/kid-interior",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-2659a1e487",
+   "programId": "obos",
+   "butikker": [
+    "bohus"
+   ],
+   "tittel": "Bohus",
+   "beskrivelse": "Som OBOS-medlem får du 15 % rabatt hos Bohus både i varehus og på nett. Bohus er Norges største landsdekkende møbel- og interiørkjede. Finn nærmeste varehus.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/bohus",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2335,6 +2721,22 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-8614caf8c9",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Nobels Fredssenter",
+   "beskrivelse": "Nobels Fredssenter presenterer fredsprisvinnerne og deres arbeid, samt historien om Alfred Nobel og Nobels fredspris.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/nobels-fredssenter",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-638273fea8",
    "programId": "obos",
    "butikker": [],
@@ -2351,34 +2753,20 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-fc3846fd32",
+   "id": "obos-16a489d0ed",
    "programId": "obos",
-   "butikker": [],
-   "tittel": "Liljevalchs",
-   "beskrivelse": "Opplev kunst i inspirerende omgivelser på Liljevalchs på Djurgården i Stockholm. Som OBOS‑medlem får du 25 % rabatt på inngangsbilletten.",
+   "butikker": [
+    "det-norske-teatret"
+   ],
+   "tittel": "Det Norske Teatret",
+   "beskrivelse": "OBOS-medlemmer får 20 prosent rabatt på Det Norske Teatret. Se programmet og bestill billetter.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 25,
+    "tall": 20,
     "opptil": false,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/25-rabatt-pa-liljevalchs",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-d7a7cd3ad3",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Norsk Folkemuseum",
-   "beskrivelse": "Velkommen til Norsk Folkemuseum på Bygdøy i Oslo. Norsk Folkemuseum er et stort friluftsmuseum som viser dagliglivets kulturhistorie i Norge fra 1500-tallet og fram til i dag.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 25,
-    "opptil": true,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/norsk-folkemuseum",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/det-norske-teatret",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2395,6 +2783,22 @@
     "bonus": false
    },
    "url": "https://www.obos.no/medlem/medlemsfordeler/talkmore",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-f57451e1af",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Sector Alarm",
+   "beskrivelse": "Sikre hjemmet ditt mot innbrudd og brann med boligalarm fra Sector Alarm. Som OBOS-medlem kan du spare opptil 5670 kroner det første året.",
+   "verdi": {
+    "enhet": "kroner",
+    "tall": 5817,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/sector-alarm",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2467,38 +2871,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-a877a62b1b",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Alpinco - Hafjell, Kvitfjell og Oppdal",
-   "beskrivelse": "Som OBOS-medlem får du 5–10 % rabatt på 1–3 dagers heiskort i Hafjell, Kvitfjell og Oppdal.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 10,
-    "opptil": true,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/alpinco-hafjell-kvitfjell-og-oppdal",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-99700eeaac",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Holmenkollen Skifestival",
-   "beskrivelse": "Som OBOS-medlem få du rabatt på billetter til Holmenkollen Skifestival.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": true,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/holmenkollen-skifestival",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-217fb60d48",
    "programId": "obos",
    "butikker": [
@@ -2517,20 +2889,36 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-4f581073fa",
+   "id": "obos-5e80a60d71",
    "programId": "obos",
    "butikker": [
-    "circle-k"
+    "lambertseter-bad"
    ],
-   "tittel": "Circle K",
-   "beskrivelse": "Som OBOS‑medlem får du rabatt på drivstoff og hurtiglading hos Circle K. Se hvor mye du sparer og hvordan du aktiverer fordelen.",
+   "tittel": "Lambertseter Bad",
+   "beskrivelse": "Er det noen svømmeglade barn eller voksne i familien? Plask rundt i bassenget på Lambertseter hele helgen til halv pris.",
    "verdi": {
-    "enhet": "øre/liter",
-    "tall": 38,
+    "enhet": "prosent",
+    "tall": 50,
     "opptil": false,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/circle-k",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/lambertseter-bad",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-a877a62b1b",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Alpinco - Hafjell, Kvitfjell og Oppdal",
+   "beskrivelse": "Som OBOS-medlem får du 5–10 % rabatt på 1–3 dagers heiskort i Hafjell, Kvitfjell og Oppdal.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/alpinco-hafjell-kvitfjell-og-oppdal",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2567,6 +2955,24 @@
     "bonus": false
    },
    "url": "https://www.obos.no/medlem/medlemsfordeler/avis",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-4f581073fa",
+   "programId": "obos",
+   "butikker": [
+    "circle-k"
+   ],
+   "tittel": "Circle K",
+   "beskrivelse": "Som OBOS‑medlem får du rabatt på drivstoff og hurtiglading hos Circle K. Se hvor mye du sparer og hvordan du aktiverer fordelen.",
+   "verdi": {
+    "enhet": "øre/liter",
+    "tall": 38,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/circle-k",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2637,6 +3043,37 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-15303272ea",
+   "programId": "obos",
+   "butikker": [
+    "kongeparken"
+   ],
+   "tittel": "Kongeparken",
+   "beskrivelse": "Som OBOS-medlem får du 25 % rabatt på dagskort i Kongeparken ved bestilling online.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/kongeparken-1",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-a9f649b4f0",
+   "programId": "obos",
+   "butikker": [
+    "hunderfossen"
+   ],
+   "tittel": "Hunderfossen",
+   "beskrivelse": "I Hunderfossen blir eventyr til virkelighet. Ta med familien på en dag med unike attraksjoner og spennende underholdning.",
+   "verdi": null,
+   "url": "https://www.obos.no/medlem/medlemsfordeler/hunderfossen-eventyrpark",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-65fcf77868",
    "programId": "obos",
    "butikker": [],
@@ -2648,147 +3085,109 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-aa0ca81e6b",
-   "programId": "obos",
-   "butikker": [
-    "tusenfryd"
-   ],
-   "tittel": "TusenFryd",
-   "beskrivelse": "Som OBOS-medlem får du opptil 25–30 % rabatt på inngangsbilletter til TusenFryd, Norges største fornøyelsespark.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": true,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/tusenfryd",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-0abbeb911f",
-   "programId": "obos",
-   "butikker": [
-    "bo-sommarland"
-   ],
-   "tittel": "Bø Sommarland",
-   "beskrivelse": "Som OBOS-medlem får du 15–30 % rabatt på billetter til Bø Sommarland, Norges største vannpark i Telemark.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": true,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/bo-sommarland",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-6ef256ffc9",
+   "id": "obos-14329135d2",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Storhamar Ishockey",
-   "beskrivelse": "Halv pris på billetter til voksen og barn - se storfavoritten i ishockey.",
+   "tittel": "Viking Fotball",
+   "beskrivelse": "OBOS-medlemmer får 20 prosent rabatt på billetter til Vikings hjemmekamper i felt P. Og 20 prosent rabatt på årets Viking-drakt. Se kampoversikten.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/viking-fotball",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-f439869391",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "LSK Kvinner",
+   "beskrivelse": "Som OBOS-medlem får du 50 % rabatt på billetter til LSK Kvinner sine hjemmekamper.",
    "verdi": {
     "enhet": "prosent",
     "tall": 50,
     "opptil": false,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/storhamar-ishockey",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/lsk-kvinner",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-6ed0b0e53d",
+   "id": "obos-1945874832",
    "programId": "obos",
    "butikker": [],
-   "tittel": "FK Eik Tønsberg",
-   "beskrivelse": "Ta turen til Tønsberg gressbane og hei fram FK Eik Tønsberg til seier på hjemmebane med OBOS-rabatt!",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/fotballklubben-eik-tonsberg",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-3f1aff55c1",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "HamKam Fotball",
-   "beskrivelse": "Bli med å heie HamKam frem til seier i Eliteserien! Som OBOS-medlem får du rabatterte priser på hjemmekampene.",
-   "verdi": null,
-   "url": "https://www.obos.no/medlem/medlemsfordeler/hamkam",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-6fbe59ebf7",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "SK Brann",
-   "beskrivelse": "Kjenn på spenningen fra Brann Stadion når Bergen sine beste kvinnelige fotballspillere, SK Brann kjemper seg til seier i både Toppserien og NM.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/sk-brann",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-9b8a195be9",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Vålerenga Ishockey",
-   "beskrivelse": "Støtt Vålerengas iskrigere på veien til nye triumfer og pokaler. OBOS-medlemmer får halv pris på billetter.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/valerenga-ishockey",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-b525a1f883",
-   "programId": "obos",
-   "butikker": [
-    "best-western"
-   ],
-   "tittel": "BWH Hotels",
-   "beskrivelse": "Som OBOS-medlem får du 10–20 % rabatt på overnatting ved alle hoteller med BWH Hotels.",
+   "tittel": "Skeid",
+   "beskrivelse": "Som OBOS-medlem får du blant annet OBOS-rabatt på Skeids hjemmekamper.",
    "verdi": {
     "enhet": "prosent",
     "tall": 20,
     "opptil": true,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/best-western-hotels--resorts",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/skeid",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-d3d8f32dde",
+   "id": "obos-82b724f165",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Go Nordic Cruiseline",
-   "beskrivelse": "Som OBOS-medlem får du tilgang til faste rabatter og gode spesialtilbud på båtreiser hos Go Nordic Cruiseline.",
+   "tittel": "OBOS-ligaen",
+   "beskrivelse": "Opplev ekte fotballglede og spenning fra fotballtribunen når klubbene i OBOS-ligaen møtes til kamp! Som OBOS-medlem får du rabatt på alle kamper i serien.",
+   "verdi": null,
+   "url": "https://www.obos.no/medlem/medlemsfordeler/obos-ligaen",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-c65eb96445",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Storhamar Håndball Elite",
+   "beskrivelse": "Kjenn på spenningen i hallen når Storhamar Håndball Elite kjemper om seier. Som OBOS-medlem får du halv pris på hjemmekampene.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 15,
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/storhamar-handball",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-8d15e278a6",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Backstage Hotel",
+   "beskrivelse": "Bo billigere med OBOS! Som medlem får du eksklusiv rabatt på Backstage Hotel. Opplev komfortabelt opphold til bedre pris og nyt hotelloppholdet ditt!",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
     "opptil": true,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/go-nordic-cruiseline",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/backstage-hotel",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-3818a6fb72",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Hotel Hasselbacken",
+   "beskrivelse": "Som OBOS-medlem har du 20 % rabatt på rom på Hotel Hasselbacken i Stockholm. Medlemmer har gode medlemsfordeler både i Norge og Sverige.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/hotel-hasselbacken",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2811,7 +3210,9 @@
   {
    "id": "obos-c19bbe0ad2",
    "programId": "obos",
-   "butikker": [],
+   "butikker": [
+    "flugger"
+   ],
    "tittel": "Flügger farve",
    "beskrivelse": "Hos Flügger farve får du produkter som gir deg det beste resultatet. Som OBOS-medlem får du 20 % rabatt på maling, tapet og utstyr – pluss fargekonsultasjon.",
    "verdi": {
@@ -2821,24 +3222,6 @@
     "bonus": false
    },
    "url": "https://www.obos.no/medlem/medlemsfordeler/flugger-farve",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-2659a1e487",
-   "programId": "obos",
-   "butikker": [
-    "bohus"
-   ],
-   "tittel": "Bohus",
-   "beskrivelse": "Som OBOS-medlem får du 15 % rabatt hos Bohus både i varehus og på nett. Bohus er Norges største landsdekkende møbel- og interiørkjede. Finn nærmeste varehus.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 15,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/bohus",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -2904,22 +3287,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-130a1e0335",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Kid Interiør",
-   "beskrivelse": "Som OBOS-medlem får du 30 % rabatt hos Kid Interiør. Et stort utvalg av gardiner, sengetøy og andre nyttige interiør til hjemmet. Finn nærmeste butikk.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/kid-interior",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-f70f0a2fb5",
    "programId": "obos",
    "butikker": [],
@@ -2964,6 +3331,22 @@
     "bonus": false
    },
    "url": "https://www.obos.no/medlem/medlemsfordeler/otovo",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-39612d126f",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Samsung",
+   "beskrivelse": "Inntil 30 % rabatt på produkter fra Samsung, som: TV-er, smarttelefoner, nettbrett, wearables, skjermer, PC-er og hvitevarer.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/samsung",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -3068,24 +3451,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-16a489d0ed",
-   "programId": "obos",
-   "butikker": [
-    "det-norske-teatret"
-   ],
-   "tittel": "Det Norske Teatret",
-   "beskrivelse": "OBOS-medlemmer får 20 prosent rabatt på Det Norske Teatret. Se programmet og bestill billetter.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/det-norske-teatret",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-3b3e542973",
    "programId": "obos",
    "butikker": [],
@@ -3093,6 +3458,22 @@
    "beskrivelse": "Start det nye året sammen med oss i Oslo Konserthus. På scenen står Reza e i Ragazzi, 11 av Norges beste sangere.",
    "verdi": null,
    "url": "https://www.obos.no/medlem/medlemsfordeler/nyttarskonsert",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-9ba5fbfa5d",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Hairspray",
+   "beskrivelse": "Som OBOS-medlem får du 20 % rabatt når Broadway-musikalen Hairspray kommer til Chateau Neuf i Oslo høsten 2027.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/hairspray",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -3147,6 +3528,22 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-fc3846fd32",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Liljevalchs",
+   "beskrivelse": "Opplev kunst i inspirerende omgivelser på Liljevalchs på Djurgården i Stockholm. Som OBOS‑medlem får du 25 % rabatt på inngangsbilletten.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/25-rabatt-pa-liljevalchs",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-055c82a56e",
    "programId": "obos",
    "butikker": [],
@@ -3163,18 +3560,18 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-8614caf8c9",
+   "id": "obos-d7a7cd3ad3",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Nobels Fredssenter",
-   "beskrivelse": "Nobels Fredssenter presenterer fredsprisvinnerne og deres arbeid, samt historien om Alfred Nobel og Nobels fredspris.",
+   "tittel": "Norsk Folkemuseum",
+   "beskrivelse": "Velkommen til Norsk Folkemuseum på Bygdøy i Oslo. Norsk Folkemuseum er et stort friluftsmuseum som viser dagliglivets kulturhistorie i Norge fra 1500-tallet og fram til i dag.",
    "verdi": {
     "enhet": "prosent",
     "tall": 25,
-    "opptil": false,
+    "opptil": true,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/nobels-fredssenter",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/norsk-folkemuseum",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -3331,6 +3728,22 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-99700eeaac",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Holmenkollen Skifestival",
+   "beskrivelse": "Som OBOS-medlem få du rabatt på billetter til Holmenkollen Skifestival.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/holmenkollen-skifestival",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-2c0e4c6705",
    "programId": "obos",
    "butikker": [],
@@ -3343,24 +3756,6 @@
     "bonus": false
    },
    "url": "https://www.obos.no/medlem/medlemsfordeler/holmenkollmarsjen",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-5e80a60d71",
-   "programId": "obos",
-   "butikker": [
-    "lambertseter-bad"
-   ],
-   "tittel": "Lambertseter Bad",
-   "beskrivelse": "Er det noen svømmeglade barn eller voksne i familien? Plask rundt i bassenget på Lambertseter hele helgen til halv pris.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/lambertseter-bad",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -3397,33 +3792,20 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-15303272ea",
+   "id": "obos-0abbeb911f",
    "programId": "obos",
    "butikker": [
-    "kongeparken"
+    "bo-sommarland"
    ],
-   "tittel": "Kongeparken",
-   "beskrivelse": "Som OBOS-medlem får du 25 % rabatt på dagskort i Kongeparken ved bestilling online.",
+   "tittel": "Bø Sommarland",
+   "beskrivelse": "Som OBOS-medlem får du 15–30 % rabatt på billetter til Bø Sommarland, Norges største vannpark i Telemark.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 25,
-    "opptil": false,
+    "tall": 30,
+    "opptil": true,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/kongeparken-1",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-a9f649b4f0",
-   "programId": "obos",
-   "butikker": [
-    "hunderfossen"
-   ],
-   "tittel": "Hunderfossen",
-   "beskrivelse": "I Hunderfossen blir eventyr til virkelighet. Ta med familien på en dag med unike attraksjoner og spennende underholdning.",
-   "verdi": null,
-   "url": "https://www.obos.no/medlem/medlemsfordeler/hunderfossen-eventyrpark",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/bo-sommarland",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -3444,6 +3826,24 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-aa0ca81e6b",
+   "programId": "obos",
+   "butikker": [
+    "tusenfryd"
+   ],
+   "tittel": "TusenFryd",
+   "beskrivelse": "Som OBOS-medlem får du opptil 25–30 % rabatt på inngangsbilletter til TusenFryd, Norges største fornøyelsespark.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/tusenfryd",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-66d993726b",
    "programId": "obos",
    "butikker": [],
@@ -3460,29 +3860,18 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-14329135d2",
+   "id": "obos-6ed0b0e53d",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Viking Fotball",
-   "beskrivelse": "OBOS-medlemmer får 20 prosent rabatt på billetter til Vikings hjemmekamper i felt P. Og 20 prosent rabatt på årets Viking-drakt. Se kampoversikten.",
+   "tittel": "FK Eik Tønsberg",
+   "beskrivelse": "Ta turen til Tønsberg gressbane og hei fram FK Eik Tønsberg til seier på hjemmebane med OBOS-rabatt!",
    "verdi": {
     "enhet": "prosent",
-    "tall": 20,
+    "tall": 50,
     "opptil": false,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/viking-fotball",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-82b724f165",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "OBOS-ligaen",
-   "beskrivelse": "Opplev ekte fotballglede og spenning fra fotballtribunen når klubbene i OBOS-ligaen møtes til kamp! Som OBOS-medlem får du rabatt på alle kamper i serien.",
-   "verdi": null,
-   "url": "https://www.obos.no/medlem/medlemsfordeler/obos-ligaen",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/fotballklubben-eik-tonsberg",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -3498,6 +3887,17 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-3f1aff55c1",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "HamKam Fotball",
+   "beskrivelse": "Bli med å heie HamKam frem til seier i Eliteserien! Som OBOS-medlem får du rabatterte priser på hjemmekampene.",
+   "verdi": null,
+   "url": "https://www.obos.no/medlem/medlemsfordeler/hamkam",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-c19e6ee5dd",
    "programId": "obos",
    "butikker": [],
@@ -3505,22 +3905,6 @@
    "beskrivelse": "Mirakelet er et faktum, KFUM-kameratene Oslo spiller i Eliteserien for tredje året på rad! Som OBOS-medlem får du halv pris på hjemmekampene deres på Ekeberg.",
    "verdi": null,
    "url": "https://www.obos.no/medlem/medlemsfordeler/kfum-oslo",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-f439869391",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "LSK Kvinner",
-   "beskrivelse": "Som OBOS-medlem får du 50 % rabatt på billetter til LSK Kvinner sine hjemmekamper.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": false,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/lsk-kvinner",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -3541,34 +3925,34 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-1945874832",
+   "id": "obos-6fbe59ebf7",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Skeid",
-   "beskrivelse": "Som OBOS-medlem får du blant annet OBOS-rabatt på Skeids hjemmekamper.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": true,
-    "bonus": false
-   },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/skeid",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-c65eb96445",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Storhamar Håndball Elite",
-   "beskrivelse": "Kjenn på spenningen i hallen når Storhamar Håndball Elite kjemper om seier. Som OBOS-medlem får du halv pris på hjemmekampene.",
+   "tittel": "SK Brann",
+   "beskrivelse": "Kjenn på spenningen fra Brann Stadion når Bergen sine beste kvinnelige fotballspillere, SK Brann kjemper seg til seier i både Toppserien og NM.",
    "verdi": {
     "enhet": "prosent",
     "tall": 50,
     "opptil": false,
     "bonus": false
    },
-   "url": "https://www.obos.no/medlem/medlemsfordeler/storhamar-handball",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/sk-brann",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-6ef256ffc9",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Storhamar Ishockey",
+   "beskrivelse": "Halv pris på billetter til voksen og barn - se storfavoritten i ishockey.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/storhamar-ishockey",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -3580,6 +3964,22 @@
    "beskrivelse": "99 kroner for voksne og 49 kroner for barn på Vålerengas hjemmekamper.",
    "verdi": null,
    "url": "https://www.obos.no/medlem/medlemsfordeler/vif-fotball-elite",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-9b8a195be9",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Vålerenga Ishockey",
+   "beskrivelse": "Støtt Vålerengas iskrigere på veien til nye triumfer og pokaler. OBOS-medlemmer får halv pris på billetter.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.obos.no/medlem/medlemsfordeler/valerenga-ishockey",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -6904,6 +7304,2045 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "lederne-32d2bdcf5b",
+   "programId": "lederne",
+   "butikker": [
+    "strawberry"
+   ],
+   "tittel": "Strawberry",
+   "beskrivelse": "Hotellavtalen med Strawberry gir gode rabatter til Ledernes medlemmer på avtalepriser: 10 prosent rabatt på alle Strawberry-hoteller i Norge og på Balkan.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://lederne.no/medlemsfordel/reise/hotell/#strawberry",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-325146dc31",
+   "programId": "lederne",
+   "butikker": [
+    "thon-hotels"
+   ],
+   "tittel": "Thon Hotels",
+   "beskrivelse": "For Business Deal gis det fast 13 prosent rabatt på våre ordinære priser.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 13,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://lederne.no/medlemsfordel/reise/hotell/#thon-hotels",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-763d963225",
+   "programId": "lederne",
+   "butikker": [
+    "farris-bad"
+   ],
+   "tittel": "Farris Bad",
+   "beskrivelse": "Ledernes medlemmer får 10 prosent rabatt på gjeldende priser på overnattings- og spatilbud på nettsidene. Prisene varierer i henhold til ukedager og i helger.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://lederne.no/medlemsfordel/reise/hotell/#farris-bad",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-0f723213a9",
+   "programId": "lederne",
+   "butikker": [
+    "sixt"
+   ],
+   "tittel": "Sixt",
+   "beskrivelse": "Medlemmer av Lederne har opptill 15 % rabatt hos Sixt både i inn- og utland.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://lederne.no/medlemsfordel/reise/billeie/#sixt",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-e4361d4849",
+   "programId": "lederne",
+   "butikker": [
+    "hertz"
+   ],
+   "tittel": "Hertz",
+   "beskrivelse": "Vår avtale med Hertz er utformet med faste priser i Norge samt gode priser i hele Europa. Avtaleprisene inkluderer fri kjørelengde (inntil 2000 km per leieforhold), kollisjonsskadeforsikring (CDW) og tyveriskadeforsikring (TP). Lokasjonsavgift, vinteravgift, drivstoff, vei- og …",
+   "verdi": null,
+   "url": "https://lederne.no/medlemsfordel/reise/billeie/#hertz",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-01788d1aa2",
+   "programId": "lederne",
+   "butikker": [],
+   "tittel": "DFDS",
+   "beskrivelse": "10 % rabatt for private reiser, både cruise og transport (altså én vei med bil). DFDS kan være behjelpelige med rabattert hotell/konferanse i København hvis du ønsker det, og tilbyr også en del forskjellige teambuilding-aktiviteter som ribb og segway. Ta kontakt for ideer og …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://lederne.no/medlemsfordel/reise/cruise/#dfds",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-ca8e15fe8e",
+   "programId": "lederne",
+   "butikker": [],
+   "tittel": "Fjord Line, cruise",
+   "beskrivelse": "10% rabatt på ordinærpris for cruise.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://lederne.no/medlemsfordel/reise/cruise/#fjord-line-cruise",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-94e82940ef",
+   "programId": "lederne",
+   "butikker": [],
+   "tittel": "Fjord Line, bil og passasjerer",
+   "beskrivelse": "10% rabatt på ordinærpris for personbil og passasjerer. Alle lugarer til ordinær pris.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://lederne.no/medlemsfordel/reise/cruise/#fjord-line-bil-og-passasjerer",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-2e37049f66",
+   "programId": "lederne",
+   "butikker": [],
+   "tittel": "Naardic trening på nett",
+   "beskrivelse": "Som medlem i Lederne får du 50 kr rabatt per måned, uansett hvilket medlemskap du velger hos Naardic.",
+   "verdi": {
+    "enhet": "kroner",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://lederne.no/medlemsfordel/helse/online-trening/#naardic-trening-på-nett",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-d7c83c4ee1",
+   "programId": "lederne",
+   "butikker": [],
+   "tittel": "Onlinepsykologene",
+   "beskrivelse": "Som medlem får du rabatt på online psykologtimer hos Onlinepsykologene.",
+   "verdi": null,
+   "url": "https://lederne.no/medlemsfordel/helse/onlinepsykologene/#onlinepsykologene",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-65f64f56ea",
+   "programId": "lederne",
+   "butikker": [],
+   "tittel": "BookBeat",
+   "beskrivelse": "I samarbeid med BookBeat får du som medlem i Lederne 90 dager gratis lytting og lesing. Velg og vrak mellom kjente romaner, spennende krimserier, inspirerende biografier og masse mer. Et perfekt tilbud å benytte seg av i ferier, når du pendler til og fra jobb, går tur eller … Gjelder nye brukere.",
+   "verdi": null,
+   "url": "https://lederne.no/medlemsfordel/rabattavtaler/bookbeat/#bookbeat",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-fd1b202a73",
+   "programId": "lederne",
+   "butikker": [],
+   "tittel": "LederNytt",
+   "beskrivelse": "Som medlem i Lederne får du en eksklusiv rabattavtale på LederNytt. Velg den løsningen som passer deg best.",
+   "verdi": null,
+   "url": "https://lederne.no/medlemsfordel/rabattavtaler/ledernytt/#ledernytt",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "lederne-6a60ec5fed",
+   "programId": "lederne",
+   "butikker": [],
+   "tittel": "Høyskolen Kristiania",
+   "beskrivelse": "Lederne har inngått en avtale med Høyskolen Kristiania som gir deg svært gode priser på ca. 220 nettemner på bachelornivå og 16 nettemner på masternivå.",
+   "verdi": null,
+   "url": "https://lederne.no/medlemsfordel/rabattavtaler/#høyskolen-kristiania",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-faab049b89",
+   "programId": "farmaceutene",
+   "butikker": [],
+   "tittel": "Tryg",
+   "beskrivelse": "Vår beste innboforsikring til en fast, lav pris. Ekstra gode rabatter på bil-, og reiseforsikring. Gratis studentforsikring.",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#tryg",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-1dc262b6b0",
+   "programId": "farmaceutene",
+   "butikker": [],
+   "tittel": "NITO kompetanse",
+   "beskrivelse": "Farmaceutene har inngått rabattavtale med NITO, som gir våre medlemmer tilgang til NITOs kursportefølje.",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#nito-kompetanse",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-ada09012e5",
+   "programId": "farmaceutene",
+   "butikker": [
+    "vianor"
+   ],
+   "tittel": "Vianor",
+   "beskrivelse": "Gode rabatter på dekk, dekkhotell og bildeler. Gjelder kjedeeide Vianor-verksteder over hele landet.",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#vianor",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-38a1dbcc56",
+   "programId": "farmaceutene",
+   "butikker": [],
+   "tittel": "Legal24",
+   "beskrivelse": "Rabatterte priser på advokattjenester for det som ikke gjelder jobb som farmasøyt.",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#legal24",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-481d911e62",
+   "programId": "farmaceutene",
+   "butikker": [
+    "strawberry"
+   ],
+   "tittel": "Strawberry",
+   "beskrivelse": "Rabatterte priser på overnatting hos Strawberry (tidligere Nordic Choice Hotels).",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#strawberry",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-d229315f51",
+   "programId": "farmaceutene",
+   "butikker": [],
+   "tittel": "Kaffebox.no",
+   "beskrivelse": "Kaffeabonnement. Super rabatt på første bestilling. Spennende kaffer, rett hjem i postkassen hver måned.",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#kaffebox-no",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-e58037664a",
+   "programId": "farmaceutene",
+   "butikker": [],
+   "tittel": "Fortellerforlaget",
+   "beskrivelse": "Barne- og ungdomsbøker til sterkt rabattert pris.",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#fortellerforlaget",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-9348e249a0",
+   "programId": "farmaceutene",
+   "butikker": [
+    "fonus"
+   ],
+   "tittel": "Fonus",
+   "beskrivelse": "Gravferdstjenester. Rabatt på flere av tjenestene og gravstener.",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#fonus",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-31e3f9b90b",
+   "programId": "farmaceutene",
+   "butikker": [],
+   "tittel": "Fjellsport.no",
+   "beskrivelse": "Sports- og frilufts utstyr til 20 % rabatt i nesten hele nettbutikken.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#fjellsport-no",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-b05b01046d",
+   "programId": "farmaceutene",
+   "butikker": [],
+   "tittel": "Derma-kurs.no",
+   "beskrivelse": "10 % rabatt på kurs i dermatologi, hudpleie og kosmetiske ingredienser.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#derma-kurs-no",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "farmaceutene-5828bc6499",
+   "programId": "farmaceutene",
+   "butikker": [
+    "brilleland"
+   ],
+   "tittel": "Brilleland",
+   "beskrivelse": "God rabatt på briller/solbriller med styrke. Rabattert synsundersøkelse og brilletilpasning.",
+   "verdi": null,
+   "url": "https://www.farmaceutene.no/bli-medlem/medlemsfordeler/#brilleland",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "jordmorforeningen-a7db23254e",
+   "programId": "jordmorforeningen",
+   "butikker": [
+    "smarthotel"
+   ],
+   "tittel": "Smarthotel",
+   "beskrivelse": "Som medlem får du tilgang til faste medlemspriser på Smarthotel. Avtalen gjelder ved flere hoteller i Norge.",
+   "verdi": null,
+   "url": "https://jordmorforeningen.no/medlemskap/medlemsfordeler#smarthotel",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "jordmorforeningen-031fa4ed87",
+   "programId": "jordmorforeningen",
+   "butikker": [],
+   "tittel": "Visma LogBuy",
+   "beskrivelse": "Gjennom Visma LogBuy får du tilgang til rabatter og tilbud i butikker og nettbutikker over hele landet. Rabattene vises når du logger inn.",
+   "verdi": null,
+   "url": "https://jordmorforeningen.no/medlemskap/medlemsfordeler#visma-logbuy",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-b597b5176c",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "Rabatt hos Oslo bilutleie",
+   "beskrivelse": "Alle medlemmer får 15% rabatt på leie av bil fra Oslo bilutleie. Når du bestiller, legger du inn ditt medlemsnummer under “kommentarfeltet”. Legg også inn at du gjennom “Norsk filmforbund har 15% rabatt på leie av bil”.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://filmforbundet.no/medlemsfordeler#rabatt-hos-oslo-bilutleie",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-23ba6ed88c",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "Rabatt på Fiken regnskapsprogram",
+   "beskrivelse": "Som medlem av Filmforbundet får du 15 % rabatt på bruk av Fiken. Fiken er et nettbasert regnskapsprogram laget for å gjøre regnskap enkelt og smertefritt for små bedrifter og enkeltpersonforetak. Noen av de viktigste funksjoner er:",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://filmforbundet.no/medlemsfordeler#rabatt-på-fiken-regnskapsprogram",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-e5e6da9e62",
+   "programId": "filmforbundet",
+   "butikker": [
+    "odeon"
+   ],
+   "tittel": "Rabatterte billetter på Odeon kino i Stavanger og Sandnes",
+   "beskrivelse": "Regionslag Sør-Vest har avtale med Odeon kino i Sandnes og Stavanger om rabatt på 30 kroner per billett ved fremvisning av medlemskortet for Filmforbundets medlemmer.",
+   "verdi": {
+    "enhet": "kroner",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://filmforbundet.no/medlemsfordeler#rabatterte-billetter-på-odeon-kino-i-stavanger-og-sandnes",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-bd9581b348",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "Rabatt til utvalgte forestillinger ved Nationaltheateret",
+   "beskrivelse": "I 2022 startet vi et samarbeid med Nationaltheateret hvor vi via nyhetsbrev til våre medlemmer tilbyr rabatter til utvalgte produksjoner eller forestillinger, samt tilbud til lukkede forestillinger m.m. ved ulike anledninger.",
+   "verdi": null,
+   "url": "https://filmforbundet.no/medlemsfordeler#rabatt-til-utvalgte-forestillinger-ved-nationaltheateret",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-74774f777c",
+   "programId": "filmforbundet",
+   "butikker": [
+    "best-western"
+   ],
+   "tittel": "15% rabatt på overnatting ved Best Western hotell",
+   "beskrivelse": "Som medlem av Norsk filmforbund får du 15% rabatt på overnatting ved alle Best Western hoteller i Skandinavia, Polen og Baltikum.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://filmforbundet.no/medlemsfordeler#15-rabatt-på-overnatting-ved-best-western-hotell",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-40fe1d74fc",
+   "programId": "filmforbundet",
+   "butikker": [
+    "oslo-sportslager"
+   ],
+   "tittel": "15% rabatt på varer fra Oslo sportslager",
+   "beskrivelse": "For å få rabatten må du melde deg inn i Oslo sportslagers kundeklubb via deres hjemmeside og ved å skrive inn et kodeord på en blå linje etter innmelding. Kodeordet du skal bruke, får du opplyst ved å skrive til medlem@filmforbundet.no.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://filmforbundet.no/medlemsfordeler#15-rabatt-på-varer-fra-oslo-sportslager",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-9fe07e5110",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "Rabattert pris på skriveloftet på Litteraturhuset",
+   "beskrivelse": "Trenger du et sted å jobbe? Dersom du er bosatt i Oslo-området, håper vi at Skriveloftet på Litteraturhuset kan være noe for deg!",
+   "verdi": null,
+   "url": "https://filmforbundet.no/medlemsfordeler#rabattert-pris-på-skriveloftet-på-litteraturhuset",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-9d5b099df9",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "50 % rabatt på medlemskap i Kinoklubben",
+   "beskrivelse": "Medlemskap i Kinoklubben gir halv pris på kinobilletten til minst 10 gode filmer hvert år. Medlemskapet koster normalt kr 179,- pr. år, men som medlem i Norsk Filmforbund får du 50 % rabatt på medlemsavgiften og betaler kun kr 90,-.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://filmforbundet.no/medlemsfordeler#50-rabatt-på-medlemskap-i-kinoklubben",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-f920c61f66",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "Rabatterte billetter til Seriedagene",
+   "beskrivelse": "Festivalen arrangeres av Aftenposten i samarbeid med oss i Filmforbundet, NRK, TV2 og Norsk Filminstitutt. Medlemmer av Filmforbundet får tilbud om rabatterte billetter . Følg med i nyhetsbrev, det er kun et begrenset antall billetter til rabattert pris, så her blir det …",
+   "verdi": null,
+   "url": "https://filmforbundet.no/medlemsfordeler#rabatterte-billetter-til-seriedagene",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-24f7ef8836",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "Medlemsrabatter hos Foto.no",
+   "beskrivelse": "Foto.no er en av landets største forhandlere av kamera-, lyd-, og lysutstyr. Som medlem i Norsk filmforbund kan du få faste rabatter, skreddersydde tilbud og spesialtilbud som vil bli sendt ut via nyhetsbrev. En fast rabatt på utleie kan du også få.",
+   "verdi": null,
+   "url": "https://filmforbundet.no/medlemsfordeler#medlemsrabatter-hos-foto-no",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-d838282825",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "50% rabatt på medlemskap av Kunstnernes Hus",
+   "beskrivelse": "Som medlem av Norsk filmforbund får du 50% rabatt på medlemskap av Kunstnernes Hus.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://filmforbundet.no/medlemsfordeler#50-rabatt-på-medlemskap-av-kunstnernes-hus",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-f89c503640",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "Gratis inngang til MUNCH",
+   "beskrivelse": "Slik får du tilgang til gratis inngang til MUNCH🎨:",
+   "verdi": null,
+   "url": "https://filmforbundet.no/medlemsfordeler#gratis-inngang-til-munch",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "filmforbundet-31491af5e7",
+   "programId": "filmforbundet",
+   "butikker": [],
+   "tittel": "10% rabatt på Filmweb Kinogavekort",
+   "beskrivelse": "Alle medlemmer av Norsk filmforbund får 10% rabatt på Filmweb Kinogavekort.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://filmforbundet.no/medlemsfordeler#10-rabatt-på-filmweb-kinogavekort",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "skuespillerforbundet-69f5d08691",
+   "programId": "skuespillerforbundet",
+   "butikker": [
+    "sats"
+   ],
+   "tittel": "Rabatt på trening hos SATS",
+   "beskrivelse": "Som medlem av Norsk Skuespillerforbund får du 15 % rabatt på treningsmedlemskap hos SATS. Ta kontakt med administrasjonen i NSF for rabattkode.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.skuespillerforbundet.no/medlemskap/medlemsfordeler/sats",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "skuespillerforbundet-5bf0252d0e",
+   "programId": "skuespillerforbundet",
+   "butikker": [
+    "vitalklinikken"
+   ],
+   "tittel": "Vitalklinikken",
+   "beskrivelse": "20 % medlemsrabatt hos Vitalklinikken – 2026",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.skuespillerforbundet.no/medlemskap/medlemsfordeler/vitalklinikken",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "skuespillerforbundet-7094552c88",
+   "programId": "skuespillerforbundet",
+   "butikker": [
+    "kroppsverket"
+   ],
+   "tittel": "Kroppsverket",
+   "beskrivelse": "Skuespillerforbundets medlemmer får 10 % rabatt på ordinær pris på alle behandlinger:",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.skuespillerforbundet.no/medlemskap/medlemsfordeler/kroppsverket",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "skuespillerforbundet-151755b289",
+   "programId": "skuespillerforbundet",
+   "butikker": [],
+   "tittel": "Scenekortet",
+   "beskrivelse": "Scenekortet gir rett til rabatterte billetter ved NTOs medlemsinstitusjoner. Alle medlemmer av NSF som har betalt kontingent får utstedt scenekort.",
+   "verdi": null,
+   "url": "https://www.skuespillerforbundet.no/medlemskap/medlemsfordeler/scenekort",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "skuespillerforbundet-a4b597bd6e",
+   "programId": "skuespillerforbundet",
+   "butikker": [],
+   "tittel": "Fiken – et brukervennlig regnskapsprogram",
+   "beskrivelse": "Som medlem av Norsk Skuespillerforbund får du rabatt på regnskapsprogrammet Fiken.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.skuespillerforbundet.no/medlemskap/medlemsfordeler/fiken",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "skuespillerforbundet-842ab8d2ac",
+   "programId": "skuespillerforbundet",
+   "butikker": [],
+   "tittel": "Skatt fradrag kunstnere as: Trenger du hjelp med regnskapet?",
+   "beskrivelse": "Som medlem av Norsk Skuespillerforbund får du rabatt hos autorisert regnskapsfører med lang erfaring fra våre bransjer.",
+   "verdi": null,
+   "url": "https://www.skuespillerforbundet.no/medlemskap/medlemsfordeler/skatt-fradrag-kunstnere-as",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "dansekunstnere-f629bf9417",
+   "programId": "dansekunstnere",
+   "butikker": [
+    "sats"
+   ],
+   "tittel": "SATS",
+   "beskrivelse": "15% rabatt på medlemsskap hos SATS",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://norskedansekunstnere.no/medlem/medlemsfordeler#sats",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "dansekunstnere-29d97ee985",
+   "programId": "dansekunstnere",
+   "butikker": [],
+   "tittel": "Fiken regnskap",
+   "beskrivelse": "Som medlem hos Norske Dansekunstnere får du 15% rabatt på alle tjenester hos Fiken.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://norskedansekunstnere.no/medlem/medlemsfordeler#fiken-regnskap",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "dansekunstnere-15b861f557",
+   "programId": "dansekunstnere",
+   "butikker": [],
+   "tittel": "Scenekortet",
+   "beskrivelse": "Scenekortet gir rett til rabatterte billetter ved Norsk teater- og orkesterforenings medlemsinstitusjoner. Alle medlemmer* av Norske Dansekunstnere som har betalt kontingent får årlig tilsendt en SMS med en lenke der Scenekortet kan lastes ned.",
+   "verdi": null,
+   "url": "https://norskedansekunstnere.no/medlem/medlemsfordeler#scenekortet",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "dansekunstnere-d02abbd9e7",
+   "programId": "dansekunstnere",
+   "butikker": [],
+   "tittel": "Hopstock Helse fysioterapi",
+   "beskrivelse": "20% rabatt på fysioterapitjenester hos Julie Mjøen på Hopstock Helse, Majorstua",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://norskedansekunstnere.no/medlem/medlemsfordeler#hopstock-helse-fysioterapi",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "dansekunstnere-39f8ffd991",
+   "programId": "dansekunstnere",
+   "butikker": [],
+   "tittel": "Puroyoga",
+   "beskrivelse": "20% avslag å all undervisning hos Puroyoga.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://norskedansekunstnere.no/medlem/medlemsfordeler#puroyoga",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "dansekunstnere-dbed13b8bb",
+   "programId": "dansekunstnere",
+   "butikker": [],
+   "tittel": "Emijoly Yoga, Kristiansand",
+   "beskrivelse": "25 % rabatt på Emijoly Yoga, Kristiansand. (send mail til region.sor@norskedansekunstnere.no for rabattkode)",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://norskedansekunstnere.no/medlem/medlemsfordeler#emijoly-yoga-kristiansand",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "dansekunstnere-956e5e2b61",
+   "programId": "dansekunstnere",
+   "butikker": [],
+   "tittel": "Blaud badstue, Kristiansand",
+   "beskrivelse": "Rabatt på Blaud flytende badstue, Kristiansand. 25% rabatt på ordinærpris ved fellesbadstue, 35% rabatt på ordinærpris ved privatbadstue. (send mail til region.sor@norskedansekunstnere.no for rabattkode)",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 35,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://norskedansekunstnere.no/medlem/medlemsfordeler#blaud-badstue-kristiansand",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "nof-9e36ba19fa",
+   "programId": "nof",
+   "butikker": [],
+   "tittel": "OPRA - Operativ rabatt",
+   "beskrivelse": "Rabatter på Samsung, Montér, Under Armour, Non-stop Dogwear, Fjellsport og 120 andre merker. Har egen APP",
+   "verdi": null,
+   "url": "https://nof.no/medlemsfordeler#opra-operativ-rabatt",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "nof-c80f321226",
+   "programId": "nof",
+   "butikker": [
+    "hertz",
+    "dominos"
+   ],
+   "tittel": "Visma LogBuy",
+   "beskrivelse": "Rabatter hos Norwegian, Dominos, Hertz, Gymgrossisten, Hoka og mye mer. Har egen APP.",
+   "verdi": null,
+   "url": "https://nof.no/medlemsfordeler#visma-logbuy",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "nof-0d8fa314ae",
+   "programId": "nof",
+   "butikker": [],
+   "tittel": "VPG",
+   "beskrivelse": "Som NOF-medlem får du 20 til 35% på en mengde varer. Du får 35% på Arva og 30% på Arc'teryx, samt mange andre gode rabatter på Northern Playground, Osprey og Oakley.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 35,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://nof.no/medlemsfordeler#vpg",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "nof-f46a6b0513",
+   "programId": "nof",
+   "butikker": [],
+   "tittel": "Norsegear",
+   "beskrivelse": "Hos Norsegear får NOF-medlemmer 15% rabatt på taktisk utstyr innenfor bruksområdet «Forsvar». Rabatten omfatter ikke kjøp av våpen eller ammunisjon.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://nof.no/medlemsfordeler#norsegear",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "nof-dbcfd566f0",
+   "programId": "nof",
+   "butikker": [],
+   "tittel": "Volvo",
+   "beskrivelse": "NOF-medlemmer får rabatt på nybilkjøp og leie hos alle Volvo forhandlere ved fremvisning av medlemsbevis (i LOfavør APP) Avtalen med Volvo Car Norway gir følgende rabatt på våre biler:",
+   "verdi": null,
+   "url": "https://nof.no/medlemsfordeler#volvo",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "nof-ccce29a12b",
+   "programId": "nof",
+   "butikker": [],
+   "tittel": "Piteraq",
+   "beskrivelse": "Vi har muligheten til å tilby rabatter fra 20-40%. For mer informasjon gå til minside.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 40,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://nof.no/medlemsfordeler#piteraq",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "flygerforbundet-5b26cb8d4a",
+   "programId": "flygerforbundet",
+   "butikker": [],
+   "tittel": "Halite",
+   "beskrivelse": "30% rabatt på Redeemer og VOID (40L, 50L WP, 80L og 110L) ved bruk av kode. Koden får du ved å henvende deg til NF.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://flyger.no/medlemskap/medlemsfordeler#halite",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "flygerforbundet-dbbf7e8609",
+   "programId": "flygerforbundet",
+   "butikker": [],
+   "tittel": "Poleringskongen",
+   "beskrivelse": "15% rabatt på kjøp i nettbutikken, www.poleringskongen.no, ved bruk av rabattkode.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://flyger.no/medlemskap/medlemsfordeler#poleringskongen",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "flygerforbundet-5f68ce8a58",
+   "programId": "flygerforbundet",
+   "butikker": [],
+   "tittel": "OSA feriehjem, Herøya",
+   "beskrivelse": "40% rabatt på normalpriser ved leie av hytte.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 40,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://flyger.no/medlemskap/medlemsfordeler#osa-feriehjem-herøya",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "flygerforbundet-1e87f9d552",
+   "programId": "flygerforbundet",
+   "butikker": [],
+   "tittel": "Pilotbutikken",
+   "beskrivelse": "10% rabatt på alt unntatt headset og garmin-klokker.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://flyger.no/medlemskap/medlemsfordeler#pilotbutikken",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "flygerforbundet-06325dba7e",
+   "programId": "flygerforbundet",
+   "butikker": [
+    "vertical-playground"
+   ],
+   "tittel": "Vertical Playground",
+   "beskrivelse": "25% rabatt på produkter fra følgende utvalgte produsenter: Arc'teryx, Oakley, Northern Playground og Osprey.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://flyger.no/medlemskap/medlemsfordeler#vertical-playground",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-abf29ceac4",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Fysiopartner",
+   "beskrivelse": "Samarbeidsavtalen gir 15 % rabatt på alle varer i Fysiopartners faste sortiment.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#fysiopartner",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-667c2d1d4b",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Norsk Elektronisk Legehåndbok",
+   "beskrivelse": "25 % rabatt for alle medlemmer!",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#norsk-elektronisk-legehåndbok",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-25f83498ef",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Xpeng",
+   "beskrivelse": "Rabatt ved kjøp av ny Xpeng",
+   "verdi": null,
+   "url": "https://manuell.no/rabattavtaler#xpeng",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-11645fd92e",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Skrift.md – KI-journalføring for manuellterapeuter",
+   "beskrivelse": "Skrift.md er CE-merket medisinsk programvare som automatisk transkriberer og oppsummerer pasientsamtaler til presise, strukturerte journalnotater. Spar tid på dokumentasjon og fokuser på det som betyr mest: pasienten.",
+   "verdi": null,
+   "url": "https://manuell.no/rabattavtaler#skrift-md-ki-journalføring-for-manuellterapeuter",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-fa49d3f7d1",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Eksklusiv medlemspris på Journalia Fysikalske",
+   "beskrivelse": "Journalia er et moderne, brukervennlig og effektiv tale-til-tekst KI-journalføringsverktøy som hjelper deg å spare tid, få bedre oversikt og redusere mengden administrasjon i hverdagen.",
+   "verdi": null,
+   "url": "https://manuell.no/rabattavtaler#eksklusiv-medlemspris-på-journalia-fysikalske",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-ed24bfd8e4",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Rabattert tilgang til KI-plattformen Helseassistent",
+   "beskrivelse": "Norsk Manuellterapeutforening (NMF) og Midlaier Health AS har inngått en fordelsavtale som gir alle foreningens medlemmer rimeligere tilgang til den kunstig-intelligente verktøykassen Helseassistent.",
+   "verdi": null,
+   "url": "https://manuell.no/rabattavtaler#rabattert-tilgang-til-ki-plattformen-helseassistent",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-27ab78b3de",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Hjertestarter fra Røde Kors Førstehjelp",
+   "beskrivelse": "Få opptil 2500 kr i avslag på hjertestarter",
+   "verdi": {
+    "enhet": "kroner",
+    "tall": 2500,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#hjertestarter-fra-røde-kors-førstehjelp",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-5820a86d7f",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [
+    "flugger"
+   ],
+   "tittel": "Flügger",
+   "beskrivelse": "20 % rabatt på alt av maling og verktøy i alle Flüggers butikker.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#fl-gger",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-67edf45184",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Gymo",
+   "beskrivelse": "15 % rabatt på alle varer!",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#gymo",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-ccb47555f2",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Trinnvis",
+   "beskrivelse": "Gratis etablering og 30% rabatt på abonnement som NMF medlem.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#trinnvis",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-df431b7aa3",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "AI-assistent fra Aspit",
+   "beskrivelse": "Rabatt på AI Assistent fra Aspit-Physica",
+   "verdi": null,
+   "url": "https://manuell.no/rabattavtaler#ai-assistent-fra-aspit",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-b39b964d43",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [
+    "cutters"
+   ],
+   "tittel": "Cutters",
+   "beskrivelse": "",
+   "verdi": null,
+   "url": "https://manuell.no/rabattavtaler#cutters",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-d10afc3d8b",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Fiken",
+   "beskrivelse": "15% rabatt på regnskapsløsning",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#fiken",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-fd273e83c9",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "BMW - Mini",
+   "beskrivelse": "Rabatt ved kjøp av ny BMW og MINI",
+   "verdi": null,
+   "url": "https://manuell.no/rabattavtaler#bmw-mini",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-280df624d1",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [
+    "bull-ski-kajakk"
+   ],
+   "tittel": "Bull Ski & Kajakk",
+   "beskrivelse": "20% rabatt på alle produkter",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#bull-ski-kajakk",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-7a53f5fc81",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [
+    "vertical-playground"
+   ],
+   "tittel": "Vertical Playground",
+   "beskrivelse": "Gode rabatter på ordinære varer fra friluftslivbutikken Vertical Playground",
+   "verdi": null,
+   "url": "https://manuell.no/rabattavtaler#vertical-playground",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "manuellterapeutforeningen-e1b3b0b100",
+   "programId": "manuellterapeutforeningen",
+   "butikker": [],
+   "tittel": "Akupunkturutstyr AS",
+   "beskrivelse": "20% avslag for medlemmer av NMF, ta kontakt med kontor@manuell.no for rabattkode.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://manuell.no/rabattavtaler#akupunkturutstyr-as",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "ytf-6bd69f022d",
+   "programId": "ytf",
+   "butikker": [
+    "wright-trafikkskole"
+   ],
+   "tittel": "Rabatt på Wright trafikkskole",
+   "beskrivelse": "Som medlem får du og din familie gode priser på alle typer kjøreopplæring hos Wright trafikkskole AS.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://ytf.no/medlems_fordel/rabatt-pa-wright-trafikkskole",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "ytf-64a2d6ad8c",
+   "programId": "ytf",
+   "butikker": [],
+   "tittel": "PlussMobil",
+   "beskrivelse": "I YTF får du rabatt på mobilabonnement med Telenor dekning og tilgang til flere digitale magasiner ++ Priseks. 269,-/mnd inkl. 30GB data og rollover.",
+   "verdi": null,
+   "url": "https://ytf.no/medlems_fordel/plussmobil",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "ytf-8f91d9eff8",
+   "programId": "ytf",
+   "butikker": [],
+   "tittel": "Milrab",
+   "beskrivelse": "Som YTF-medlem får du opptil 30% rabatt hos Milrab på utvalgte merkevarer som Stoix, Salomon og Carhartt ved å aktivere rabattkoden din.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://ytf.no/medlems_fordel/ys-fordeler-hos-milrab-fa-opptil-30-rabatt-pa-utvalgte-merkevarer",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "ytf-4dd8c2affb",
+   "programId": "ytf",
+   "butikker": [],
+   "tittel": "Kjørebok og utstyrskontroll",
+   "beskrivelse": "Få 30 % rabatt på Autogear kjørebok og utstyrskontroll med YTF-medlemskap. Og da sikrer du enkelt god oversikt for kjøregodtgjørelse.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://ytf.no/medlems_fordel/kjorebok-og-utstyrskontroll",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "ytf-0edbde4b50",
+   "programId": "ytf",
+   "butikker": [
+    "brilleland"
+   ],
+   "tittel": "Brilleland",
+   "beskrivelse": "Som YTF medlem får du rabatt hos Brilleland: 20 % på briller, 10 % på kontaktlinser og rimelig synsundersøkelse.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://ytf.no/medlems_fordel/brilleland-rabatt-for-ytf-medlemmer-briller-og-synstest-til-lavere-pris",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "ytf-0b86a22594",
+   "programId": "ytf",
+   "butikker": [],
+   "tittel": "Rabatt på XPENG hos Bilia",
+   "beskrivelse": "Som YTF medlem får du rabatt på XPENG modeller, utstyr og verkstedtjenester hos Bilia. Se hvilke rabatter og vilkår som gjelder.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://ytf.no/medlems_fordel/xpeng-rabatt-for-ytf-medlemmer-hos-bilia",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "ytf-df45e1879d",
+   "programId": "ytf",
+   "butikker": [],
+   "tittel": "Redningsselskapet",
+   "beskrivelse": "YTF-medlemmer får 20 % rabatt første år hos Redningsselskapet. Velg medlemskap med eller uten assistanse og få trygghet, fordeler og hjelp når du trenger det.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://ytf.no/medlems_fordel/redningsselskapet",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "safe-1455bf78c3",
+   "programId": "safe",
+   "butikker": [
+    "evo"
+   ],
+   "tittel": "Treningsavtale",
+   "beskrivelse": "Tren så mye du vil på alle EVO-sentrene i Norge for fast lav pris med vår avtale!",
+   "verdi": null,
+   "url": "https://safe.no/medlemsfordeler/safe-fordeler/treningsavtale",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "safe-ca6a712506",
+   "programId": "safe",
+   "butikker": [
+    "vertical-playground"
+   ],
+   "tittel": "Vertical playground",
+   "beskrivelse": "SAFE har inngått avtale med Vertical Playground.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://safe.no/medlemsfordeler/safe-fordeler/vertical-playground",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "safe-bbd88bc05c",
+   "programId": "safe",
+   "butikker": [
+    "wenaas"
+   ],
+   "tittel": "Arbeidstoy og verneutstyr: Wenaas 40 % rabatt",
+   "beskrivelse": "Trygg hjemme - trygg på jobb!",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 40,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://safe.no/medlemsfordeler/safe-fordeler/arbeidstoy-og-verneutstyr",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bfo-bcf507c192",
+   "programId": "bfo",
+   "butikker": [],
+   "tittel": "Brynje of Norway",
+   "beskrivelse": "Som medlem i BFO får du nå en eksklusiv medlemsfordel hos den tradisjonsrike familiebedriften Brynje of Norway. Enten du er på oppdrag i felt eller nyter…",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 35,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler/brynje-of-norway",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bfo-51a6457f9c",
+   "programId": "bfo",
+   "butikker": [],
+   "tittel": "Fuel of Norway",
+   "beskrivelse": "Fuel of Norway leverer 100 % naturlig sportsernæring, utviklet for å gi maksimal energi under krevende fysisk arbeid.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler/fuel-of-norway",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bfo-5979de8da4",
+   "programId": "bfo",
+   "butikker": [
+    "feel24"
+   ],
+   "tittel": "Feel24",
+   "beskrivelse": "15% medlemsrabatt på døgnåpne treningssentre",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler/feel24",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bfo-0bf34b1949",
+   "programId": "bfo",
+   "butikker": [],
+   "tittel": "Månedens avtale: Høyskolen Kristiania",
+   "beskrivelse": "Det har aldri vært enklere å kombinere studier med jobb og familieliv. Som medlem i BFO får du og familien din rabatt på fleksible nettstudier fra…",
+   "verdi": null,
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler/manedens-avtale-hoyskolen-kristiania",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bfo-bfd17d823e",
+   "programId": "bfo",
+   "butikker": [],
+   "tittel": "Magne Landrø AS",
+   "beskrivelse": "Landets ledende importører og distributør innen våpen, jakt og friluftsliv",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler/magne-landro-as",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bfo-9952bc4b26",
+   "programId": "bfo",
+   "butikker": [],
+   "tittel": "NorArm",
+   "beskrivelse": "15% rabatt på alt av bekledning",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler/norarm",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bfo-e2d1e8c80e",
+   "programId": "bfo",
+   "butikker": [
+    "sats"
+   ],
+   "tittel": "SATS",
+   "beskrivelse": "Opptil 30% rabatt på medlemskap",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler/sats",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bfo-7b477e2aaf",
+   "programId": "bfo",
+   "butikker": [],
+   "tittel": "Milrab",
+   "beskrivelse": "Gode priser på en rekke kjente merkevarer",
+   "verdi": null,
+   "url": "https://bfo.no/siste-nytt/medlemsfordeler/milrab",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "fysioterapeutforbundet-72992dc3f7",
+   "programId": "fysioterapeutforbundet",
+   "butikker": [
+    "thon-hotels"
+   ],
+   "tittel": "Thon Hotels",
+   "beskrivelse": "Rabatt på overnatting Thon Hotels. Du får rabatt ved opphold som er knyttet til forbundets kurs og andre arrangementer, men også privat.",
+   "verdi": null,
+   "url": "https://fysio.no/medlemskap/medlemsfordeler-og-rabatter#thon-hotels",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "fysioterapeutforbundet-5fa2649f79",
+   "programId": "fysioterapeutforbundet",
+   "butikker": [
+    "torshov-sport"
+   ],
+   "tittel": "Torshov Sport",
+   "beskrivelse": "10–20 prosent rabatt i Torshov Sport både på nett og i butikk. Opptil 25 prosent på samlebestillinger.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://fysio.no/medlemskap/medlemsfordeler-og-rabatter#torshov-sport",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "fysioterapeutforbundet-639021549c",
+   "programId": "fysioterapeutforbundet",
+   "butikker": [],
+   "tittel": "Garmin",
+   "beskrivelse": "Rabatt på et utvalg produkter i Garmins nettbutikk. Se vilkår og hvordan kjøpe.",
+   "verdi": null,
+   "url": "https://fysio.no/medlemskap/medlemsfordeler-og-rabatter#garmin",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "fysioterapeutforbundet-11f1b40456",
+   "programId": "fysioterapeutforbundet",
+   "butikker": [],
+   "tittel": "Trinnvis",
+   "beskrivelse": "Trinnvis er utviklet i samarbeid med Norsk Fysioterapeutforbund, og du får 30 prosent rabatt på ditt abonnement.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://fysio.no/medlemskap/medlemsfordeler-og-rabatter#trinnvis",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "fysioterapeutforbundet-f4d619c66e",
+   "programId": "fysioterapeutforbundet",
+   "butikker": [],
+   "tittel": "Crowe regnskap",
+   "beskrivelse": "20 prosent rabatt på bistand fra regnskapsfirmaet Crowe.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://fysio.no/medlemskap/medlemsfordeler-og-rabatter#crowe-regnskap",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "fysioterapeutforbundet-45e5580552",
+   "programId": "fysioterapeutforbundet",
+   "butikker": [],
+   "tittel": "Kunstverket",
+   "beskrivelse": "25 prosent rabatt på innramming ved kjøp av kunst fra Kunstverkets nettgalleri eller galleriet deres i Kirkegata 5 i Oslo. Ved handel fra nettgalleriet må følgende tekst skrives i notatfeltet: \"Er medlem av Norsk Fysioterapeutforbund og får derfor 25 % rabatt på innramming\".",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://fysio.no/medlemskap/medlemsfordeler-og-rabatter#kunstverket",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "ergoterapeutforbundet-6096f6fbdd",
+   "programId": "ergoterapeutforbundet",
+   "butikker": [],
+   "tittel": "Garmin",
+   "beskrivelse": "Garmin og Ergoterapeutene har inngått en avtale som gir forbundets medlemmer en betydelig rabatt på et bredt spekter av produkter.",
+   "verdi": null,
+   "url": "https://ergoterapeutene.org/medlemskap/medlemsfordeler#garmin",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "logopedforbundet-57694106f2",
+   "programId": "logopedforbundet",
+   "butikker": [],
+   "tittel": "A-Helse fra Arko",
+   "beskrivelse": "20 % rabatt på abonnementet på A-Helse fra Arko. Les mer her",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://norsklogopedforbund.no/medlem/medlemsfordeler#a-helse-fra-arko",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "arkitektenes-5caffb14ef",
+   "programId": "arkitektenes",
+   "butikker": [],
+   "tittel": "Kurs hos NTI",
+   "beskrivelse": "AFAG-medlemmer får i tillegg 20 % rabatt på alle kurs hos NTI. De tilbyr blant annet kurs i programvarer som Revit og AutoCAD.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://afag.no/medlemskap-i-afag/medlemsfordeler#kurs-hos-nti",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "arkitektenes-173c927fd7",
+   "programId": "arkitektenes",
+   "butikker": [],
+   "tittel": "Kurs hos Holte Academy",
+   "beskrivelse": "Medlemmer får også 25 % rabatt på kurs i regi av Holte Academy. De tilbyr blant annet kurs i prosjektledelse, PRINCE2 og byggherreforskriften. For å få rabattert pris må AFAG-medlemskapet oppgis i bestillingen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://afag.no/medlemskap-i-afag/medlemsfordeler#kurs-hos-holte-academy",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "gjensidige-8e5bb2da06",
+   "programId": "gjensidige",
+   "butikker": [],
+   "tittel": "Samlerabatt på forsikring",
+   "beskrivelse": "Få opptil 18 % rabatt hvis du samler flere forsikringer hos oss, og 10 % rabatt allerede fra første kjøp. Les mer om hvordan du blir med i fordelsprogrammet vårt.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 18,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.gjensidige.no/kundefordeler#samlerabatt-på-forsikring",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "gjensidige-c0be83d2a9",
+   "programId": "gjensidige",
+   "butikker": [],
+   "tittel": "Kundeutbytte",
+   "beskrivelse": "I år får kundene våre utbetalt 11 % av det de betalte for skadeforsikringene sine i 2025. Les mer og sjekk hva du ville fått utbetalt hvis du hadde hatt skadeforsikringer hos oss.",
+   "verdi": null,
+   "url": "https://www.gjensidige.no/kundefordeler#kundeutbytte",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "if-584a79e1f0",
+   "programId": "if",
+   "butikker": [
+    "mps-bilskade"
+   ],
+   "tittel": "MPS Bilskade",
+   "beskrivelse": "15 % rabatt hos MPS. Gjelder småskader på bilen for deg med kjøretøyforsikring.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.if.no/privat/forsikring/kundefordeler/bil-og-andre-kjoretoy#mps-bilskade",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "if-5b26ae01ba",
+   "programId": "if",
+   "butikker": [],
+   "tittel": "Wright Trafikkskole",
+   "beskrivelse": "Startpakke (B) – 30 % rabatt. Gjelder når du bruker Lappen-appen fra If.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.if.no/privat/forsikring/kundefordeler/bil-og-andre-kjoretoy#wright-trafikkskole",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "if-66afbb256d",
+   "programId": "if",
+   "butikker": [],
+   "tittel": "Flip oppussing",
+   "beskrivelse": "Som kunde hos oss får du 1 500 kroner i rabatt første gangen du bruker tjenesten. Rabatten vil automatisk legges til.",
+   "verdi": {
+    "enhet": "kroner",
+    "tall": 1500,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.if.no/privat/partner/flip#flip-oppussing",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "if-c6146021ed",
+   "programId": "if",
+   "butikker": [],
+   "tittel": "BikeFolder",
+   "beskrivelse": "Gratis BikeFolder-konto (verdi 599 kroner). Gratis FG-sykkelregister følger også med.",
+   "verdi": null,
+   "url": "https://www.if.no/privat/partner/bikefolder#bikefolder",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "if-ad5bfa8126",
+   "programId": "if",
+   "butikker": [],
+   "tittel": "Samlerabatt på forsikring",
+   "beskrivelse": "Samler du utvalgte skade- og personforsikringer hos oss, får du 10 %, 15 % eller 20 % rabatt på stort sett alle forsikringene dine hos oss!",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.if.no/privat/forsikring/kundefordeler/hus-og-innbo#samlerabatt-på-forsikring",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "sparebank1-forsikring-cfc8dc1638",
+   "programId": "sparebank1-forsikring",
+   "butikker": [
+    "mps-bilskade"
+   ],
+   "tittel": "MPS Bilskade",
+   "beskrivelse": "Er du bilforsikringskunde hos oss får du 15 % rabatt hos MPS Bilskade.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/bilforsikring/bilreparasjon-rabatt.html#mps-bilskade",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "sparebank1-forsikring-95625fd5fe",
+   "programId": "sparebank1-forsikring",
+   "butikker": [],
+   "tittel": "Dr.Dropin videolege",
+   "beskrivelse": "15 % rabatt på videolege. Gjelder deg som ikke har barne-, helse- eller kritisk sykdom-forsikring. De forsikringene gir egne helsetjenester.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/personforsikringer/dr-dropin-helsehjelp.html#dr-dropin-videolege",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "sparebank1-forsikring-2bd93ca66d",
+   "programId": "sparebank1-forsikring",
+   "butikker": [
+    "dr-dropin"
+   ],
+   "tittel": "Dr.Dropin",
+   "beskrivelse": "10 % rabatt på allmennlege, hudlege, gynekolog, psykolog, fysioterapeut og kiropraktor. Gjelder deg som ikke har barne-, helse- eller kritisk sykdom-forsikring. De forsikringene gir egne helsetjenester.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/personforsikringer/dr-dropin-helsehjelp.html#dr-dropin",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "sparebank1-forsikring-257edc9f28",
+   "programId": "sparebank1-forsikring",
+   "butikker": [],
+   "tittel": "Smarte røykvarslere fra Abra",
+   "beskrivelse": "30 % rabatt på smarte røykvarslere",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/husforsikring/roykvarsler.html#smarte-røykvarslere-fra-abra",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "sparebank1-forsikring-644d775d26",
+   "programId": "sparebank1-forsikring",
+   "butikker": [],
+   "tittel": "Redningsselskapet, medlemskap",
+   "beskrivelse": "25 % rabatt for nye RS medlemskap – første året. Rabattkoden står hos SpareBank 1.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/batforsikring/rs-redningsselskapet-rabatt.html#redningsselskapet-medlemskap",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "sparebank1-forsikring-401d18fd89",
+   "programId": "sparebank1-forsikring",
+   "butikker": [],
+   "tittel": "Redningsselskapets nettbutikk",
+   "beskrivelse": "15 % rabatt på alt i RS nettbutikken. Rabattkoden står hos SpareBank 1.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/batforsikring/rs-redningsselskapet-rabatt.html#redningsselskapets-nettbutikk",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "sparebank1-forsikring-5b1734a366",
+   "programId": "sparebank1-forsikring",
+   "butikker": [],
+   "tittel": "FG-sykkelregister",
+   "beskrivelse": "Bruk koden «ftbm30» når du registrerer sykkelen din, så får du 30% rabatt på registreringen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/verdisakforsikring/sykkelforsikring/fg-sykkelregister-rabatt.html#fg-sykkelregister",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "sparebank1-forsikring-c734b3266b",
+   "programId": "sparebank1-forsikring",
+   "butikker": [],
+   "tittel": "Samlerabatt på forsikring",
+   "beskrivelse": "Hvis du både har bil-, bolig- og personforsikring, får du inntil 15 % samlerabatt på skadeforsikringene dine.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.sparebank1.no/nb/bank/privat/forsikring/kundefordeler/samlerabatt.html#samlerabatt-på-forsikring",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "tryg-ac853ac534",
+   "programId": "tryg",
+   "butikker": [
+    "avis"
+   ],
+   "tittel": "Avis",
+   "beskrivelse": "Som Tryg-kunde får du alltid 15 % rabatt på utleieprisene til Avis, ved leie av bil i Norge.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.tryg.no/fordeler-hos-tryg/avis-bilutleie#avis",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "tryg-f5c7680fa7",
+   "programId": "tryg",
+   "butikker": [],
+   "tittel": "Samlerabatt på forsikring",
+   "beskrivelse": "Samler du forsikringene dine hos oss, får du opptil 20 % rabatt og mange andre fordeler. Les mer om fordelene her.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.tryg.no/fordeler-hos-tryg#samlerabatt-på-forsikring",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "storebrand-forsikring-8adcf3812a",
+   "programId": "storebrand-forsikring",
+   "butikker": [
+    "vianor"
+   ],
+   "tittel": "Vianor, dekk",
+   "beskrivelse": "10 prosent rabatt på nye sommer- og vinterdekk. Gjelder deg med bilforsikring.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler/bil#vianor-dekk",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "storebrand-forsikring-afa6cc6804",
+   "programId": "storebrand-forsikring",
+   "butikker": [
+    "vianor"
+   ],
+   "tittel": "Vianor, dekkhotell",
+   "beskrivelse": "20 prosent rabatt på dekkhotell. Gjelder deg med bilforsikring.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler/bil#vianor-dekkhotell",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "storebrand-forsikring-7fe2190a1e",
+   "programId": "storebrand-forsikring",
+   "butikker": [
+    "vianor"
+   ],
+   "tittel": "Vianor, felger",
+   "beskrivelse": "8 prosent rabatt på nye felger. Gjelder deg med bilforsikring.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 8,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler/bil#vianor-felger",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "storebrand-forsikring-0d81438e00",
+   "programId": "storebrand-forsikring",
+   "butikker": [
+    "mps-bilskade"
+   ],
+   "tittel": "MPS Bilskade",
+   "beskrivelse": "15 prosent rabatt hos MPS Bilskades egne verksteder. Gjelder deg med bilforsikring.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler/bil#mps-bilskade",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "storebrand-forsikring-1835081910",
+   "programId": "storebrand-forsikring",
+   "butikker": [
+    "carglass"
+   ],
+   "tittel": "Carglass",
+   "beskrivelse": "35 prosent rabatt på Carglass RainAway-behandling med kampanjekode Storebrand. Gjelder deg med bilforsikring.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 35,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler/bil#carglass",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "storebrand-forsikring-2b8f8a6ad6",
+   "programId": "storebrand-forsikring",
+   "butikker": [],
+   "tittel": "VB Gruppen rørlegger",
+   "beskrivelse": "Du får 10 prosent rabatt hos den landsdekkende rørlegger-gruppen VB.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler/annet#vb-gruppen-rørlegger",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "storebrand-forsikring-d13edb4e87",
+   "programId": "storebrand-forsikring",
+   "butikker": [],
+   "tittel": "Kry reisevaksinering",
+   "beskrivelse": "I tillegg får du 20 prosent rabatt på reisevaksinering. Prisen på selve vaksinen kommer i tillegg. Gjelder deg med reiseforsikring.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler/reise#kry-reisevaksinering",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "storebrand-forsikring-48cdff51fd",
+   "programId": "storebrand-forsikring",
+   "butikker": [],
+   "tittel": "Samlerabatt på forsikring",
+   "beskrivelse": "I Storebrand får du 15 prosent samlerabatt på ordinær pris når du har minst tre skadeforsikringer hos oss.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.storebrand.no/privat/forsikring/rabatter-og-avtaler#samlerabatt-på-forsikring",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "frende-78ad90681f",
+   "programId": "frende",
+   "butikker": [],
+   "tittel": "Samlerabatt på forsikring",
+   "beskrivelse": "Med totalkunderabatt i Frende får du opptil 17 prosent rabatt på alle dine skadeforsikringer.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 17,
+    "opptil": true,
+    "bonus": false
+   },
+   "url": "https://www.frende.no/fa-opptil-17-i-totalkunderabatt/#samlerabatt-på-forsikring",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "agria-b18601eaf2",
+   "programId": "agria",
+   "butikker": [],
+   "tittel": "Homely boligalarm",
+   "beskrivelse": "50 kroner i rabatt per måned på nye abonnement for boligalarm fra Homely i tre år. Gjelder nye kunder av Homely.",
+   "verdi": {
+    "enhet": "kroner",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.agria.no/fordeler/kundefordeler-hund/#homely-boligalarm",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "agria-cac52eb816",
+   "programId": "agria",
+   "butikker": [],
+   "tittel": "Homely, tilleggsutstyr",
+   "beskrivelse": "10 % rabatt på alle tilleggskomponenter kjøpt på Homely.no. Rabattkoden mottar du av Homely etter kjøpt månedsabonnement. Gjelder nye kunder av Homely.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "url": "https://www.agria.no/fordeler/kundefordeler-hund/#homely-tilleggsutstyr",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "circle-k-mastercard-972df75021",
    "programId": "circle-k-mastercard",
    "butikker": [
@@ -7254,5 +9693,15 @@
    "sistEndret": "2026-12-22"
   }
  ],
- "endringer": []
+ "endringer": [
+  {
+   "dato": "2026-12-22",
+   "type": "ny",
+   "rabattId": "obos-9ba5fbfa5d",
+   "programId": "obos",
+   "tittel": "Hairspray",
+   "før": null,
+   "etter": "20 %"
+  }
+ ]
 }

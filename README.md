@@ -31,12 +31,15 @@ Brukeren velger kort og medlemskap. Hvert valg gir rabattene fra én eller flere
 | Valg i appen | Rabattene hentes fra |
 | --- | --- |
 | LO-forbundene (Fagforbundet, Fellesforbundet, Handel og Kontor, NTL m.fl.) | LOfavør |
-| YS-forbundene (Delta, Parat, YTF, SAFE m.fl.) | YS |
-| Unio-forbundene (Fysioterapeutforbundet, Spir m.fl.) | Unio |
-| Utdanningsforbundet, Sykepleierforbundet, Forskerforbundet, Politiets Fellesforbund | Unio og forbundets egne sider |
+| YS-forbundene (Delta, Parat, Negotia m.fl.) | YS |
+| Unio-forbundene (Bibliotekarforbundet, Spir m.fl.) | Unio |
+| Utdanningsforbundet, Sykepleierforbundet, Fysioterapeutforbundet, Forskerforbundet, Politiets Fellesforbund | Unio og forbundets egne sider |
 | Legeforeningen, Samfunnsviterne, Psykologforeningen, Lektorlaget m.fl. | Akademikerne Pluss |
 | Tekna, NITO, Econa, Juristforbundet, Finansforbundet | Forbundets egne sider |
+| Lederne, Farmaceutene, Norsk Journalistlag, Jordmorforeningen, Filmforbundet, Skuespillerforbundet, Norske Dansekunstnere | Forbundets egne sider |
+| NOF, Flygerforbundet, Manuellterapeutforeningen, YTF, SAFE, BFO, Ergoterapeutforbundet, Logopedforbundet, Arkitektenes fagforbund | Forbundets egne sider i tillegg til LOfavør, YS, Unio eller Akademikerne Pluss |
 | OBOS, NAF | Egne sider |
+| Gjensidige, If, SpareBank 1 Forsikring (Fremtind), Tryg, Storebrand, Frende, Agria | Selskapets sider om kundefordeler |
 | Trumf Kredittkort, Coop Mastercard, Circle K EXTRA Mastercard, Esso Mastercard, Nordea Mastercard, Bank Norwegian, re:member, SpareBank 1 Ung, LOfavør Ung | Kortets egne sider |
 
 Hele listen ligger i `innhenting/src/kort.ts`. Forbundene er sortert etter medlemstall per 31.12.2025 fra
@@ -44,10 +47,15 @@ Hele listen ligger i `innhenting/src/kort.ts`. Forbundene er sortert etter medle
 
 Dette er ikke med:
 
-- **DNB og SAS EuroBonus Mastercard:** DNB slipper ikke innhentingen til på sidene sine. EuroBonus gir dessuten
+- **DNB (også forsikring) og SAS EuroBonus Mastercard:** DNB slipper ikke innhentingen til på sidene sine. EuroBonus gir dessuten
   poeng, ikke rabatt.
+- **Rabatter på forsikring gjennom arbeidsgiver eller forening:** Forsikringsvalgene viser fordelene alle kunder får.
+  Noen krever en bestemt forsikring, og da står det i teksten.
 - **Rabatter bak innlogging:** Finansforbundet og Politiets Fellesforbund har egne rabattportaler i tillegg til det
   som står åpent.
+- **Forbund uten åpne rabatter:** Norsk Flygelederforening har fordelene bak innlogging. Norsk Flytekniker
+  Organisasjon, Norsk Helikopteransattes Forbund, Folkehøgskoleforbundet, Noregs Kristelege Folkehøgskolelag og
+  Regiforbundet har ingen rabatter på de åpne sidene sine.
 - **Lokale avtaler** i fylkeslag og klubber, med mindre de står på forbundets nasjonale sider.
 
 Butikkposisjonene kommer fra [Overture Maps](https://overturemaps.org) (CDLA Permissive 2.0 og Apache 2.0),
