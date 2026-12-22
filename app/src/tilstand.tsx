@@ -103,7 +103,8 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
         const sist = await Location.getLastKnownPositionAsync();
         if (sist && !avsluttet) flytt(sist);
         const nytt = await Location.watchPositionAsync(
-          { accuracy: Location.Accuracy.Balanced, distanceInterval: 25 },
+          // Balanced treffer på rundt 100 meter. Det er for grovt til å skille butikker i samme gate.
+          { accuracy: Location.Accuracy.High, distanceInterval: 25 },
           flytt,
         );
         if (avsluttet) nytt.remove();
