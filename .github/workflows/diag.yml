@@ -25,7 +25,7 @@ jobs:
       - run: |
           cd app && npm ci --silent
           EXPO_PUBLIC_DATA_URL=https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/data NODE_ENV=production \
-            npx expo export:embed --platform android --dev false --entry-file node_modules/expo-router/entry.js --bundle-output /tmp/ny.js --assets-dest /tmp/res
+            npx expo export:embed --platform android --dev false --entry-file index.ts --bundle-output /tmp/ny.js --assets-dest /tmp/res
           H=$(find node_modules/hermes-compiler node_modules/react-native -name hermesc -path '*linux*' | head -1); echo "hermesc: $H"
           mkdir -p /tmp/a/assets && $H -emit-binary -O -out /tmp/a/assets/index.android.bundle /tmp/ny.js -w
           npx expo prebuild --platform android --no-install
