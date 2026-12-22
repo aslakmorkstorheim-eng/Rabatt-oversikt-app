@@ -64,25 +64,32 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
 
   const sisteData = useRef<Data | null>(null);
   const sistHentet = useRef(0);
+  const lest = useRef(false);
 
-  const oppdater = useCallback(async () => {
-    settHenter(true);
-    try {
-      sisteData.current = await hentData(sisteData.current);
-      sistHentet.current = Date.now();
-      settData(sisteData.current);
-      settHentingFeilet(false);
-    } catch (feil) {
-      console.warn('Henting feilet:', feil);
-      settHentingFeilet(true);
-    } finally {
-      settHenter(false);
-    }
+  const pågår = useRef<Promise<void> | null>(null);
+  const oppdater = useCallback(() => {
+    pågår.current ??= (async () => {
+      settHenter(true);
+      try {
+        sisteData.current = await hentData(sisteData.current);
+        sistHentet.current = Date.now();
+        settData(sisteData.current);
+        settHentingFeilet(false);
+      } catch (feil) {
+        console.warn('Henting feilet:', feil);
+        settHentingFeilet(true);
+      } finally {
+        pågår.current = null;
+        settHenter(false);
+      }
+    })();
+    return pågår.current;
   }, []);
 
   useEffect(() => {
     void (async () => {
       const [lagret, ider] = await Promise.all([lesLagretData(), lesMine()]);
+      lest.current = true;
       sisteData.current ??= lagret;
       settData(sisteData.current);
       sisteValgte.current = new Set(ider);
@@ -96,7 +103,8 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     });
     // Appen kan ligge åpen i dagevis. Se etter nye rabatter når brukeren kommer tilbake til den.
     const lytter = AppState.addEventListener('change', (status) => {
-      if (status === 'active' && Date.now() - sistHentet.current > HENT_IGJEN_MS) void oppdater();
+      // Android melder fra også ved oppstart. Da er ikke de lagrede rabattene lest ennå, og alt ville blitt lastet ned.
+      if (status === 'active' && lest.current && Date.now() - sistHentet.current > HENT_IGJEN_MS) void oppdater();
     });
     return () => lytter.remove();
   }, [oppdater]);
