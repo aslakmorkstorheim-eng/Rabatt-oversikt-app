@@ -5,6 +5,7 @@ import { hentData, lesLagretData } from './data';
 import { lagreMine, lagrePosisjonPå, lesMine, lesPosisjonPå } from './lager';
 import { mineProgrammer } from './logikk/kort';
 import { avstandMeter } from './logikk/naerhet';
+import { følgPosisjon } from './posisjon';
 import type { Data, Punkt } from './typer';
 import { oppdaterOvervåking } from './varsler';
 
@@ -127,27 +128,21 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (posisjonsstatus !== 'på') return;
-    let abonnement: Location.LocationSubscription | null = null;
+    let stopp: (() => void) | null = null;
     let avsluttet = false;
-    const flytt = ({ coords }: Location.LocationObject) => settHer([coords.latitude, coords.longitude]);
-    void (async () => {
-      try {
-        const sist = await Location.getLastKnownPositionAsync();
-        if (sist && !avsluttet) flytt(sist);
-        const nytt = await Location.watchPositionAsync(
-          // Balanced treffer på rundt 100 meter. Det er for grovt til å skille butikker i samme gate.
-          { accuracy: Location.Accuracy.High, distanceInterval: 25 },
-          flytt,
-        );
-        if (avsluttet) nytt.remove();
-        else abonnement = nytt;
-      } catch {
-        // Posisjon er slått av på telefonen. Listen vises da uten avstander.
-      }
-    })();
+    følgPosisjon((punkt) => {
+      if (!avsluttet) settHer(punkt);
+    }).then(
+      (stoppFølging) => {
+        if (avsluttet) stoppFølging();
+        else stopp = stoppFølging;
+      },
+      // Posisjon er slått av på telefonen. Listen vises da uten avstander.
+      () => {},
+    );
     return () => {
       avsluttet = true;
-      abonnement?.remove();
+      stopp?.();
     };
   }, [posisjonsstatus]);
 
