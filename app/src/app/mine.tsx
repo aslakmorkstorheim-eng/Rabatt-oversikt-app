@@ -99,18 +99,18 @@ export default function Mine() {
         </View>
       )}
       {!data && hentingFeilet ? (
-        <Melding tittel="Fikk ikke hentet kortene" tekst="Sjekk at telefonen har nett, og prøv igjen.">
+        <Melding tittel="Fikk ikke hentet listen" tekst="Sjekk at telefonen har nett, og prøv igjen.">
           <Knapp tekst="Prøv igjen" onPress={() => void oppdater()} />
         </Melding>
       ) : kort.length === 0 ? (
-        <Melding tittel="Ingen kort å velge ennå" tekst="Listen vises så snart appen har fått hentet rabattene." />
+        <Melding tittel="Ingenting å velge ennå" tekst="Listen vises så snart appen har fått hentet rabattene." />
       ) : (
         <TextInput
           value={søk}
           onChangeText={settSøk}
-          placeholder="Søk etter fagforening eller kort"
+          placeholder="Søk etter forbund, forsikring eller kort"
           placeholderTextColor={f.dempet}
-          accessibilityLabel="Søk etter fagforening eller kort"
+          accessibilityLabel="Søk etter forbund, forsikring eller kort"
           autoCorrect={false}
           clearButtonMode="while-editing"
           style={[stil.søk, { backgroundColor: f.flate, borderColor: f.strek, color: f.tekst }]}

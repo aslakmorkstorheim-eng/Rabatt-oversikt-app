@@ -26,7 +26,7 @@ export default function Oppsett() {
         >
           <Tabs.Screen name="index" options={{ title: 'Nær deg' }} />
           <Tabs.Screen name="endringer" options={{ title: 'Endringer' }} />
-          <Tabs.Screen name="mine" options={{ title: 'Mine kort' }} />
+          <Tabs.Screen name="mine" options={{ title: 'Mine fordeler' }} />
         </Tabs>
       </Tilstandsgiver>
     </ThemeProvider>

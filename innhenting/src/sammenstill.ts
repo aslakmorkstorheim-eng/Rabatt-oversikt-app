@@ -13,7 +13,7 @@ export type Kilderesultat = { program: Program } & (
 export const rabattId = (programId: string, url: string) =>
   `${programId}-${createHash('sha256').update(url).digest('hex').slice(0, 10)}`;
 
-const oppsummer = (r: Pick<Rabatt, 'verdi' | 'beskrivelse'>) => visVerdi(r.verdi) ?? r.beskrivelse;
+const oppsummer = (r: Pick<Rabatt, 'verdi' | 'pris' | 'beskrivelse'>) => visVerdi(r.verdi) ?? r.pris ?? r.beskrivelse;
 
 /**
  * Slår dagens innhenting sammen med forrige fil. En kilde som feiler, eller som plutselig
@@ -57,7 +57,10 @@ export function sammenstill(
       gamlePerId.delete(id);
       const endret =
         !!gammel &&
-        (gammel.beskrivelse !== rå.beskrivelse || JSON.stringify(gammel.verdi) !== JSON.stringify(rå.verdi));
+        (gammel.beskrivelse !== rå.beskrivelse ||
+          // Uten feltet ble rabatten hentet før vi leste priser. Da er ikke prisen en endring.
+          (gammel.pris !== undefined && gammel.pris !== rå.pris) ||
+          JSON.stringify(gammel.verdi) !== JSON.stringify(rå.verdi));
       const rabatt: Rabatt = {
         id,
         programId: program.id,

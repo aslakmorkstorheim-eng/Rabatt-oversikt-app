@@ -101,6 +101,16 @@ test('leser flere fordeler fra samme side', async () => {
   expect((await les({ utelat: /^rabatter/i })).map((r) => r.tittel)).toEqual(['H&M', 'Avis bilutleie', 'Andre tilbud']);
 });
 
+test('viser medlemsprisen når rabatten ikke er oppgitt', () => {
+  const html = side('Badeland', 'Medlemmer får rabatt på billetter.</p><p>OBOS-pris på datofestede billetter: fra 415 kroner per billett.');
+  expect(lesFordel(html, 'https://eksempel.no/badeland')).toMatchObject({ verdi: null, pris: 'Fra 415 kr' });
+});
+
+test('leser innholdet, ikke menyen, når begge er merket som hovedinnhold', () => {
+  const html = '<main><p>Meny</p></main><main><h1>Trening</h1><p>Medlemmer får 15 % rabatt på alle treningssentrene</p></main>';
+  expect(lesFordel(html, 'https://eksempel.no/trening')?.verdi?.tall).toBe(15);
+});
+
 test('publiseringsdato klistret foran teksten blir ikke en del av rabatten', async () => {
   const html = '<main><h1>Avtaler</h1><h3>Maling</h3><p>16.01.202015 % rabatt på maling</p></main>';
   const [maling] = await samle({ program: kilde.program, sider: ['https://eksempel.no/avtaler'] }, async () => html);
@@ -120,6 +130,7 @@ test('leser utdrag, og feiler når teksten er borte', async () => {
       tittel: 'Drivstoff',
       beskrivelse: 'Du får 40 øre i rabatt/liter hos oss',
       verdi: { enhet: 'øre/liter', tall: 40, opptil: false, bonus: false },
+      pris: null,
       butikker: ['circle-k'],
     },
   ]);

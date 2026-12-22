@@ -39,7 +39,7 @@ export default function Endringer() {
       ListEmptyComponent={
         <Melding
           tittel="Ingen endringer"
-          tekst="Rabattene sjekkes hver dag. Nye, endrede og utgåtte rabatter for kortene dine vises her."
+          tekst="Rabattene sjekkes hver dag. Nye, endrede og utgåtte rabatter i fordelene dine vises her."
         />
       }
     />

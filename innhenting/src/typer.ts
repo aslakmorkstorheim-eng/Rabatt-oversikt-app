@@ -37,6 +37,8 @@ export type RåRabatt = {
   tittel: string;
   beskrivelse: string;
   verdi: Verdi | null;
+  /** Medlemsprisen eller tilbudet når kilden ikke oppgir hvor stor rabatten er: «Fra 415 kr», «2 for 1». */
+  pris: string | null;
   /** Settes når kilden er lagt inn med butikker. Ellers finnes de ut fra teksten. */
   butikker?: string[];
 };
@@ -49,6 +51,8 @@ export const Rabatt = z.object({
   tittel: z.string().min(1),
   beskrivelse: z.string(),
   verdi: Verdi.nullable(),
+  /** Mangler på rabatter som ble hentet før feltet kom. */
+  pris: z.string().nullish(),
   url: z.url(),
   førstSett: z.iso.date(),
   sistEndret: z.iso.date(),

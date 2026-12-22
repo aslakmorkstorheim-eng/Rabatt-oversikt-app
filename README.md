@@ -8,7 +8,7 @@ nærmest deg først. Står du ved Vianor, ligger Vianor øverst.
 1. Åpne [rabattoversikt.apk](https://github.com/aslakmorkstorheim-eng/rabatt-oversikt-app/releases/download/android/rabattoversikt.apk)
    på telefonen. Filen legges ut når appen er bygget fra `main`.
 2. Android spør om nettleseren får installere apper. Godta det, gå tilbake og velg «Installer».
-3. Velg kortene dine, og slå på posisjon. For varsler må posisjon stå på «Tillat hele tiden».
+3. Velg medlemskapene og kortene dine under «Mine fordeler», og slå på posisjon. For varsler må posisjon stå på «Tillat hele tiden».
 
 Rabattene oppdateres av seg selv hver dag. En ny versjon av selve appen installeres fra samme lenke, oppå den gamle.
 
