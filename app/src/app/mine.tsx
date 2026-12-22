@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import { Advarsel, Melding } from '../deler';
+import { Advarsel, Knapp, Melding } from '../deler';
 import { lesVarslerPå } from '../lager';
 import { finnKort } from '../logikk/kort';
 import { visDato } from '../logikk/visning';
@@ -70,7 +70,7 @@ function Varselvalg() {
 
 export default function Mine() {
   const f = useFarger();
-  const { data, valgte, velg } = useTilstand();
+  const { data, henter, hentingFeilet, oppdater, valgte, velg } = useTilstand();
   const [søk, settSøk] = useState('');
   const [visAlle, settVisAlle] = useState(false);
   const { kort = [], kilder = [], rabatter = [] } = data?.rabatter ?? {};
@@ -97,7 +97,11 @@ export default function Mine() {
           <Varselvalg />
         </View>
       )}
-      {kort.length === 0 ? (
+      {!data && hentingFeilet && !henter ? (
+        <Melding tittel="Fikk ikke hentet kortene" tekst="Sjekk at telefonen har nett, og prøv igjen.">
+          <Knapp tekst="Prøv igjen" onPress={() => void oppdater()} />
+        </Melding>
+      ) : kort.length === 0 ? (
         <Melding tittel="Ingen kort å velge ennå" tekst="Listen vises så snart appen har fått hentet rabattene." />
       ) : (
         <TextInput

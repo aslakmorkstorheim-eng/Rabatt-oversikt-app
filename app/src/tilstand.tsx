@@ -53,7 +53,8 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     try {
       settData(await hentData());
       settHentingFeilet(false);
-    } catch {
+    } catch (feil) {
+      console.warn('Henting feilet:', feil);
       settHentingFeilet(true);
     } finally {
       settHenter(false);
