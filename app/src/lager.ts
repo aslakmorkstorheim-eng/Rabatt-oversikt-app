@@ -11,6 +11,7 @@ async function les<T>(nøkkel: string, ellers: T): Promise<T> {
 }
 const skriv = (nøkkel: string, verdi: unknown) => AsyncStorage.setItem(nøkkel, JSON.stringify(verdi));
 
+/** Id-ene til kortene og medlemskapene brukeren har valgt. */
 export const lesMine = () => les<string[]>('mine', []);
 export const lagreMine = (ider: string[]) => skriv('mine', ider);
 

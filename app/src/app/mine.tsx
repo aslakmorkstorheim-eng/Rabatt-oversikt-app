@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { Advarsel, Melding } from '../deler';
 import { lesVarslerPå } from '../lager';
+import { finnKort } from '../logikk/kort';
 import { visDato } from '../logikk/visning';
 import { useFarger } from '../tema';
 import { useTilstand } from '../tilstand';
-import type { Programtype } from '../typer';
+import type { Kort, Korttype } from '../typer';
 import { kanVarsle, slåAvVarsler, slåPåVarsler } from '../varsler';
 
-const TYPER: [Programtype, string][] = [
+const TYPER: [Korttype, string][] = [
   ['fagforening', 'Fagforeninger'],
   ['medlemskap', 'Foreninger og medlemskap'],
   ['kredittkort', 'Kredittkort'],
-  ['kundeklubb', 'Kundeklubber'],
 ];
 
 type Valg = { navn: string; tekst?: string; på: boolean; endre: (på: boolean) => void };
@@ -31,7 +31,7 @@ function Bryter({ navn, tekst, på, endre }: Valg) {
 }
 
 function Varselvalg() {
-  const { her, mine, slåPåPosisjon } = useTilstand();
+  const { her, valgte, slåPåPosisjon } = useTilstand();
   const [på, settPå] = useState(false);
   const [problem, settProblem] = useState<string | null>(null);
   useEffect(() => void lesVarslerPå().then(settPå), []);
@@ -47,7 +47,7 @@ function Varselvalg() {
       return slåPåPosisjon();
     }
     settPå(true);
-    const feil = await slåPåVarsler(her, mine).catch(() => 'Fikk ikke slått på varsler. Prøv igjen.');
+    const feil = await slåPåVarsler(her, valgte).catch(() => 'Fikk ikke slått på varsler. Prøv igjen.');
     if (feil) {
       settProblem(feil);
       settPå(false);
@@ -70,43 +70,77 @@ function Varselvalg() {
 
 export default function Mine() {
   const f = useFarger();
-  const { data, mine, velg } = useTilstand();
-  const { programmer = [], kilder = [], rabatter = [] } = data?.rabatter ?? {};
+  const { data, valgte, velg } = useTilstand();
+  const [søk, settSøk] = useState('');
+  const [visAlle, settVisAlle] = useState(false);
+  const { kort = [], kilder = [], rabatter = [] } = data?.rabatter ?? {};
 
-  const status = (id: string) => {
-    const antall = rabatter.filter((r) => r.programId === id).length;
-    const kilde = kilder.find((k) => k.programId === id);
-    if (!kilde?.feil) return `${antall} rabatter`;
-    if (!kilde.sistHentet) return 'Rabattene er ikke hentet ennå';
-    return `${antall} rabatter, sist oppdatert ${visDato(kilde.sistHentet)}`;
+  const status = ({ programmer }: Kort) => {
+    const antall = rabatter.filter((r) => programmer.includes(r.programId)).length;
+    const feilet = kilder.filter((k) => k.feil && programmer.includes(k.programId));
+    if (feilet.length === 0) return antall === 1 ? '1 rabatt' : `${antall} rabatter`;
+    const sist = feilet.map((k) => k.sistHentet).sort()[0];
+    if (antall === 0 || !sist) return antall === 0 ? 'Rabattene er ikke hentet ennå' : `${antall} rabatter, noen mangler`;
+    return `${antall} rabatter, sist oppdatert ${visDato(sist)}`;
   };
 
+  const deler = TYPER.map(([type, overskrift]) => ({ type, overskrift, ...finnKort(kort, type, valgte, { søk, visAlle }) }));
+
   return (
-    <ScrollView contentContainerStyle={stil.innhold}>
+    <ScrollView
+      contentContainerStyle={stil.innhold}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+    >
       {kanVarsle && (
         <View style={[stil.boks, { backgroundColor: f.flate, borderColor: f.strek }]}>
           <Varselvalg />
         </View>
       )}
-      {programmer.length === 0 && (
+      {kort.length === 0 ? (
         <Melding tittel="Ingen kort å velge ennå" tekst="Listen vises så snart appen har fått hentet rabattene." />
+      ) : (
+        <TextInput
+          value={søk}
+          onChangeText={settSøk}
+          placeholder="Søk etter fagforening eller kort"
+          placeholderTextColor={f.dempet}
+          accessibilityLabel="Søk etter fagforening eller kort"
+          autoCorrect={false}
+          clearButtonMode="while-editing"
+          style={[stil.søk, { backgroundColor: f.flate, borderColor: f.strek, color: f.tekst }]}
+        />
       )}
-      {TYPER.map(([type, overskrift]) => {
-        const valg = programmer.filter((p) => p.type === type);
-        if (valg.length === 0) return null;
+      {deler.map(({ type, overskrift, kort: treff, skjult }) => {
+        if (treff.length === 0) return null;
         return (
           <View key={type} style={stil.del}>
             <Text accessibilityRole="header" style={[stil.overskrift, { color: f.dempet }]}>
               {overskrift}
             </Text>
             <View style={[stil.boks, { backgroundColor: f.flate, borderColor: f.strek }]}>
-              {valg.map((p) => (
-                <Bryter key={p.id} navn={p.navn} tekst={status(p.id)} på={mine.has(p.id)} endre={(v) => velg(p.id, v)} />
+              {treff.map((k) => (
+                <Bryter key={k.id} navn={k.navn} tekst={status(k)} på={valgte.has(k.id)} endre={(v) => velg(k.id, v)} />
               ))}
+              {skjult > 0 && (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => settVisAlle(true)}
+                  style={({ pressed }) => [stil.visAlle, { opacity: pressed ? 0.6 : 1 }]}
+                >
+                  <Text style={[stil.navn, { color: f.aksent }]}>Vis {skjult} til</Text>
+                </Pressable>
+              )}
             </View>
           </View>
         );
       })}
+      {kort.length > 0 && deler.every((d) => d.kort.length === 0) && (
+        <Melding
+          tittel={`Ingen treff på «${søk.trim()}»`}
+          tekst="Prøv forkortelsen eller hele navnet. Får du ingen treff, er ikke rabattene lagt inn i appen ennå."
+        />
+      )}
     </ScrollView>
   );
 }
@@ -120,4 +154,6 @@ const stil = StyleSheet.create({
   radtekst: { flex: 1, gap: 2 },
   navn: { fontSize: 16, fontWeight: '600' },
   liten: { fontSize: 14 },
+  søk: { borderWidth: 1, borderRadius: 12, minHeight: 48, paddingHorizontal: 14, fontSize: 16 },
+  visAlle: { minHeight: 52, justifyContent: 'center' },
 });

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { finnButikk } from '../src/kobling.ts';
+import { finnButikker } from '../src/kobling.ts';
 import { sammenstill, type Kilderesultat } from '../src/sammenstill.ts';
 import { Butikk, Rabattfil, type Program, type RåRabatt } from '../src/typer.ts';
 
@@ -7,8 +7,9 @@ const butikker = [
   { id: 'hm', navn: 'H&M', alias: ['H & M', 'Hennes & Mauritz'] },
   { id: 'circle-k', navn: 'Circle K' },
   { id: 'xl-bygg', navn: 'XL-BYGG' },
+  { id: 'spar', navn: 'SPAR', vanligOrd: true },
 ].map((b) => Butikk.parse(b));
-const program: Program = { id: 'p', navn: 'Program', type: 'medlemskap', url: 'https://eksempel.no' };
+const program: Program = { id: 'p', navn: 'Program', url: 'https://eksempel.no' };
 const rå = (slug: string, tall: number): RåRabatt => ({
   url: `https://eksempel.no/fordeler/${slug}`,
   tittel: slug,
@@ -18,7 +19,7 @@ const rå = (slug: string, tall: number): RåRabatt => ({
 const ok = (...rabatter: RåRabatt[]): Kilderesultat => ({ program, ok: true, rabatter });
 const dag = (n: number) => new Date(Date.UTC(2026, 0, n, 5));
 const kjør = (forrige: Rabattfil | null, r: Kilderesultat, d: number) =>
-  Rabattfil.parse(sammenstill(forrige, [r], butikker, dag(d)));
+  Rabattfil.parse(sammenstill(forrige, [r], butikker, [], dag(d)));
 
 test('første innhenting melder ingen endringer', () => {
   const fil = kjør(null, ok(rå('a', 10)), 1);
@@ -51,18 +52,24 @@ test('beholder gamle data når kilden feiler eller nesten alt er borte', () => {
 });
 
 test.each([
-  ['Rabatt hos H&M', 'x', 'hm'],
-  ['Rabatt hos H & M', 'x', 'hm'],
-  ['Drivstoff', 'circle-k', 'circle-k'],
-  ['10 % hos XL Bygg', 'x', 'xl-bygg'],
-  ['Circle Kaffe', 'x', null],
-])('kobler «%s» (%s) til %s', (tittel, slug, ventet) => {
-  expect(finnButikk({ tittel, url: `https://eksempel.no/${slug}`, beskrivelse: '' }, butikker)).toBe(ventet);
+  ['Rabatt hos H&M', 'x', ['hm']],
+  ['Rabatt hos H & M', 'x', ['hm']],
+  ['Drivstoff', 'circle-k', ['circle-k']],
+  ['10 % hos XL Bygg', 'x', ['xl-bygg']],
+  ['Circle Kaffe', 'x', []],
+])('kobler «%s» (%s) til %j', (tittel, slug, ventet) => {
+  expect(finnButikker({ tittel, url: `https://eksempel.no/${slug}`, beskrivelse: '' }, butikker)).toEqual(ventet);
 });
 
-test('bruker første setning når den nevner én butikk', () => {
-  const finn = (beskrivelse: string) => finnButikk({ tittel: 'Vask', url: 'https://eksempel.no/vask', beskrivelse }, butikker);
-  expect(finn('Bilvask hos Circle K.')).toBe('circle-k');
-  expect(finn('Hos Circle K, ved siden av H&M.')).toBeNull();
-  expect(finn('God forsikring. Få også rabatt hos Circle K.')).toBeNull();
+test('bruker bare første setning av beskrivelsen, og tar med alle butikkene der', () => {
+  const finn = (beskrivelse: string) => finnButikker({ tittel: 'Vask', url: 'https://eksempel.no/vask', beskrivelse }, butikker);
+  expect(finn('Bilvask hos Circle K.')).toEqual(['circle-k']);
+  expect(finn('Rabatt hos Circle K og H&M.')).toEqual(['hm', 'circle-k']);
+  expect(finn('God forsikring. Få også rabatt hos Circle K.')).toEqual([]);
+});
+
+test('kobler ikke vanlige ord til en butikk, men følger kilden når den oppgir butikken', () => {
+  const uten = rå('spar-penger', 10);
+  const fil = kjør(null, ok(uten, { ...rå('bonus', 2), butikker: ['spar'] }), 1);
+  expect(fil.rabatter.map((r) => r.butikker)).toEqual([[], ['spar']]);
 });

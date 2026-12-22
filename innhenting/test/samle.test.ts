@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
 import { Utilgjengelig } from '../src/nett.ts';
-import { finnLenker, lesFordel, samle, type Kilde } from '../src/samle.ts';
+import { finnLenker, lesFordel, samle } from '../src/samle.ts';
 
-const kilde: Kilde = {
-  program: { id: 'test', navn: 'Test', type: 'medlemskap', url: 'https://eksempel.no' },
+const kilde = {
+  program: { id: 'test', navn: 'Test', url: 'https://eksempel.no' },
   start: ['https://eksempel.no/fordeler'],
   lenke: /^\/fordeler\/[^/]+$/,
   utelat: /\/om-kortet$/,
@@ -64,4 +64,58 @@ test('følger oversiktssider', async () => {
   };
   const funnet = await samle({ ...kilde, oversikter: /^\/kategori\// }, async (url) => sider[new URL(url).pathname]!);
   expect(funnet.map((r) => r.tittel)).toEqual(['Maling', 'Dekk']);
+});
+
+test('bruker avsnittet på siden når sammendraget er utdatert', () => {
+  const html = '<head><meta name="description" content="F&amp;aring; 30 % rabatt"></head><h1>Vindux</h1><p>Medlemmer får minst 40 % rabatt på vinduer og dører.</p>';
+  const url = 'https://eksempel.no/vindux';
+  expect(lesFordel(html, url)).toMatchObject({ beskrivelse: 'Få 30 % rabatt', verdi: { tall: 30 } });
+  expect(lesFordel(html, url, { ingress: /^medlemmer får/i })?.verdi?.tall).toBe(40);
+  expect(lesFordel(html, url, { seBortFra: /30 %/ })?.verdi?.tall).toBe(40);
+});
+
+test('tar ikke med tall fra andre fordeler nederst på siden', () => {
+  const html = side('Bertel O. Steen', 'Medlemmer får rabatt på nye biler</p><h2>Flere fordeler</h2><p>20 % rabatt på leiebil');
+  expect(lesFordel(html, 'https://eksempel.no/bertel-o-steen')?.verdi).toBeNull();
+});
+
+test('sier fra når rabatten bare gjelder enkelte butikker i kjeden', () => {
+  const html = side('XL-BYGG', 'Medlemmer får opptil 30 % rabatt på byggevarer.</p><p>Rabatten gjelder i følgende butikker:</p><p>Lade');
+  expect(lesFordel(html, 'https://eksempel.no/xl-bygg')?.beskrivelse).toBe(
+    'Medlemmer får opptil 30 % rabatt på byggevarer. Gjelder bare enkelte butikker.',
+  );
+});
+
+test('leser flere fordeler fra samme side', async () => {
+  const html = `<main><h1>Rabatter</h1><p>Alle rabattene dine</p>
+    <div class="kort"><h3><a href="/x">H&amp;M</a></h3><p>10 % rabatt på alle klær i butikk</p></div>
+    <div class="kort"><h3>Bladet</h3><p>Kommer seks ganger i året</p></div>
+    <div class="kort"><h3>Avis bilutleie</h3><p>Lei bil i hele Norge.</p><p>Du får inntil 25 % rabatt på leiebil</p></div>
+    <h2>Andre tilbud</h2><p>50 % rabatt</p></main>`;
+  const url = 'https://eksempel.no/rabatter';
+  const les = (valg: object) => samle({ program: kilde.program, sider: [url], ...valg }, async () => html);
+  expect((await les({ område: '.kort' })).map((r) => [r.url, r.tittel, r.verdi?.tall, r.beskrivelse])).toEqual([
+    [`${url}#h-m`, 'H&M', 10, '10 % rabatt på alle klær i butikk'],
+    [`${url}#avis-bilutleie`, 'Avis bilutleie', 25, 'Du får inntil 25 % rabatt på leiebil'],
+  ]);
+  expect((await les({ utelat: /^rabatter/i })).map((r) => r.tittel)).toEqual(['H&M', 'Avis bilutleie', 'Andre tilbud']);
+});
+
+test('leser utdrag, og feiler når teksten er borte', async () => {
+  const url = 'https://eksempel.no/kort';
+  const les = (html: string) =>
+    samle(
+      { program: kilde.program, utdrag: [{ url, tittel: 'Drivstoff', mønster: /øre i rabatt/, butikker: ['circle-k'] }] },
+      async () => html,
+    );
+  expect(await les('<p>Effektiv rente 25 %</p><p>Du får 40 øre i rabatt/liter hos oss</p>')).toEqual([
+    {
+      url: `${url}#drivstoff`,
+      tittel: 'Drivstoff',
+      beskrivelse: 'Du får 40 øre i rabatt/liter hos oss',
+      verdi: { enhet: 'øre/liter', tall: 40, opptil: false, bonus: false },
+      butikker: ['circle-k'],
+    },
+  ]);
+  await expect(les('<p>Nytt design</p>')).rejects.toThrow('Drivstoff');
 });

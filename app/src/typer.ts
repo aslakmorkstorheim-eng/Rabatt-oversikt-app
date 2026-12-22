@@ -1,7 +1,11 @@
 // Formatet på filene i data/. Kilden er innhenting/src/typer.ts; hold de to like.
 
-export type Programtype = 'fagforening' | 'kredittkort' | 'medlemskap' | 'kundeklubb';
-export type Program = { id: string; navn: string; type: Programtype; url: string };
+/** En samling rabatter som hentes fra ett sted. */
+export type Program = { id: string; navn: string; url: string };
+
+export type Korttype = 'fagforening' | 'kredittkort' | 'medlemskap';
+/** Det brukeren velger. Medlemmer av Fagforbundet får for eksempel rabattene i LOfavør. */
+export type Kort = { id: string; navn: string; type: Korttype; programmer: string[]; alias: string[] };
 
 export type Verdi = {
   enhet: 'prosent' | 'kroner' | 'øre/liter' | 'øre/kWh';
@@ -14,7 +18,8 @@ export type Verdi = {
 export type Rabatt = {
   id: string;
   programId: string;
-  butikkId: string | null;
+  /** Butikkene rabatten gjelder i. Tom når den ikke hører til et sted. */
+  butikker: string[];
   tittel: string;
   beskrivelse: string;
   verdi: Verdi | null;
@@ -35,6 +40,7 @@ export type Endring = {
 
 export type Rabattfil = {
   oppdatert: string;
+  kort: Kort[];
   programmer: Program[];
   kilder: { programId: string; sistHentet: string | null; feil: string | null }[];
   rabatter: Rabatt[];

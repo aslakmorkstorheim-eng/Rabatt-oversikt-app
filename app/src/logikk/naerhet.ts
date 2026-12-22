@@ -37,19 +37,21 @@ export function grupper(data: Data, mine: ReadonlySet<string>, her: Punkt | null
   const alle = new Map<string, Gruppe>();
   for (const rabatt of data.rabatter.rabatter) {
     if (!mine.has(rabatt.programId)) continue;
-    const { butikkId } = rabatt;
-    const nøkkel = butikkId ?? rabatt.id;
-    let gruppe = alle.get(nøkkel);
-    if (!gruppe) {
-      gruppe = {
-        nøkkel,
-        navn: (butikkId && navn.get(butikkId)) || rabatt.tittel,
-        avstand: her && butikkId ? nærmesteAvstand(her, data.posisjoner[butikkId]) : null,
-        rabatter: [],
-      };
-      alle.set(nøkkel, gruppe);
+    // En rabatt som gjelder flere kjeder, vises hos hver av dem.
+    for (const butikkId of rabatt.butikker.length > 0 ? rabatt.butikker : [null]) {
+      const nøkkel = butikkId ?? rabatt.id;
+      let gruppe = alle.get(nøkkel);
+      if (!gruppe) {
+        gruppe = {
+          nøkkel,
+          navn: (butikkId && navn.get(butikkId)) || rabatt.tittel,
+          avstand: her && butikkId ? nærmesteAvstand(her, data.posisjoner[butikkId]) : null,
+          rabatter: [],
+        };
+        alle.set(nøkkel, gruppe);
+      }
+      gruppe.rabatter.push(rabatt);
     }
-    gruppe.rabatter.push(rabatt);
   }
 
   const ord = søk.trim().toLowerCase();
@@ -66,9 +68,12 @@ export function grupper(data: Data, mine: ReadonlySet<string>, her: Punkt | null
 /** Butikkene brukeren har rabatt hos, med posisjonene deres. */
 export function mineButikker(data: Data, mine: ReadonlySet<string>): Posisjoner {
   const resultat: Posisjoner = {};
-  for (const { programId, butikkId } of data.rabatter.rabatter) {
-    const punkter = butikkId && mine.has(programId) ? data.posisjoner[butikkId] : undefined;
-    if (butikkId && punkter) resultat[butikkId] = punkter;
+  for (const { programId, butikker } of data.rabatter.rabatter) {
+    if (!mine.has(programId)) continue;
+    for (const id of butikker) {
+      const punkter = data.posisjoner[id];
+      if (punkter) resultat[id] = punkter;
+    }
   }
   return resultat;
 }

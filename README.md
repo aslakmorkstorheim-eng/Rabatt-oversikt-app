@@ -17,24 +17,51 @@ telefonen: appen laster ned alle butikkene og regner ut avstanden selv.
 
 ## Kilder
 
-| Kilde | Type |
+Brukeren velger kort og medlemskap. Hvert valg gir rabattene fra én eller flere kilder:
+
+| Valg i appen | Rabattene hentes fra |
 | --- | --- |
-| NAF | Medlemskap |
-| OBOS | Medlemskap |
-| LOfavør | Fagforening |
+| LO-forbundene (Fagforbundet, Fellesforbundet, Handel og Kontor, NTL m.fl.) | LOfavør |
+| YS-forbundene (Delta, Parat, YTF, SAFE m.fl.) | YS |
+| Unio-forbundene (Fysioterapeutforbundet, Spir m.fl.) | Unio |
+| Utdanningsforbundet, Sykepleierforbundet, Forskerforbundet, Politiets Fellesforbund | Unio og forbundets egne sider |
+| Legeforeningen, Samfunnsviterne, Psykologforeningen, Lektorlaget m.fl. | Akademikerne Pluss |
+| Tekna, NITO, Econa, Juristforbundet, Finansforbundet | Forbundets egne sider |
+| OBOS, NAF | Egne sider |
+| Trumf Kredittkort, Coop Mastercard, Circle K EXTRA Mastercard, Esso Mastercard, Nordea Mastercard, Bank Norwegian, re:member, SpareBank 1 Ung, LOfavør Ung | Kortets egne sider |
+
+Hele listen ligger i `innhenting/src/kort.ts`. Forbundene er sortert etter medlemstall per 31.12.2025 fra
+[SSB, tabell 03546](https://www.ssb.no/statbank/table/03546).
+
+Dette er ikke med:
+
+- **DNB og SAS EuroBonus Mastercard:** DNB slipper ikke innhentingen til på sidene sine. EuroBonus gir dessuten
+  poeng, ikke rabatt.
+- **Rabatter bak innlogging:** Finansforbundet og Politiets Fellesforbund har egne rabattportaler i tillegg til det
+  som står åpent.
+- **Lokale avtaler** i fylkeslag og klubber, med mindre de står på forbundets nasjonale sider.
 
 Butikkposisjonene kommer fra [Overture Maps](https://overturemaps.org) (CDLA Permissive 2.0 og Apache 2.0),
 med enkelte punkter fra [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
 
-**Ny rabattkilde:** legg den til i `innhenting/src/kilder.ts`, kjør `npm run hent` og se over resultatet.
-Innhentingen følger robots.txt og venter ett sekund mellom hver side.
+**Ny rabattkilde:** legg den til i `innhenting/src/kilder.ts`, og la et valg i `innhenting/src/kort.ts` peke på
+den. Kjør `npm run hent` og se over resultatet. En kilde beskrives på én av tre måter:
 
-**Ny butikk:** legg den til i `data/butikker.json`, og kjør `npm run posisjoner` og `npm run hent`.
+- `start` og `lenke`: en oversikt som lenker til én side per fordel.
+- `sider`: alle fordelene står på samme side, delt med overskrifter.
+- `utdrag`: enkeltsetninger på navngitte sider. Kilden melder feil hvis setningen forsvinner.
+
+Innhentingen følger robots.txt og venter ett sekund mellom hver side på samme nettsted.
+
+**Ny butikk:** legg den til i `data/butikker.json`, og kjør `npm run posisjoner` og `npm run hent`. Er navnet også
+et vanlig ord, som SPAR, settes `vanligOrd`. Da kobles butikken bare til rabatter der kilden oppgir den.
 
 ### Hvor sikre er tallene?
 
 - Tallene leses ut av teksten på kildens side. Er teksten uklar, vises den uten tall. Har siden flere
   satser, vises den høyeste som «opptil». Vilkårene står alltid hos kilden, ett trykk unna.
+- Gjelder rabatten bare enkelte butikker i kjeden, står det i teksten når kilden oppgir det. Posisjonene dekker
+  likevel hele kjeden.
 - Feiler en kilde, eller forsvinner over halvparten av rabattene på én gang, beholdes forrige versjon.
   Appen viser da når kilden sist ble oppdatert, og kjøringen i GitHub Actions får en advarsel.
 
@@ -44,7 +71,7 @@ Innhentingen følger robots.txt og venter ett sekund mellom hver side.
 cd innhenting
 npm ci && pip install -r posisjoner/requirements.txt
 npm test
-npm run hent         # oppdaterer data/rabatter.json, tar et par minutter
+npm run hent         # oppdaterer data/rabatter.json, tar rundt tre minutter
 npm run posisjoner   # oppdaterer data/posisjoner.json
 
 cd ../app

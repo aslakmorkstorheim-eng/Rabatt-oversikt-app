@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AppState } from 'react-native';
 import { hentData, lesLagretData } from './data';
 import { lagreMine, lesMine } from './lager';
+import { mineProgrammer } from './logikk/kort';
 import { avstandMeter } from './logikk/naerhet';
 import type { Data, Punkt } from './typer';
 import { oppdaterOvervåking } from './varsler';
@@ -15,10 +16,13 @@ type Tilstand = {
   hentingFeilet: boolean;
   henter: boolean;
   oppdater: () => Promise<void>;
+  /** Id-ene til kortene brukeren har valgt. */
+  valgte: ReadonlySet<string>;
+  /** Id-ene til programmene som kortene gir rabatter fra. */
   mine: ReadonlySet<string>;
   /** Falskt til valgene er lest fra telefonen. */
   klar: boolean;
-  velg: (programId: string, valgt: boolean) => void;
+  velg: (kortId: string, valgt: boolean) => void;
   her: Punkt | null;
   posisjonsstatus: Posisjonsstatus;
   slåPåPosisjon: () => Promise<void>;
@@ -36,9 +40,10 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
   const [data, settData] = useState<Data | null>(null);
   const [hentingFeilet, settHentingFeilet] = useState(false);
   const [henter, settHenter] = useState(true);
-  const [mine, settMine] = useState<ReadonlySet<string>>(new Set());
+  const [valgte, settValgte] = useState<ReadonlySet<string>>(new Set());
+  const mine = useMemo(() => mineProgrammer(data?.rabatter.kort ?? [], valgte), [data, valgte]);
   // Peker på siste valg også før neste opptegning, så raske trykk ikke overskriver hverandre.
-  const sisteMine = useRef(mine);
+  const sisteValgte = useRef(valgte);
   const [klar, settKlar] = useState(false);
   const [her, settHer] = useState<Punkt | null>(null);
   const [posisjonsstatus, settPosisjonsstatus] = useState<Posisjonsstatus>('ukjent');
@@ -57,10 +62,10 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void (async () => {
-      const [lagret, valgte] = await Promise.all([lesLagretData(), lesMine()]);
+      const [lagret, ider] = await Promise.all([lesLagretData(), lesMine()]);
       settData((nå) => nå ?? lagret);
-      sisteMine.current = new Set(valgte);
-      settMine(sisteMine.current);
+      sisteValgte.current = new Set(ider);
+      settValgte(sisteValgte.current);
       settKlar(true);
       await oppdater();
     })();
@@ -105,28 +110,28 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     };
   }, [posisjonsstatus]);
 
-  const sistOvervåket = useRef<{ her: Punkt; mine: ReadonlySet<string>; data: Data } | null>(null);
+  const sistOvervåket = useRef<{ her: Punkt; valgte: ReadonlySet<string>; data: Data } | null>(null);
   useEffect(() => {
     if (!her || !data || !klar) return;
     const sist = sistOvervåket.current;
-    if (sist && sist.mine === mine && sist.data === data && avstandMeter(sist.her, her) < 200) return;
-    sistOvervåket.current = { her, mine, data };
+    if (sist && sist.valgte === valgte && sist.data === data && avstandMeter(sist.her, her) < 200) return;
+    sistOvervåket.current = { her, valgte, data };
     // Feiler dette, beholder telefonen områdene den alt overvåker.
-    oppdaterOvervåking(her, mine).catch(() => {});
-  }, [her, mine, data, klar]);
+    oppdaterOvervåking(her, valgte).catch(() => {});
+  }, [her, valgte, data, klar]);
 
-  const velg = useCallback((programId: string, valgt: boolean) => {
-    const nye = new Set(sisteMine.current);
-    if (valgt) nye.add(programId);
-    else nye.delete(programId);
-    sisteMine.current = nye;
-    settMine(nye);
+  const velg = useCallback((kortId: string, valgt: boolean) => {
+    const nye = new Set(sisteValgte.current);
+    if (valgt) nye.add(kortId);
+    else nye.delete(kortId);
+    sisteValgte.current = nye;
+    settValgte(nye);
     void lagreMine([...nye]);
   }, []);
 
   const verdi = useMemo(
-    () => ({ data, hentingFeilet, henter, oppdater, mine, klar, velg, her, posisjonsstatus, slåPåPosisjon }),
-    [data, hentingFeilet, henter, oppdater, mine, klar, velg, her, posisjonsstatus, slåPåPosisjon],
+    () => ({ data, hentingFeilet, henter, oppdater, valgte, mine, klar, velg, her, posisjonsstatus, slåPåPosisjon }),
+    [data, hentingFeilet, henter, oppdater, valgte, mine, klar, velg, her, posisjonsstatus, slåPåPosisjon],
   );
   return <Kontekst.Provider value={verdi}>{children}</Kontekst.Provider>;
 }

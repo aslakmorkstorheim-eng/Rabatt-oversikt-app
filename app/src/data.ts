@@ -5,7 +5,7 @@ const URL_BASE =
   process.env.EXPO_PUBLIC_DATA_URL ??
   'https://raw.githubusercontent.com/aslakmorkstorheim-eng/rabatt-oversikt-app/main/data';
 
-const NØKKEL = 'data-v1';
+const NØKKEL = 'data-v2';
 const TIDSAVBRUDD_MS = 15_000;
 
 async function hentJson<T>(fil: string): Promise<T> {

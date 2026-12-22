@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { datafil, lesFil, skrivFil } from './filer.ts';
 import { kilder } from './kilder.ts';
+import { kort } from './kort.ts';
 import { lagHenter } from './nett.ts';
 import { samle } from './samle.ts';
 import { sammenstill, type Kilderesultat } from './sammenstill.ts';
@@ -21,7 +22,7 @@ const resultater = await Promise.all(
   }),
 );
 
-const fil = Rabattfil.parse(sammenstill(forrige, resultater, butikker, new Date()));
+const fil = Rabattfil.parse(sammenstill(forrige, resultater, butikker, kort, new Date()));
 await skrivFil(sti, fil);
 
 for (const { programId, feil } of fil.kilder) {

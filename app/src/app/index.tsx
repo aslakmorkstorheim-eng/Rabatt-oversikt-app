@@ -10,7 +10,7 @@ import { useTilstand } from '../tilstand';
 
 export default function NærDeg() {
   const f = useFarger();
-  const { data, hentingFeilet, henter, oppdater, mine, klar, her, posisjonsstatus, slåPåPosisjon } = useTilstand();
+  const { data, hentingFeilet, henter, oppdater, valgte, mine, klar, her, posisjonsstatus, slåPåPosisjon } = useTilstand();
   const [søk, settSøk] = useState('');
   const liste = useMemo(() => (data ? grupper(data, mine, her, søk) : []), [data, mine, her, søk]);
   const programmer = useMemo(() => new Map(data?.rabatter.programmer.map((p) => [p.id, p])), [data]);
@@ -31,12 +31,12 @@ export default function NærDeg() {
       </View>
     );
   }
-  if (mine.size === 0) {
+  if (valgte.size === 0) {
     return (
       <View style={stil.innhold}>
         <Melding
           tittel="Hvilke kort og medlemskap har du?"
-          tekst="Velg dem du har, så samler appen rabattene og viser butikkene nærmest deg først."
+          tekst="Velg fagforening, foreninger og kredittkort, så samler appen rabattene og viser butikkene nærmest deg først."
         >
           <Knapp tekst="Velg mine kort" onPress={() => router.navigate('/mine')} />
         </Melding>

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { finnButikk } from './kobling.ts';
-import type { Butikk, Endring, Program, Rabatt, Rabattfil, RåRabatt } from './typer.ts';
+import { finnButikker } from './kobling.ts';
+import type { Butikk, Endring, Kort, Program, Rabatt, Rabattfil, RåRabatt } from './typer.ts';
 import { visVerdi } from './verdi.ts';
 
 const BEHOLD_ENDRINGER_DAGER = 90;
@@ -24,6 +24,7 @@ export function sammenstill(
   forrige: Rabattfil | null,
   resultater: Kilderesultat[],
   butikker: Butikk[],
+  kort: Kort[],
   nå: Date,
 ): Rabattfil {
   const dato = nå.toISOString().slice(0, 10);
@@ -60,8 +61,8 @@ export function sammenstill(
       const rabatt: Rabatt = {
         id,
         programId: program.id,
-        butikkId: finnButikk(rå, butikker),
         ...rå,
+        butikker: rå.butikker ?? finnButikker(rå, butikker),
         førstSett: gammel?.førstSett ?? dato,
         sistEndret: gammel && !endret ? gammel.sistEndret : dato,
       };
@@ -90,6 +91,7 @@ export function sammenstill(
   const grense = new Date(nå.getTime() - BEHOLD_ENDRINGER_DAGER * 86_400_000).toISOString().slice(0, 10);
   return {
     oppdatert: nå.toISOString(),
+    kort,
     programmer: resultater.map((r) => r.program),
     kilder,
     rabatter,

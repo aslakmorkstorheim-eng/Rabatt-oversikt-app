@@ -4,6 +4,7 @@ import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 import { hentData, lesLagretData } from './data';
 import { lagreVarslet, lagreVarslerPå, lesMine, lesVarslerPå, lesVarslet } from './lager';
+import { mineProgrammer } from './logikk/kort';
 import { butikkerInnen, mineButikker } from './logikk/naerhet';
 import { FLYTTET, RADIUS_M, velgOmråder } from './logikk/regioner';
 import { listeOpp } from './logikk/visning';
@@ -26,10 +27,10 @@ async function ferskeData(): Promise<Data | null> {
   return hentData().catch(() => lagret);
 }
 
-async function overvåk(her: Punkt, mine: ReadonlySet<string>): Promise<void> {
+async function overvåk(her: Punkt, valgte: ReadonlySet<string>): Promise<void> {
   const data = await ferskeData();
   if (!data) return;
-  const områder = velgOmråder(her, mineButikker(data, mine));
+  const områder = velgOmråder(her, mineButikker(data, mineProgrammer(data.rabatter.kort, valgte)));
   if (områder.length === 0) return stopp();
   await Location.startGeofencingAsync(
     OPPGAVE,
@@ -49,7 +50,7 @@ async function varsleVed(punkt: Punkt): Promise<void> {
   if (!data) return;
   const nå = Date.now();
   const varslet = await lesVarslet();
-  const mine = new Set(await lesMine());
+  const mine = mineProgrammer(data.rabatter.kort, new Set(await lesMine()));
   const nye = butikkerInnen(punkt, mineButikker(data, mine), RADIUS_M).filter(
     (id) => nå - (varslet[id] ?? 0) > PAUSE_PER_BUTIKK,
   );
@@ -57,7 +58,7 @@ async function varsleVed(punkt: Punkt): Promise<void> {
 
   const navn = nye.map((id) => data.butikker.find((b) => b.id === id)?.navn ?? id);
   const programmer = data.rabatter.programmer
-    .filter((p) => data.rabatter.rabatter.some((r) => r.programId === p.id && mine.has(p.id) && nye.includes(r.butikkId ?? '')))
+    .filter((p) => data.rabatter.rabatter.some((r) => r.programId === p.id && mine.has(p.id) && r.butikker.some((id) => nye.includes(id))))
     .map((p) => p.navn);
 
   // Lagres først: to områder kan utløses samtidig og ville ellers gitt to like varsler.
@@ -99,7 +100,7 @@ async function stopp(): Promise<void> {
 }
 
 /** Slår på varsler. Returnerer en forklaring når brukeren mangler en tillatelse. */
-export async function slåPåVarsler(her: Punkt, mine: ReadonlySet<string>): Promise<string | null> {
+export async function slåPåVarsler(her: Punkt, valgte: ReadonlySet<string>): Promise<string | null> {
   if (Platform.OS === 'android') {
     // Android 13 viser ikke spørsmålet om varsler før appen har en varselkanal.
     await Notifications.setNotificationChannelAsync(KANAL, {
@@ -114,7 +115,7 @@ export async function slåPåVarsler(her: Punkt, mine: ReadonlySet<string>): Pro
     return 'Velg «Alltid» for posisjon i innstillingene på telefonen. Ellers kan ikke appen varsle når den er lukket.';
   }
   await lagreVarslerPå(true);
-  await overvåk(her, mine);
+  await overvåk(her, valgte);
   return null;
 }
 
@@ -124,8 +125,8 @@ export async function slåAvVarsler(): Promise<void> {
 }
 
 /** Velger områder på nytt når brukeren har flyttet seg eller endret medlemskapene sine. */
-export async function oppdaterOvervåking(her: Punkt, mine: ReadonlySet<string>): Promise<void> {
+export async function oppdaterOvervåking(her: Punkt, valgte: ReadonlySet<string>): Promise<void> {
   if (!kanVarsle || !(await lesVarslerPå())) return;
   if (!(await Location.getBackgroundPermissionsAsync()).granted) return;
-  await overvåk(her, mine);
+  await overvåk(her, valgte);
 }

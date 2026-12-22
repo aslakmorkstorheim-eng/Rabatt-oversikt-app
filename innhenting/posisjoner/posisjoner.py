@@ -1,5 +1,6 @@
 """Finner posisjonen til butikkene i data/butikker.json i Overture Maps, og skriver data/posisjoner.json."""
 
+import functools
 import json
 import math
 import os
@@ -15,6 +16,7 @@ MIN_SIKKERHET = 0.6
 SAMME_STED_M = 100
 
 
+@functools.lru_cache(maxsize=None)
 def normaliser(tekst):
     """Samme regler som i src/kobling.ts, så navn som «Kitch’n» og «XL-BYGG» gjenkjennes likt."""
     tekst = re.sub(r"[’'`´]", "", tekst.lower())
