@@ -12,8 +12,8 @@ const RETT_FORAN = /(spar|sparer du|rabatt på|avslag på)\s+((opptil|inntil|min
 const tall = (tekst: string) => Number(tekst.replace(/[\s\u00a0]|\.(?=\d{3})/g, '').replace(',', '.'));
 
 const MØNSTRE: { enhet: Verdi['enhet']; regex: RegExp }[] = [
-  { enhet: 'øre/liter', regex: /(\d{1,3})\s*øre\*?\s*(?:i\s+drivstoffrabatt|(?:(?:i\s+)?rabatt\s*)?(?:per|pr\.?|\/)\s*l(?:iter)?\b)/gi },
-  { enhet: 'øre/kWh', regex: /(\d{1,3})\s*øre\s*(?:(?:i\s+)?rabatt\s*)?(?:per|pr\.?|\/)\s*kw[ht]/gi },
+  { enhet: 'øre/liter', regex: /(?<![\d.,])(\d{1,3})\s*øre\*?\s*(?:i\s+drivstoffrabatt|(?:(?:i\s+)?rabatt\s*)?(?:per|pr\.?|\/)\s*l(?:iter)?\b)/gi },
+  { enhet: 'øre/kWh', regex: /(?<![\d.,])(\d{1,3})\s*øre\s*(?:(?:i\s+)?rabatt\s*)?(?:per|pr\.?|\/)\s*kw[ht]/gi },
   { enhet: 'prosent', regex: /(?<![\d.,])(?:\d{1,2}\s*(?:-|–|til)\s*)?(\d{1,2}(?:[.,]\d)?)\s*(?:%|prosent)/gi },
   { enhet: 'kroner', regex: /(\d{1,3}(?:[\s\u00a0.]\d{3})+|\d{2,5})\s*(?:kr\b|kroner|,[-–])|\bkr\.?\s*(\d{1,3}(?:[\s\u00a0.]\d{3})+|\d{2,5})\b(?!\s*,[-–]|[\s\u00a0.]\d{3})/gi },
 ];

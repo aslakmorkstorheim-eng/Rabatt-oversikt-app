@@ -1,11 +1,12 @@
-// Prøver den ferdige appen på en Android-emulator: velger et kort, sjekker at nærmeste butikk ligger
-// øverst, slår på varsler og går til neste butikk. Med en mappe fra lag-oppdatering.mjs prøves det også at
-// appen oppdaterer seg selv. Kjøres fra roten: node app/test/emulator.mjs <fil.apk> [oppdatering]
+// Prøver den ferdige appen på en Android-emulator: velger et kort, ser på fordelene det gir, sjekker at nærmeste
+// butikk ligger øverst, fordeler etter verdi og kategori, slår på varsler og går til neste butikk. Med en mappe fra
+// lag-oppdatering.mjs prøves det også at appen oppdaterer seg selv. Kjøres fra roten: node app/test/emulator.mjs <fil.apk> [oppdatering]
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as vent } from 'node:timers/promises';
 
 const APP = 'no.rabattoversikt.app';
+const VALGET = /^Se fordelene med Trumf Kredittkort/;
 const VED_KIWI = [62.1466, 6.0713]; // Volda sentrum
 const adb = (...ord) => execFileSync('adb', ord, { maxBuffer: 1 << 26 });
 const skall = (...ord) => adb('shell', ...ord).toString();
@@ -24,6 +25,15 @@ function skjerm() {
   });
 }
 
+/** Meldinger som kom før de ble slått av, blir liggende. En feil i appen selv skal derimot stoppe prøven. */
+function lukkMelding() {
+  const alt = skjerm();
+  const melding = alt.find((n) => /isn.t responding$/.test(n.tekst) && !n.tekst.startsWith('Rabattoversikt'));
+  if (!melding) return;
+  console.log(`lukker: ${melding.tekst}`);
+  trykk(alt.find((n) => n.tekst === 'Wait'));
+}
+
 async function til(hva, sjekk, sekunder = 40) {
   for (const slutt = Date.now() + sekunder * 1000; Date.now() < slutt; await vent(1500)) {
     try {
@@ -32,6 +42,7 @@ async function til(hva, sjekk, sekunder = 40) {
         console.log(`ok: ${hva}`);
         return svar;
       }
+      lukkMelding();
     } catch {
       // Skjermen kan ikke leses midt i en overgang. Prøv igjen.
     }
@@ -48,32 +59,45 @@ const åpne = (side) => skall('am', 'start', '-W', '-a', 'android.intent.action.
 const gåTil = ([bredde, lengde]) => adb('emu', 'geo', 'fix', String(lengde), String(bredde));
 const varsler = () => [...skall('dumpsys', 'notification', '--noredact').matchAll(/android\.title=String \((Du har rabatt[^\n]*)\)/g)].map((t) => t[1]);
 
+// Emulatoren er treg rett etter oppstart, og meldinger om det legger seg over appen.
+skall('settings', 'put', 'global', 'hide_error_dialogs', '1');
 adb('install', '-r', process.argv[2]);
 for (const lov of ['ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'ACCESS_BACKGROUND_LOCATION', 'POST_NOTIFICATIONS']) {
   skall('pm', 'grant', APP, `android.permission.${lov}`);
 }
 gåTil(VED_KIWI);
-// Emulatoren er treg rett etter oppstart, og meldinger om det legger seg over appen.
-skall('settings', 'put', 'global', 'hide_error_dialogs', '1');
 
 åpne('mine');
 // Emulatoren mangler ofte nett det første minuttet. Appen skal da prøve igjen av seg selv.
 trykk(await til('viser søkefeltet', finn(/^Søk etter forening/, 'EditText'), 150));
 skall('input', 'text', 'trumf');
 trykk(await til('finner Trumf-kortet', finn(/^Trumf Kredittkort$/, 'Switch')));
-await til('viser valget øverst', finn(/^Fjern Trumf Kredittkort$/));
-bilde('1-mine-fordeler');
+trykk(await til('har fanen «Mine valg»', finn(/^Mine valg$/)));
+const valget = await til('viser valget under «Mine valg»', finn(VALGET));
+bilde('1-mine-valg');
+trykk(valget);
+await til('viser fordelene når valget trykkes på', finn(/^Dette har jeg$/, 'Switch'));
+bilde('2-fordelene');
+skall('input', 'keyevent', 'BACK');
+await til('går tilbake til «Mine valg»', finn(VALGET));
 
 åpne('');
 gåTil(VED_KIWI);
 await til('viser butikkene med avstand', () => /^\d+ m$/.test(skjerm().map((n) => n.tekst).find((t) => /^\d+ m$|km$/.test(t)) ?? ''), 60);
 await til('har KIWI øverst', () => skjerm().map((n) => n.tekst).find((t) => /^(KIWI|Norli|SPAR|MENY|Joker|Mester Grønn)$/.test(t)) === 'KIWI');
-bilde('2-naer-deg');
+bilde('3-naermest');
+trykk(await til('kan fordele etter verdi', finn(/^Mest verdi$/)));
+await til('viser de største rabattene', finn(/^Mest i prosent$/));
+bilde('4-mest-verdi');
+trykk(await til('kan fordele etter kategori', finn(/^Kategori$/)));
+trykk(await til('viser kategoriene', finn(/^Mat og dagligvarer/)));
+await til('åpner kategorien', finn(/^KIWI$/));
+bilde('5-kategori');
 
 åpne('mine');
 trykk(await til('viser varselbryteren', finn(/^Varsle meg ved butikker$/, 'Switch')));
 await vent(3000);
-bilde('3-varsler');
+bilde('6-varsler');
 
 const { posisjoner } = JSON.parse(readFileSync('data/posisjoner.json', 'utf8'));
 const avstand = ([bredde, lengde]) => Math.hypot(bredde - VED_KIWI[0], (lengde - VED_KIWI[1]) / 2);
@@ -83,7 +107,7 @@ await til('varsler ved SPAR', () => (gåTil(spar), varsler().some((v) => v.inclu
 console.log(varsler());
 skall('cmd', 'statusbar', 'expand-notifications');
 await vent(1500);
-bilde('4-varsel');
+bilde('7-varsel');
 
 const oppdatering = process.argv[3];
 if (oppdatering) {
@@ -95,7 +119,7 @@ if (oppdatering) {
   for (let forsøk = 1; forsøk <= 4 && !oppdatert; forsøk++) {
     skall('am', 'force-stop', APP);
     åpne('mine');
-    await til(`åpner appen på nytt (${forsøk})`, finn(/^Fjern Trumf Kredittkort$/), 90);
+    await til(`åpner appen på nytt (${forsøk})`, finn(VALGET), 90);
     const versjon = await til('viser versjonen nederst', () => {
       skall('input', 'swipe', '500', '1800', '500', '300', '100');
       return finn(/^Appen er fra /)();
@@ -104,7 +128,7 @@ if (oppdatering) {
     oppdatert = versjon.tekst.startsWith('Appen er fra 1. jan.');
     if (!oppdatert) await vent(10_000);
   }
-  bilde('5-oppdatert');
+  bilde('8-oppdatert');
   tjener.kill();
   if (!oppdatert) {
     console.log(skall('logcat', '-d', '-t', '100', 'dev.expo.updates:V', 'ReactNativeJS:V', 'AndroidRuntime:E', '*:S'));

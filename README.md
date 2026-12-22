@@ -1,7 +1,8 @@
 # Rabattoversikt
 
 App som samler rabattene du har gjennom fagforening, boligbyggelag, foreninger, kundeklubber og kort, og viser dem for butikkene
-nærmest deg først. Står du ved Vianor, ligger Vianor øverst.
+nærmest deg først. Står du ved Vianor, ligger Vianor øverst. Rabattene kan også fordeles etter verdi eller kategori, og under
+«Mine fordeler» ser du alt hvert kort og medlemskap gir.
 
 ## Installere på Android
 
@@ -58,6 +59,9 @@ Hele listen ligger i `innhenting/src/kort.ts`. Forbundene er sortert etter medle
 [SSB, tabell 03546](https://www.ssb.no/statbank/table/03546), og boligbyggelagene etter årsstatistikken til NBBL.
 Gruppene på «Mine fordeler» ligger i samme fil og følger med dataene, så nye grupper og valg vises uten at appen
 må installeres på nytt.
+
+Kategoriene rabattene fordeles på, ligger i `innhenting/src/kategori.ts`. Kategorien finnes ut fra ordene i tittelen, adressen
+og teksten. Butikkene har sin i `data/butikker.json`. Havner en rabatt feil, legg til et ord i listen der.
 
 Dette er ikke med:
 
@@ -131,7 +135,7 @@ Samme jobb legger ut en oppdatering som installerte apper henter når de åpnes 
 `app/skript/lag-oppdatering.mjs` og ligger i utgivelsen `oppdatering`, så det trengs ingen konto hos Expo. GitHub sender
 ikke hodet `expo-protocol-version`, og derfor er `expo-updates` endret i `app/patches/` til å klare seg uten. Endres
 Android-delen, for eksempel med en ny Expo-pakke eller tillatelse, får appen en ny `runtimeVersion`. Da passer ikke
-oppdateringen til installerte apper, og «Nær deg» ber brukeren laste ned appen på nytt.
+oppdateringen til installerte apper, og «Rabatter» ber brukeren laste ned appen på nytt.
 
 Varsler i bakgrunnen virker ikke i Expo Go. Under utvikling trengs en egen utviklingsversjon på telefonen:
 

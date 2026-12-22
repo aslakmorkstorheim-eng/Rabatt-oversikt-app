@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
-import { finnGrupper, finnKort, mineProgrammer, VIS_FØRST } from '../src/logikk/kort';
-import { avstandMeter, butikkerInnen, grupper, mineButikker } from '../src/logikk/naerhet';
+import { fordel, VIS_VERDIER, type Rad } from '../src/logikk/fordeling';
+import { finnGrupper, finnKort, lagStatus, mineProgrammer, VIS_FØRST } from '../src/logikk/kort';
+import { avstandMeter, butikkerInnen, grupper, mineButikker, sorteringsnøkkel } from '../src/logikk/naerhet';
 import { FLYTTET, MAKS_OMRÅDER, velgOmråder } from '../src/logikk/regioner';
 import { listeOpp, visAvstand, visDato, visTittel, visVerdi } from '../src/logikk/visning';
 import type { Data, Kort, Punkt, Rabatt } from '../src/typer';
@@ -61,6 +62,12 @@ test('viser bare egne rabatter, med den beste først', () => {
 
 test('søker og virker uten posisjon', () => {
   expect(grupper(data, mine, null, 'møb').map((g) => [g.navn, g.avstand])).toEqual([['Møbler', null]]);
+});
+
+test('sorterer norsk', () => {
+  const navn = ['Åre', 'Ærlig', 'Zoo', 'Østbø', 'Café', 'Cafe Å', 'H&M', '3T', 'apotek', 'Bohus', 'Mönster', 'Møbler'];
+  const riktig = navn.toSorted((a, b) => a.localeCompare(b, 'nb'));
+  expect(navn.toSorted((a, b) => (sorteringsnøkkel(a) < sorteringsnøkkel(b) ? -1 : 1))).toEqual(riktig);
 });
 
 test('finner butikkene ved et punkt', () => {
@@ -136,4 +143,81 @@ test('viser tittelen når rabatten gjelder én bestemt butikk i kjeden', () => {
   expect(visTittel('Montér', 'Montér')).toBeNull();
   expect(visTittel('15 % rabatt hos Montér', 'Montér')).toBeNull();
   expect(visTittel('Norli: Bonus når du handler', 'Norli')).toBeNull();
+});
+
+const kort = (rad: Rad) =>
+  rad.slag === 'butikk'
+    ? `${rad.gruppe.navn}: ${rad.gruppe.rabatter.map((r) => (r.verdi ? visVerdi(r.verdi) : '?')).join(', ')}`
+    : `# ${rad.navn}${rad.slag === 'kategori' ? ` ${rad.antall}` : ''}${rad.slag === 'flere' ? ` +${rad.skjult}` : ''}`;
+const ingen: ReadonlySet<string> = new Set();
+const verdi = (r: Rabatt, v: Partial<NonNullable<Rabatt['verdi']>>): Rabatt => ({ ...r, verdi: { ...r.verdi!, ...v } });
+
+test('mest verdi først, med prosent og kroner hver for seg', () => {
+  const rabatter = [
+    rabatt('1', 'a', ['mobler'], 10),
+    verdi(rabatt('2', 'a', ['mobler'], 500), { enhet: 'kroner' }),
+    verdi(rabatt('3', 'a', ['hm'], 20), { opptil: true }),
+    rabatt('4', 'a', [], 20),
+    rabatt('5', 'a', ['hm'], null),
+  ];
+  const alle = grupper({ ...data, rabatter: { ...data.rabatter, rabatter } }, mine, OSLO);
+  expect(fordel(alle, 'verdi', { åpne: ingen, søker: false }).map(kort)).toEqual([
+    '# Mest i prosent',
+    'Tittel 4: 20 %',
+    'H&M: Opptil 20 %',
+    'Møbler: 10 %',
+    '# Mest i kroner',
+    'Møbler: 500 kr',
+    '# Andre tilbud og fordeler',
+    'H&M: ?',
+  ]);
+  expect(fordel(alle, 'nærmest', { åpne: ingen, søker: false }).map(kort)).toEqual([
+    'H&M: Opptil 20 %, ?',
+    'Møbler: 10 %, 500 kr',
+    'Tittel 4: 20 %',
+  ]);
+});
+
+test('korter ned listen over verdier til brukeren ber om alle', () => {
+  const rabatter = Array.from({ length: VIS_VERDIER + 5 }, (_, i) => rabatt(String(i), 'a', [], i + 1));
+  const alle = grupper({ ...data, rabatter: { ...data.rabatter, rabatter } }, mine, null);
+  const rader = fordel(alle, 'verdi', { åpne: ingen, søker: false });
+  expect(rader).toHaveLength(1 + VIS_VERDIER + 1);
+  expect(rader.at(-1)).toMatchObject({ slag: 'flere', skjult: 5 });
+  expect(fordel(alle, 'verdi', { åpne: new Set([rader.at(-1)!.nøkkel]), søker: false })).toHaveLength(1 + VIS_VERDIER + 5);
+});
+
+test('kategoriene åpnes med et trykk, og av et søk', () => {
+  const rabatter = [
+    { ...rabatt('1', 'a', ['hm', 'mobler'], 10), kategori: 'klaer' },
+    { ...rabatt('2', 'a', [], 5), kategori: 'hotell' },
+    { ...rabatt('3', 'a', [], 15), kategori: 'hotell' },
+    { ...rabatt('4', 'a', [], 1), kategori: 'nyere-enn-appen' },
+  ];
+  const butikker = [data.butikker[0]!, { ...data.butikker[1]!, kategori: 'hjem' }];
+  const alle = grupper({ ...data, butikker, rabatter: { ...data.rabatter, rabatter } }, mine, OSLO);
+  const kategorier = ['klaer', 'hjem', 'trening', 'hotell'].map((id) => ({ id, navn: id }));
+  const lukket = fordel(alle, 'kategori', { kategorier, åpne: ingen, søker: false });
+  expect(lukket.map(kort)).toEqual(['# klaer 1', '# hjem 1', '# hotell 2', '# Annet 1']);
+  const åpne = new Set([lukket[2]!.nøkkel]);
+  expect(fordel(alle, 'kategori', { kategorier, åpne, søker: false }).map(kort).slice(2, 5)).toEqual([
+    '# hotell 2',
+    'Tittel 3: 15 %',
+    'Tittel 2: 5 %',
+  ]);
+  expect(fordel(alle, 'kategori', { kategorier, åpne: ingen, søker: true })).toHaveLength(4 + 5);
+  // Lagret på telefonen fra før kategoriene kom.
+  expect(fordel(alle, 'kategori', { kategorier: undefined, åpne: ingen, søker: false }).map(kort)).toEqual(['# Annet 4']);
+});
+
+test('forteller hvor mange rabatter et valg gir', () => {
+  const kilde = (programId: string, feil: string | null, sistHentet: string | null) => ({ programId, feil, sistHentet });
+  const kilder = [kilde('a', null, '2026-01-02'), kilde('b', 'nede', '2026-01-01'), kilde('d', 'nede', null)];
+  const status = lagStatus({ ...data.rabatter, kilder });
+  expect([forbund('1', 'a'), forbund('2', 'c'), forbund('3', 'a', 'b'), forbund('4', 'd')].map(status)).toEqual([
+    '3 rabatter',
+    '1 rabatt',
+    '4 rabatter, sist oppdatert 1. jan.',
+    'Rabattene er ikke hentet ennå',
+  ]);
 });

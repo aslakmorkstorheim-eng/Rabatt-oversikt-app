@@ -11,6 +11,28 @@ export function avstandMeter(a: Punkt, b: Punkt): number {
   return 2 * JORDRADIUS_M * Math.asin(Math.sqrt(h));
 }
 
+const BOKSTAVER: Record<string, string> = { æ: '{', ä: '{', ø: '|', ö: '|', å: '}' };
+
+/**
+ * Gir norsk alfabetisk rekkefølge med vanlig sammenligning: «{», «|» og «}» kommer rett etter «z». `localeCompare` går
+ * via Java på Android for hver eneste sammenligning, og gjorde lange lister trege.
+ */
+export function sorteringsnøkkel(navn: string): string {
+  const nøkkel = navn.toLowerCase().replace(/[æäøöå]/g, (b) => BOKSTAVER[b]!);
+  return /[^ -~]/.test(nøkkel) ? nøkkel.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : nøkkel;
+}
+
+const søketekster = new WeakMap<Rabatt, string>();
+/** Teksten et søk leter i. Huskes, ellers gjøres all tekst om til små bokstaver for hver bokstav brukeren skriver. */
+function søketekst(rabatt: Rabatt): string {
+  let tekst = søketekster.get(rabatt);
+  if (tekst === undefined) {
+    tekst = `${rabatt.tittel}\n${rabatt.beskrivelse}`.toLowerCase();
+    søketekster.set(rabatt, tekst);
+  }
+  return tekst;
+}
+
 export function nærmesteAvstand(her: Punkt, punkter: Punkt[] | undefined): number | null {
   if (!punkter?.length) return null;
   return punkter.reduce((min, p) => Math.min(min, avstandMeter(her, p)), Infinity);
@@ -21,19 +43,26 @@ export type Gruppe = {
   navn: string;
   /** Meter til nærmeste butikk. Null uten posisjon, eller når rabatten ikke hører til et sted. */
   avstand: number | null;
+  kategori: string;
   rabatter: Rabatt[];
 };
 
 const ENHETER: Verdi['enhet'][] = ['prosent', 'kroner', 'øre/liter', 'øre/kWh'];
 
-function besteFørst(a: Rabatt, b: Rabatt): number {
+/** Er tallene like, går en sikker rabatt foran «opptil», og avslag i prisen foran bonus. */
+export function besteFørst(a: Rabatt, b: Rabatt): number {
   if (!a.verdi || !b.verdi) return Number(!a.verdi) - Number(!b.verdi);
-  return ENHETER.indexOf(a.verdi.enhet) - ENHETER.indexOf(b.verdi.enhet) || b.verdi.tall - a.verdi.tall;
+  return (
+    ENHETER.indexOf(a.verdi.enhet) - ENHETER.indexOf(b.verdi.enhet) ||
+    b.verdi.tall - a.verdi.tall ||
+    Number(a.verdi.opptil) - Number(b.verdi.opptil) ||
+    Number(a.verdi.bonus) - Number(b.verdi.bonus)
+  );
 }
 
 /** Brukerens rabatter gruppert per butikk, med den nærmeste butikken øverst. */
 export function grupper(data: Data, mine: ReadonlySet<string>, her: Punkt | null, søk = ''): Gruppe[] {
-  const navn = new Map(data.butikker.map((b) => [b.id, b.navn]));
+  const butikker = new Map(data.butikker.map((b) => [b.id, b]));
   const alle = new Map<string, Gruppe>();
   for (const rabatt of data.rabatter.rabatter) {
     if (!mine.has(rabatt.programId)) continue;
@@ -42,10 +71,12 @@ export function grupper(data: Data, mine: ReadonlySet<string>, her: Punkt | null
       const nøkkel = butikkId ?? rabatt.id;
       let gruppe = alle.get(nøkkel);
       if (!gruppe) {
+        const butikk = butikkId ? butikker.get(butikkId) : undefined;
         gruppe = {
           nøkkel,
-          navn: (butikkId && navn.get(butikkId)) || rabatt.tittel,
+          navn: butikk?.navn ?? rabatt.tittel,
           avstand: her && butikkId ? nærmesteAvstand(her, data.posisjoner[butikkId]) : null,
+          kategori: butikk?.kategori ?? rabatt.kategori ?? 'annet',
           rabatter: [],
         };
         alle.set(nøkkel, gruppe);
@@ -56,13 +87,16 @@ export function grupper(data: Data, mine: ReadonlySet<string>, her: Punkt | null
 
   const ord = søk.trim().toLowerCase();
   const treffer = (g: Gruppe) =>
-    [g.navn, ...g.rabatter.flatMap((r) => [r.tittel, r.beskrivelse])].some((t) => t.toLowerCase().includes(ord));
+    g.navn.toLowerCase().includes(ord) || g.rabatter.some((r) => søketekst(r).includes(ord));
 
   const resultat = [...alle.values()].filter((g) => !ord || treffer(g));
   for (const gruppe of resultat) gruppe.rabatter.sort(besteFørst);
-  return resultat.sort(
-    (a, b) => (a.avstand ?? Infinity) - (b.avstand ?? Infinity) || a.navn.localeCompare(b.navn, 'nb'),
-  );
+  const alfabetisk = new Map(resultat.map((g) => [g, sorteringsnøkkel(g.navn)]));
+  return resultat.sort((a, b) => {
+    const avstand = (a.avstand ?? Infinity) - (b.avstand ?? Infinity);
+    if (avstand) return avstand;
+    return alfabetisk.get(a)! < alfabetisk.get(b)! ? -1 : 1;
+  });
 }
 
 /** Butikkene brukeren har rabatt hos, med posisjonene deres. */

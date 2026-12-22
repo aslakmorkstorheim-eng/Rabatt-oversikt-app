@@ -27,6 +27,10 @@ export type Kort = z.infer<typeof Kort>;
 export const Gruppe = z.object({ id: z.string(), navn: z.string() });
 export type Gruppe = z.infer<typeof Gruppe>;
 
+/** Hva en rabatt gjelder, som «Klær og sko». Ligger i datafilen av samme grunn som gruppene. */
+export const Kategori = z.object({ id: z.string(), navn: z.string() });
+export type Kategori = z.infer<typeof Kategori>;
+
 export const Verdi = z.object({
   enhet: z.enum(['prosent', 'kroner', 'øre/liter', 'øre/kWh']),
   tall: z.number().positive(),
@@ -59,6 +63,8 @@ export const Rabatt = z.object({
   verdi: Verdi.nullable(),
   /** Mangler på rabatter som ble hentet før feltet kom. */
   pris: z.string().nullish(),
+  /** Mangler på rabatter fra før kategoriene kom. */
+  kategori: z.string().optional(),
   url: z.url(),
   førstSett: z.iso.date(),
   sistEndret: z.iso.date(),
@@ -88,6 +94,7 @@ export const Rabattfil = z.object({
   oppdatert: z.iso.datetime(),
   /** Mangler i filer fra før gruppene kom. */
   grupper: z.array(Gruppe).default([]),
+  kategorier: z.array(Kategori).default([]),
   kort: z.array(Kort),
   programmer: z.array(Program),
   kilder: z.array(KildeStatus),
@@ -99,6 +106,8 @@ export type Rabattfil = z.infer<typeof Rabattfil>;
 export const Butikk = z.object({
   id: z.string(),
   navn: z.string(),
+  /** Kategorien til rabattene i butikken. */
+  kategori: z.string().optional(),
   /** Andre skrivemåter som brukes når rabatter kobles til butikken. */
   alias: z.array(z.string()).default([]),
   /** Sant når navnet også er et vanlig ord, som «Spar». Da kobles bare rabatter som er lagt inn med butikk. */

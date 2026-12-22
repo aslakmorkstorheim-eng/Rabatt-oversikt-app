@@ -1,4 +1,5 @@
-import type { Gruppe, Kort } from '../typer';
+import type { Gruppe, Kort, Rabattfil } from '../typer';
+import { visDato } from './visning';
 
 const UTEN_GRUPPER: Gruppe[] = [
   { id: 'fagforening', navn: 'Fagforeninger' },
@@ -23,6 +24,20 @@ export function finnGrupper(kort: Kort[], grupper: Gruppe[] | undefined): Gruppe
 /** Programmene kortene gir rabatter fra. Flere kort kan dele program: alle LO-forbund gir LOfavør. */
 export function mineProgrammer(kort: Kort[], valgte: ReadonlySet<string>): Set<string> {
   return new Set(kort.filter((k) => valgte.has(k.id)).flatMap((k) => k.programmer));
+}
+
+/** Forteller hvor mange rabatter et valg gir, og om noen av dem ikke er ferske. */
+export function lagStatus({ rabatter, kilder }: Pick<Rabattfil, 'rabatter' | 'kilder'>): (kort: Kort) => string {
+  const antallFra = new Map<string, number>();
+  for (const { programId } of rabatter) antallFra.set(programId, (antallFra.get(programId) ?? 0) + 1);
+  return ({ programmer }) => {
+    const antall = programmer.reduce((sum, id) => sum + (antallFra.get(id) ?? 0), 0);
+    const feilet = kilder.filter((k) => k.feil && programmer.includes(k.programId));
+    if (feilet.length === 0) return antall === 1 ? '1 rabatt' : `${antall} rabatter`;
+    const sist = feilet.map((k) => k.sistHentet).sort()[0];
+    if (antall === 0 || !sist) return antall === 0 ? 'Rabattene er ikke hentet ennå' : `${antall} rabatter, noen mangler`;
+    return `${antall} rabatter, sist oppdatert ${visDato(sist)}`;
+  };
 }
 
 /** Så mange valg vises per gruppe før brukeren ber om alle. */
