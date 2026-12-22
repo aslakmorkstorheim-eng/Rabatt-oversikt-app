@@ -4,6 +4,7 @@ import { Advarsel, Knapp, Melding } from '../deler';
 import { lesVarslerPå } from '../lager';
 import { finnGrupper, finnKort } from '../logikk/kort';
 import { visDato } from '../logikk/visning';
+import { versjonsdato } from '../oppdatering';
 import { useFarger } from '../tema';
 import { useTilstand } from '../tilstand';
 import type { Kort } from '../typer';
@@ -177,6 +178,11 @@ export default function Mine() {
           tekst="Prøv forkortelsen eller hele navnet. Får du ingen treff, er ikke rabattene lagt inn i appen ennå."
         />
       )}
+      {versjonsdato && (
+        <Text style={[stil.liten, stil.versjon, { color: f.dempet }]}>
+          Appen er fra {visDato(versjonsdato)} og oppdaterer seg selv.
+        </Text>
+      )}
     </ScrollView>
   );
 }
@@ -190,6 +196,7 @@ const stil = StyleSheet.create({
   radtekst: { flex: 1, gap: 2 },
   navn: { fontSize: 16, fontWeight: '600' },
   liten: { fontSize: 14 },
+  versjon: { textAlign: 'center' },
   brikker: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   brikke: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, borderRadius: 22, paddingHorizontal: 16, maxWidth: '100%' },
   brikketekst: { fontSize: 15, fontWeight: '600', flexShrink: 1 },

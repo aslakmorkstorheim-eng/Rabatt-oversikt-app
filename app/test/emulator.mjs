@@ -1,6 +1,7 @@
 // Prøver den ferdige appen på en Android-emulator: velger et kort, sjekker at nærmeste butikk ligger
-// øverst, slår på varsler og går til neste butikk. Kjøres fra roten: node app/test/emulator.mjs <fil.apk>
-import { execFileSync } from 'node:child_process';
+// øverst, slår på varsler og går til neste butikk. Med en mappe fra lag-oppdatering.mjs prøves det også at
+// appen oppdaterer seg selv. Kjøres fra roten: node app/test/emulator.mjs <fil.apk> [oppdatering]
+import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { setTimeout as vent } from 'node:timers/promises';
 
@@ -83,3 +84,30 @@ console.log(varsler());
 skall('cmd', 'statusbar', 'expand-notifications');
 await vent(1500);
 bilde('4-varsel');
+
+const oppdatering = process.argv[3];
+if (oppdatering) {
+  skall('cmd', 'statusbar', 'collapse');
+  // Frem til nå har ikke appen fått svar når den ser etter oppdateringer. Nå ligger det en der, datert 1. januar.
+  const tjener = spawn('python3', ['-m', 'http.server', '8099', '--directory', oppdatering], { stdio: 'inherit' });
+  let oppdatert = false;
+  // Er nettet tregt, åpner appen den gamle versjonen, henter ferdig og bytter neste gang den åpnes.
+  for (let forsøk = 1; forsøk <= 4 && !oppdatert; forsøk++) {
+    skall('am', 'force-stop', APP);
+    åpne('mine');
+    await til(`åpner appen på nytt (${forsøk})`, finn(/^Fjern Trumf Kredittkort$/), 90);
+    const versjon = await til('viser versjonen nederst', () => {
+      skall('input', 'swipe', '500', '1800', '500', '300', '100');
+      return finn(/^Appen er fra /)();
+    });
+    console.log(versjon.tekst);
+    oppdatert = versjon.tekst.startsWith('Appen er fra 1. jan.');
+    if (!oppdatert) await vent(10_000);
+  }
+  bilde('5-oppdatert');
+  tjener.kill();
+  if (!oppdatert) {
+    console.log(skall('logcat', '-d', '-t', '100', 'dev.expo.updates:V', 'ReactNativeJS:V', 'AndroidRuntime:E', '*:S'));
+    throw new Error('Appen oppdaterte ikke seg selv.');
+  }
+}

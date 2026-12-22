@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Linking, Platform, RefreshControl, StyleSheet, TextInput, View } from 'react-native';
 import { Butikkort } from '../Butikkort';
 import { Advarsel, Knapp, Melding } from '../deler';
 import { grupper } from '../logikk/naerhet';
 import { visDato } from '../logikk/visning';
+import { måLastesNed, NEDLASTING } from '../oppdatering';
 import { useFarger } from '../tema';
 import { useTilstand } from '../tilstand';
 
@@ -12,6 +13,8 @@ export default function NærDeg() {
   const f = useFarger();
   const { data, hentingFeilet, henter, oppdater, valgte, mine, klar, her, posisjonsstatus, slåPåPosisjon } = useTilstand();
   const [søk, settSøk] = useState('');
+  const [utdatert, settUtdatert] = useState(false);
+  useEffect(() => void måLastesNed().then(settUtdatert), []);
   const liste = useMemo(() => (data ? grupper(data, mine, her, søk) : []), [data, mine, her, søk]);
   const programmer = useMemo(() => new Map(data?.rabatter.programmer.map((p) => [p.id, p])), [data]);
 
@@ -55,6 +58,14 @@ export default function NærDeg() {
       refreshControl={<RefreshControl refreshing={henter} onRefresh={() => void oppdater()} tintColor={f.aksent} />}
       ListHeaderComponent={
         <View style={stil.topp}>
+          {utdatert && (
+            <Melding
+              tittel="Ny versjon av appen"
+              tekst="Vanligvis oppdaterer appen seg selv, men denne må du laste ned og installere. Valgene dine blir med videre."
+            >
+              <Knapp tekst="Last ned" onPress={() => void Linking.openURL(NEDLASTING)} />
+            </Melding>
+          )}
           <TextInput
             value={søk}
             onChangeText={settSøk}

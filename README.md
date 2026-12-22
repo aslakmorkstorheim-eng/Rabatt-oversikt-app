@@ -10,7 +10,8 @@ nærmest deg først. Står du ved Vianor, ligger Vianor øverst.
 2. Android spør om nettleseren får installere apper. Godta det, gå tilbake og velg «Installer».
 3. Velg medlemskapene og kortene dine under «Mine fordeler», og slå på posisjon. For varsler må posisjon stå på «Tillat hele tiden».
 
-Rabattene oppdateres av seg selv hver dag. En ny versjon av selve appen installeres fra samme lenke, oppå den gamle.
+Rabattene oppdateres av seg selv hver dag, og nye versjoner av appen hentes når du åpner den. En sjelden gang ber appen
+deg laste den ned på nytt. Da installeres den fra samme lenke, oppå den gamle.
 
 ## Slik henger det sammen
 
@@ -125,6 +126,12 @@ npx expo start
 `.github/workflows/android.yml` bygger Android-appen når noe i `app/` endres, og prøver den på en emulator
 (`app/test/emulator.mjs`). Bygg fra `main` legges ut på lenken øverst. Appen er signert med standardnøkkelen fra
 Expo-malen. Det holder for å installere den selv, men Google Play krever en egen nøkkel.
+
+Samme jobb legger ut en oppdatering som installerte apper henter når de åpnes (`expo-updates`). Filene lages av
+`app/skript/lag-oppdatering.mjs` og ligger i utgivelsen `oppdatering`, så det trengs ingen konto hos Expo. GitHub sender
+ikke hodet `expo-protocol-version`, og derfor er `expo-updates` endret i `app/patches/` til å klare seg uten. Endres
+Android-delen, for eksempel med en ny Expo-pakke eller tillatelse, får appen en ny `runtimeVersion`. Da passer ikke
+oppdateringen til installerte apper, og «Nær deg» ber brukeren laste ned appen på nytt.
 
 Varsler i bakgrunnen virker ikke i Expo Go. Under utvikling trengs en egen utviklingsversjon på telefonen:
 
