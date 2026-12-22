@@ -171,6 +171,11 @@ test('leser kort med egen lenke, og holder dato og sats fra hverandre', () => {
   ]);
 });
 
+test('ser bort fra tilfeldige andre fordeler, som ellers ville sett ut som en endring hver dag', () => {
+  const html = side('Telt', 'Medlemmer får 20 % rabatt på telt.</p><div class="kort"><p>45 % rabatt på briller hos en annen.</p></div><p>');
+  expect(lesFordel(html, 'https://eksempel.no/telt', { fjern: '.kort' })?.verdi).toMatchObject({ tall: 20, opptil: false });
+});
+
 test('leser tall og ord som står i hver sin blokk', () => {
   const html = '<main><h1>Byggevarer</h1><div>5 %</div><div>bonus</div><p>Handle hos en av butikkene deres.</p></main>';
   expect(lesFordel(html, 'https://eksempel.no/byggevarer')?.verdi).toMatchObject({ tall: 5, bonus: true });

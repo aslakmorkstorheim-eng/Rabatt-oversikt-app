@@ -20,6 +20,8 @@ type Lenkekilde = {
   utelat?: RegExp;
   /** Treffer avsnittet som beskriver fordelen. Brukes når sammendraget i metadataene er foreldet hos kilden. */
   ingress?: RegExp;
+  /** CSS-velger for deler av siden som skal ses bort fra, som tilfeldige andre fordeler nederst. */
+  fjern?: string;
   /** Butikkene fordelene gjelder i, når verken tittelen eller teksten nevner en butikk. */
   butikker?: string[];
   /** Tekst som treffer, handler om noe annet enn fordelen, eller er foreldet hos kilden. */
@@ -154,7 +156,7 @@ const forkort = (tekst: string) =>
 const delAvSide = (url: string, tittel: string) =>
   `${url}#${tittel.toLowerCase().replace(/[^a-z0-9æøå]+/g, '-').replace(/^-|-$/g, '')}`;
 
-type Lesevalg = Pick<Lenkekilde, 'ingress' | 'seBortFra'> & {
+type Lesevalg = Pick<Lenkekilde, 'ingress' | 'seBortFra' | 'fjern'> & {
   /** Sammendrag som er like på mange av sidene. De beskriver nettstedet, ikke fordelen. */
   felles?: ReadonlySet<string>;
 };
@@ -182,8 +184,9 @@ function finnFelles(sider: string[]): Set<string> {
 }
 
 /** Null når siden ikke handler om en rabatt, for eksempel et medlemsblad eller en kurskalender. */
-export function lesFordel(html: string, url: string, { ingress: egenIngress, seBortFra, felles }: Lesevalg = {}): RåRabatt | null {
+export function lesFordel(html: string, url: string, { ingress: egenIngress, seBortFra, fjern, felles }: Lesevalg = {}): RåRabatt | null {
   const $ = cheerio.load(html);
+  if (fjern) $(fjern).remove();
   const meta = (navn: string) => lesMeta($, navn);
 
   // Enkelte titler gjentar starten: «Medlemsrabatt hos Medlemsrabatt hos …».

@@ -95,7 +95,7 @@ export const medlemskap: Kilde[] = [
   }),
 
   // Bil og båt
-  medLenker(['kna', 'KNA', 'https://kna.no/medlemsfordeler/'], /^\/medlemsfordeler\/[^/]+$/),
+  medLenker(['kna', 'KNA', 'https://kna.no/medlemsfordeler/'], /^\/medlemsfordeler\/[^/]+$/, { fjern: '.teft-cards-grid' }),
   påSiden(['redningsselskapet', 'Redningsselskapet', RS], {
     område: '.wp-block-column.has-white-background-color',
     overskrift: '.wp-block-cover__inner-container',

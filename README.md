@@ -113,7 +113,7 @@ et vanlig ord, som SPAR, settes `vanligOrd`. Da kobles butikken bare til rabatte
 cd innhenting
 npm ci && pip install -r posisjoner/requirements.txt
 npm test
-npm run hent         # oppdaterer data/rabatter.json, tar rundt tre minutter
+npm run hent         # oppdaterer data/rabatter.json, tar rundt sju minutter
 npm run posisjoner   # oppdaterer data/posisjoner.json
 
 cd ../app
