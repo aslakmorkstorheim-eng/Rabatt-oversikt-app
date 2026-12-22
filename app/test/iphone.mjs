@@ -80,6 +80,14 @@ await steg('kan velge et kort', async () => {
   await vis('Trumf Kredittkort');
   await bilde('mine-valg');
 });
+await steg('viser vurderingen, og kan slå den av og på', async () => {
+  await vis(/^\d+\/100$/);
+  const bryter = side.getByRole('switch', { name: 'Vis vurdering' });
+  await bryter.click();
+  await side.getByText(/^\d+\/100$/).first().waitFor({ state: 'detached' });
+  await bryter.click();
+  await vis(/^\d+\/100$/);
+});
 await steg('deler lenken til appen', async () => {
   await side.getByText('Del appen med andre').click();
   await side.waitForFunction(() => window.delt?.includes('https://'));

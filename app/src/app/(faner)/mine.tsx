@@ -58,14 +58,15 @@ function Varselvalg() {
   );
 }
 
-type Rad = { kort: Kort; tekst: string; på: boolean; velg: (id: string, valgt: boolean) => void };
+type Rad = { kort: Kort; tekst: string; poeng?: number; på: boolean; velg: (id: string, valgt: boolean) => void };
 
 /** Trykk på navnet viser fordelene, og bryteren velger det. Uten `memo` tegnes alle radene på nytt når én slås på. */
-const Valgrad = memo(function Valgrad({ kort, tekst, på, velg }: Rad) {
+const Valgrad = memo(function Valgrad({ kort, tekst, poeng, på, velg }: Rad) {
   return (
     <Bryter
       navn={kort.navn}
       tekst={tekst}
+      poeng={poeng}
       på={på}
       endre={(v) => velg(kort.id, v)}
       åpne={() => router.navigate(`/fordeler/${kort.id}`)}
@@ -78,7 +79,7 @@ type Del = { navn: string; kort: Kort[]; status: (kort: Kort) => string; childre
 /** Valgene under en overskrift. */
 function Valgliste({ navn, kort, status, children }: Del) {
   const f = useFarger();
-  const { valgte, velg } = useTilstand();
+  const { valgte, velg, vurderinger } = useTilstand();
   return (
     <View style={stil.del}>
       <Text accessibilityRole="header" style={[stil.overskrift, { color: f.dempet }]}>
@@ -86,11 +87,25 @@ function Valgliste({ navn, kort, status, children }: Del) {
       </Text>
       <Boks>
         {kort.map((k) => (
-          <Valgrad key={k.id} kort={k} tekst={status(k)} på={valgte.has(k.id)} velg={velg} />
+          <Valgrad key={k.id} kort={k} tekst={status(k)} poeng={vurderinger.get(k.id)?.poeng} på={valgte.has(k.id)} velg={velg} />
         ))}
         {children}
       </Boks>
     </View>
+  );
+}
+
+function Vurderingsvalg() {
+  const { vurderingPå, slåVurdering } = useTilstand();
+  return (
+    <Boks>
+      <Bryter
+        navn="Vis vurdering"
+        tekst="Poeng for hvor høye rabattene er hos de største kjedene. Best får 100."
+        på={vurderingPå}
+        endre={slåVurdering}
+      />
+    </Boks>
   );
 }
 
@@ -111,6 +126,7 @@ function MineValg({ fil, seAlle }: { fil: Rabattfil; seAlle: () => void }) {
   return (
     <>
       {kanVarsle && <Varselvalg />}
+      <Vurderingsvalg />
       {deler.map((d) => (
         <Valgliste key={d.id} {...d} status={status} />
       ))}
@@ -132,6 +148,7 @@ function AlleValg({ fil }: { fil: Rabattfil }) {
   return (
     <>
       <Søkefelt hva="Søk etter forening, forbund eller kort" søk={søk} settSøk={settSøk} />
+      <Vurderingsvalg />
       {deler.map(({ id, navn, kort, skjult }) => (
         <Valgliste key={id} navn={navn} kort={kort} status={status}>
           {skjult > 0 && (

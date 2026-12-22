@@ -18,6 +18,9 @@ export const lagreMine = (ider: string[]) => skriv('mine', ider);
 export const lesVarslerPå = () => les('varsler', false);
 export const lagreVarslerPå = (på: boolean) => skriv('varsler', på);
 
+export const lesVurderingPå = () => les('vurdering', true);
+export const lagreVurderingPå = (på: boolean) => skriv('vurdering', på);
+
 /** Butikk-id → tidspunktet (ms) den sist ble varslet om. */
 export const lesVarslet = () => les<Record<string, number>>('varslet', {});
 export const lagreVarslet = (varslet: Record<string, number>) => skriv('varslet', varslet);

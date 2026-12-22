@@ -2,9 +2,10 @@ import * as Location from 'expo-location';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState, Platform } from 'react-native';
 import { hentData, lesLagretData } from './data';
-import { lagreMine, lagrePosisjonPå, lesMine, lesPosisjonPå } from './lager';
+import { lagreMine, lagrePosisjonPå, lagreVurderingPå, lesMine, lesPosisjonPå, lesVurderingPå } from './lager';
 import { mineProgrammer } from './logikk/kort';
 import { avstandMeter } from './logikk/naerhet';
+import { lagVurderinger, type Vurdering } from './logikk/vurdering';
 import { følgPosisjon } from './posisjon';
 import type { Data, Punkt } from './typer';
 import { oppdaterOvervåking } from './varsler';
@@ -27,6 +28,10 @@ type Tilstand = {
   /** Falskt til valgene er lest fra telefonen. */
   klar: boolean;
   velg: (kortId: string, valgt: boolean) => void;
+  /** Kort-id → vurderingen av rabattene. Tom når brukeren har slått den av. */
+  vurderinger: ReadonlyMap<string, Vurdering>;
+  vurderingPå: boolean;
+  slåVurdering: (på: boolean) => void;
 };
 
 /** For seg selv, så bare det som viser avstander tegnes på nytt når brukeren flytter seg. */
@@ -60,6 +65,8 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
   // Peker på siste valg også før neste opptegning, så raske trykk ikke overskriver hverandre.
   const sisteValgte = useRef(valgte);
   const [klar, settKlar] = useState(false);
+  const [vurderingPå, settVurderingPå] = useState(true);
+  const vurderinger = useMemo(() => (data && klar && vurderingPå ? lagVurderinger(data) : new Map()), [data, klar, vurderingPå]);
   const [her, settHer] = useState<Punkt | null>(null);
   const [posisjonsstatus, settPosisjonsstatus] = useState<Posisjonsstatus>('ukjent');
 
@@ -95,12 +102,13 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void (async () => {
-      const [lagret, ider] = await Promise.all([lesLagretData(), lesMine()]);
+      const [lagret, ider, vurdering] = await Promise.all([lesLagretData(), lesMine(), lesVurderingPå()]);
       lest.current = true;
       sisteData.current ??= lagret;
       settData(sisteData.current);
       sisteValgte.current = new Set(ider);
       settValgte(sisteValgte.current);
+      settVurderingPå(vurdering);
       settKlar(true);
       await oppdater();
     })();
@@ -165,9 +173,14 @@ export function Tilstandsgiver({ children }: { children: ReactNode }) {
     void lagreMine([...nye]);
   }, []);
 
+  const slåVurdering = useCallback((på: boolean) => {
+    settVurderingPå(på);
+    void lagreVurderingPå(på);
+  }, []);
+
   const verdi = useMemo(
-    () => ({ data, hentingFeilet, henter, oppdater, valgte, mine, klar, velg }),
-    [data, hentingFeilet, henter, oppdater, valgte, mine, klar, velg],
+    () => ({ data, hentingFeilet, henter, oppdater, valgte, mine, klar, velg, vurderinger, vurderingPå, slåVurdering }),
+    [data, hentingFeilet, henter, oppdater, valgte, mine, klar, velg, vurderinger, vurderingPå, slåVurdering],
   );
   const posisjon = useMemo(() => ({ her, posisjonsstatus, slåPåPosisjon }), [her, posisjonsstatus, slåPåPosisjon]);
   return (
