@@ -1,0 +1,85 @@
+name: Android-app
+
+on:
+  push:
+    paths: ['app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - name: Bygg appen
+        working-directory: app/android
+        env:
+          NODE_ENV: production
+          # Bygg fra en gren bruker dataene på grenen, så den kan prøves før den slås sammen med main.
+          EXPO_PUBLIC_DATA_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/data
+        # x86_64 er for emulatoren under. Telefoner bruker de to andre.
+        run: ./gradlew --no-daemon :app:assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+      - run: mv android/app/build/outputs/apk/release/app-release.apk ../rabattoversikt.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: rabattoversikt.apk
+      - name: Gi emulatoren tilgang til maskinvaren
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Prøv appen på en emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: node app/test/emulator.mjs rabattoversikt.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skjermbilder
+          path: skjermbilder
+          if-no-files-found: ignore
+
+  publiser:
+    if: github.ref == 'refs/heads/main'
+    needs: bygg
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      # Samme utgivelse oppdateres hver gang, så lenken til appen er fast.
+      - run: |
+          gh release view android || gh release create android --target main --title 'Rabattoversikt for Android' \
+            --notes 'Last ned rabattoversikt.apk på telefonen og åpne filen. Nye versjoner kan installeres oppå den gamle.'
+          gh release upload android rabattoversikt.apk --clobber

@@ -1,1 +1,108 @@
-# Rabatt-oversikt-app
+# Rabattoversikt
+
+App som samler rabattene du har gjennom fagforening, foreninger og kort, og viser dem for butikkene
+nærmest deg først. Står du ved Vianor, ligger Vianor øverst.
+
+## Installere på Android
+
+1. Åpne [rabattoversikt.apk](https://github.com/aslakmorkstorheim-eng/rabatt-oversikt-app/releases/download/android/rabattoversikt.apk)
+   på telefonen. Filen legges ut når appen er bygget fra `main`.
+2. Android spør om nettleseren får installere apper. Godta det, gå tilbake og velg «Installer».
+3. Velg kortene dine, og slå på posisjon. For varsler må posisjon stå på «Tillat hele tiden».
+
+Rabattene oppdateres av seg selv hver dag. En ny versjon av selve appen installeres fra samme lenke, oppå den gamle.
+
+## Slik henger det sammen
+
+| Mappe | Innhold |
+| --- | --- |
+| `innhenting/` | Henter rabattene fra kildene, finner endringer og skriver til `data/` |
+| `data/` | Rabatter, butikker og butikkposisjoner. Appen laster ned filene herfra |
+| `app/` | Mobilappen (Expo, iOS og Android) |
+
+GitHub Actions kjører innhentingen hver natt (`.github/workflows/daglig-innhenting.yml`) og lagrer
+resultatet på `main`. Det koster ingenting og krever ingen server. Posisjonen til brukeren blir på
+telefonen: appen laster ned alle butikkene og regner ut avstanden selv.
+
+## Kilder
+
+Brukeren velger kort og medlemskap. Hvert valg gir rabattene fra én eller flere kilder:
+
+| Valg i appen | Rabattene hentes fra |
+| --- | --- |
+| LO-forbundene (Fagforbundet, Fellesforbundet, Handel og Kontor, NTL m.fl.) | LOfavør |
+| YS-forbundene (Delta, Parat, YTF, SAFE m.fl.) | YS |
+| Unio-forbundene (Fysioterapeutforbundet, Spir m.fl.) | Unio |
+| Utdanningsforbundet, Sykepleierforbundet, Forskerforbundet, Politiets Fellesforbund | Unio og forbundets egne sider |
+| Legeforeningen, Samfunnsviterne, Psykologforeningen, Lektorlaget m.fl. | Akademikerne Pluss |
+| Tekna, NITO, Econa, Juristforbundet, Finansforbundet | Forbundets egne sider |
+| OBOS, NAF | Egne sider |
+| Trumf Kredittkort, Coop Mastercard, Circle K EXTRA Mastercard, Esso Mastercard, Nordea Mastercard, Bank Norwegian, re:member, SpareBank 1 Ung, LOfavør Ung | Kortets egne sider |
+
+Hele listen ligger i `innhenting/src/kort.ts`. Forbundene er sortert etter medlemstall per 31.12.2025 fra
+[SSB, tabell 03546](https://www.ssb.no/statbank/table/03546).
+
+Dette er ikke med:
+
+- **DNB og SAS EuroBonus Mastercard:** DNB slipper ikke innhentingen til på sidene sine. EuroBonus gir dessuten
+  poeng, ikke rabatt.
+- **Rabatter bak innlogging:** Finansforbundet og Politiets Fellesforbund har egne rabattportaler i tillegg til det
+  som står åpent.
+- **Lokale avtaler** i fylkeslag og klubber, med mindre de står på forbundets nasjonale sider.
+
+Butikkposisjonene kommer fra [Overture Maps](https://overturemaps.org) (CDLA Permissive 2.0 og Apache 2.0),
+med enkelte punkter fra [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
+
+**Ny rabattkilde:** legg den til i `innhenting/src/kilder.ts`, og la et valg i `innhenting/src/kort.ts` peke på
+den. Kjør `npm run hent` og se over resultatet. En kilde beskrives på én av tre måter:
+
+- `start` og `lenke`: en oversikt som lenker til én side per fordel.
+- `sider`: alle fordelene står på samme side, delt med overskrifter.
+- `utdrag`: enkeltsetninger på navngitte sider. Kilden melder feil hvis setningen forsvinner.
+
+Innhentingen følger robots.txt og venter ett sekund mellom hver side på samme nettsted.
+
+**Ny butikk:** legg den til i `data/butikker.json`, og kjør `npm run posisjoner` og `npm run hent`. Er navnet også
+et vanlig ord, som SPAR, settes `vanligOrd`. Da kobles butikken bare til rabatter der kilden oppgir den.
+
+### Hvor sikre er tallene?
+
+- Tallene leses ut av teksten på kildens side. Er teksten uklar, vises den uten tall. Har siden flere
+  satser, vises den høyeste som «opptil». Vilkårene står alltid hos kilden, ett trykk unna.
+- Gjelder rabatten bare enkelte butikker i kjeden, står det i teksten når kilden oppgir det. Posisjonene dekker
+  likevel hele kjeden.
+- Feiler en kilde, eller forsvinner over halvparten av rabattene på én gang, beholdes forrige versjon.
+  Appen viser da når kilden sist ble oppdatert, og kjøringen i GitHub Actions får en advarsel.
+
+## Kjøre lokalt
+
+```bash
+cd innhenting
+npm ci && pip install -r posisjoner/requirements.txt
+npm test
+npm run hent         # oppdaterer data/rabatter.json, tar rundt tre minutter
+npm run posisjoner   # oppdaterer data/posisjoner.json
+
+cd ../app
+npm ci
+npm test && npm run typecheck
+npx expo start
+```
+
+`.github/workflows/android.yml` bygger Android-appen når noe i `app/` endres, og prøver den på en emulator
+(`app/test/emulator.mjs`). Bygg fra `main` legges ut på lenken øverst. Appen er signert med standardnøkkelen fra
+Expo-malen. Det holder for å installere den selv, men Google Play krever en egen nøkkel.
+
+Varsler i bakgrunnen virker ikke i Expo Go. Under utvikling trengs en egen utviklingsversjon på telefonen:
+
+```bash
+npx eas-cli@latest build --profile development --platform android   # eller ios
+```
+
+Appen henter data fra `main` på GitHub. Sett `EXPO_PUBLIC_DATA_URL` for å bruke en annen adresse.
+
+## Varsler
+
+Telefonen overvåker de 19 nærmeste stedene der du har rabatt, siden iOS tillater 20 områder per app. Det
+siste området ligger rundt deg selv. Når du går ut av det, velges de nærmeste stedene på nytt. Hver butikk
+varsles høyst én gang i døgnet.

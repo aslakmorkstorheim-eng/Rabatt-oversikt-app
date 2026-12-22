@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Rabattoversikt",
+    "slug": "rabattoversikt",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "no.rabattoversikt.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "no.rabattoversikt.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Rabattoversikt bruker posisjonen din til å vise rabattene i butikkene nærmest deg.",
+          "locationAlwaysAndWhenInUsePermission": "Rabattoversikt bruker posisjonen din i bakgrunnen til å varsle når du er ved en butikk der du har rabatt.",
+          "locationAlwaysPermission": "Rabattoversikt bruker posisjonen din i bakgrunnen til å varsle når du er ved en butikk der du har rabatt.",
+          "motionUsagePermission": false,
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      "expo-notifications"
+    ],
+    "scheme": "rabattoversikt"
+  }
+}
