@@ -43,7 +43,7 @@ export function finnVerdi(tekst: string): Verdi | null {
         const erBeløp = /^\s*(i\s+|fast\s+)?(\S*rabatt|avslag)/i.test(etter) || RETT_FORAN.test(foran);
         if (enhet === 'kroner' && !erBeløp) continue;
         const intervall = /^\d{1,2}\s*(?:-|–|til)/.test(treff[0]) || /\d\s*(-|–|til)\s*$/.test(foran);
-        const opptil = intervall || /(opptil|inntil|opp til|inn til)\s*$/i.test(foran);
+        const opptil = intervall || /(opptill?|inntil|opp til|inn til)\s*$/i.test(foran);
         const bonus = /bonus|kjøpeutbytte|cashback/i.test(setning) && !/rabatt|avslag/i.test(setning);
         satser.add(verdi);
         plass = Math.min(plass, nr + treff.index / 100_000);

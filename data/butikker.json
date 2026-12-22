@@ -73,5 +73,16 @@
   {"id": "bull-ski-kajakk", "navn": "Bull Ski & Kajakk", "alias": ["Bull Ski og Kajakk", "Bull Ski Og Kayak"]},
   {"id": "mps-bilskade", "navn": "MPS Bilskade", "alias": ["MPS Bil"]},
   {"id": "carglass", "navn": "Carglass", "alias": ["Hurtigruta Carglass"]},
-  {"id": "dr-dropin", "navn": "Dr.Dropin", "alias": ["Dr Dropin", "DrDropin"]}
+  {"id": "dr-dropin", "navn": "Dr.Dropin", "alias": ["Dr Dropin", "DrDropin"]},
+  {"id": "flugger", "navn": "Flügger", "alias": ["Flügger farve", "Flügger Decor"]},
+  {"id": "feel24", "navn": "Feel24", "alias": ["Feel 24"]},
+  {"id": "smarthotel", "navn": "Smarthotel", "alias": ["Smart Hotel"]},
+  {"id": "farris-bad", "navn": "Farris Bad"},
+  {"id": "wright-trafikkskole", "navn": "Wright Trafikkskole"},
+  {"id": "wenaas", "navn": "Wenaas", "alias": ["Wenaas Workwear"]},
+  {"id": "vertical-playground", "navn": "Vertical Playground"},
+  {"id": "torshov-sport", "navn": "Torshov Sport"},
+  {"id": "oslo-sportslager", "navn": "Oslo Sportslager"},
+  {"id": "vitalklinikken", "navn": "Vitalklinikken"},
+  {"id": "kroppsverket", "navn": "Kroppsverket"}
 ]

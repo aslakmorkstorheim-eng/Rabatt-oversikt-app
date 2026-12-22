@@ -5,6 +5,7 @@ test.each([
   ['Få 15 % rabatt på maling', { enhet: 'prosent', tall: 15, opptil: false, bonus: false }],
   ['Opptil 55 øre per liter i rabatt på drivstoff', { enhet: 'øre/liter', tall: 55, opptil: true, bonus: false }],
   ['Rabatt på 45 øre per kWh', { enhet: 'øre/kWh', tall: 45, opptil: false, bonus: false }],
+  ['Opptill 15 % rabatt på leiebil', { enhet: 'prosent', tall: 15, opptil: true, bonus: false }],
   ['10–20 prosent rabatt på leiebil', { enhet: 'prosent', tall: 20, opptil: true, bonus: false }],
   ['Spar 1 500 kroner på alarm', { enhet: 'kroner', tall: 1500, opptil: false, bonus: false }],
   ['12,5 % rabatt', { enhet: 'prosent', tall: 12.5, opptil: false, bonus: false }],
