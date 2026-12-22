@@ -8,6 +8,8 @@ const tillatHttp = (config) =>
   });
 
 module.exports = ({ config }) => {
+  // Nettversjonen ligger i en undermappe på GitHub Pages.
+  if (process.env.NETTSTED_STI) return { ...config, experiments: { baseUrl: process.env.NETTSTED_STI } };
   const url = process.env.OPPDATERING_URL;
   if (!url) return config;
   return { ...config, updates: { ...config.updates, url }, plugins: [...config.plugins, tillatHttp] };

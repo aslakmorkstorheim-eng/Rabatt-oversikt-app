@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
 import { Advarsel, Knapp, Melding } from '../../deler';
+import { kanLeggesPåHjemskjermen } from '../../deling';
 import { visDato } from '../../logikk/visning';
 import { måLastesNed, NEDLASTING } from '../../oppdatering';
 import { Rabattliste } from '../../Rabattliste';
@@ -33,6 +34,12 @@ export default function Rabatter() {
   if (valgte.size === 0) {
     return (
       <View style={stil.innhold}>
+        {kanLeggesPåHjemskjermen && (
+          <Melding
+            tittel="Legg appen på Hjem-skjermen først"
+            tekst="Trykk på Del i Safari. På nyere iPhoner ligger Del under de tre prikkene. Velg «Legg til på Hjem-skjermen», og åpne appen derfra. Det du velger her i Safari, blir ikke med over."
+          />
+        )}
         <Melding
           tittel="Hvilke kort og medlemskap har du?"
           tekst="Velg fagforening, foreninger og kredittkort, så samler appen rabattene og viser butikkene nærmest deg først."

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Advarsel, Boks, Bryter, Knapp, Melding, Søkefelt, Velger } from '../../deler';
+import { delAppen, kanDele } from '../../deling';
 import { lesVarslerPå } from '../../lager';
 import { finnGrupper, finnKort, lagStatus } from '../../logikk/kort';
 import { visDato } from '../../logikk/visning';
@@ -178,6 +179,17 @@ function Innhold() {
         <MineValg fil={fil} seAlle={() => settSide('alle')} />
       ) : (
         <AlleValg fil={fil} />
+      )}
+      {kanDele && (
+        <Boks>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => void delAppen()}
+            style={({ pressed }) => [stil.visAlle, { opacity: pressed ? 0.6 : 1 }]}
+          >
+            <Text style={[stil.visTekst, { color: f.aksent }]}>Del appen med andre</Text>
+          </Pressable>
+        </Boks>
       )}
       {versjonsdato && (
         <Text style={[stil.versjon, { color: f.dempet }]}>Appen er fra {visDato(versjonsdato)} og oppdaterer seg selv.</Text>

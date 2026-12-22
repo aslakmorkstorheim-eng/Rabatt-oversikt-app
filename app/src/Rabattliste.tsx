@@ -110,7 +110,9 @@ export function Rabattliste({ data, fra, topp, ingenTreff, tom, bunn = 0 }: Prop
               tittel="Posisjon er slått av"
               tekst="Rabattene står i alfabetisk rekkefølge. Slå på posisjon for å se de nærmeste butikkene først."
             >
-              {Platform.OS !== 'web' && (
+              {Platform.OS === 'web' ? (
+                <Knapp tekst="Prøv igjen" onPress={() => void slåPåPosisjon()} />
+              ) : (
                 <Knapp tekst="Åpne innstillinger" onPress={() => void Linking.openSettings()} />
               )}
             </Melding>

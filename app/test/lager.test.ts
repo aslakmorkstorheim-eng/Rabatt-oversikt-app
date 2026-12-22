@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { lesStort, skrivStort } from '../src/lager';
+import { lesStort, skrivStort } from '../src/storlager';
 
 const lagret = vi.hoisted(() => new Map<string, string>());
 vi.mock('@react-native-async-storage/async-storage', () => ({
