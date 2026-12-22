@@ -1,5 +1,11 @@
 import type { Verdi } from '../typer';
 
+/** Tittelen når den sier mer enn navnet på butikken. «Sport 1 Narvik» gjelder ikke de andre butikkene i kjeden. */
+export function visTittel(tittel: string, butikk: string): string | null {
+  const resten = tittel.slice(butikk.length);
+  return tittel.toLowerCase().startsWith(butikk.toLowerCase()) && /^ [a-zæøå]/i.test(resten) ? tittel : null;
+}
+
 export function visAvstand(meter: number): string {
   if (meter < 1000) return `${Math.max(10, Math.round(meter / 10) * 10)} m`;
   const km = meter / 1000;

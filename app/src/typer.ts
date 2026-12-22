@@ -5,7 +5,17 @@ export type Program = { id: string; navn: string; url: string };
 
 export type Korttype = 'fagforening' | 'kredittkort' | 'medlemskap' | 'forsikring';
 /** Det brukeren velger. Medlemmer av Fagforbundet får for eksempel rabattene i LOfavør. */
-export type Kort = { id: string; navn: string; type: Korttype; programmer: string[]; alias: string[] };
+export type Kort = {
+  id: string;
+  navn: string;
+  type: Korttype;
+  programmer: string[];
+  alias: string[];
+  /** Overskriften valget står under på «Mine fordeler». Uten den brukes typen. */
+  gruppe?: string;
+};
+/** En overskrift på «Mine fordeler». Ligger i datafilen, så nye grupper vises uten at appen må oppdateres. */
+export type Gruppe = { id: string; navn: string };
 
 export type Verdi = {
   enhet: 'prosent' | 'kroner' | 'øre/liter' | 'øre/kWh';
@@ -42,6 +52,8 @@ export type Endring = {
 
 export type Rabattfil = {
   oppdatert: string;
+  /** Mangler i data som ble lagret på telefonen før gruppene kom. */
+  grupper?: Gruppe[];
   kort: Kort[];
   programmer: Program[];
   kilder: { programId: string; sistHentet: string | null; feil: string | null }[];

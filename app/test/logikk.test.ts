@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
-import { finnKort, mineProgrammer, VIS_FØRST } from '../src/logikk/kort';
+import { finnGrupper, finnKort, mineProgrammer, VIS_FØRST } from '../src/logikk/kort';
 import { avstandMeter, butikkerInnen, grupper, mineButikker } from '../src/logikk/naerhet';
 import { FLYTTET, MAKS_OMRÅDER, velgOmråder } from '../src/logikk/regioner';
-import { listeOpp, visAvstand, visDato, visVerdi } from '../src/logikk/visning';
+import { listeOpp, visAvstand, visDato, visTittel, visVerdi } from '../src/logikk/visning';
 import type { Data, Kort, Punkt, Rabatt } from '../src/typer';
 
 const OSLO: Punkt = [59.9139, 10.7522];
@@ -105,7 +105,7 @@ test('korter ned lange lister, men viser alltid det som er valgt', () => {
   expect(finnKort(mange, 'fagforening', valgt).kort.at(-1)?.id).toBe(String(VIS_FØRST + 3));
   expect(finnKort(mange, 'fagforening', valgt).skjult).toBe(4);
   expect(finnKort(mange, 'fagforening', valgt, { visAlle: true })).toMatchObject({ kort: { length: VIS_FØRST + 5 }, skjult: 0 });
-  expect(finnKort(mange, 'fagforening', valgt, { søk: ' f12 ' }).kort.map((k) => k.id)).toEqual(['12']);
+  expect(finnKort(mange, 'fagforening', valgt, { søk: ' f9 ' }).kort.map((k) => k.id)).toEqual(['9']);
   expect(finnKort(mange, 'kredittkort', valgt)).toEqual({ kort: [], skjult: 0 });
 });
 
@@ -113,4 +113,27 @@ test('en rabatt som gjelder flere kjeder, vises hos hver av dem', () => {
   const felles = { ...data, rabatter: { ...data.rabatter, rabatter: [rabatt('1', 'a', ['hm', 'mobler'], 2)] } };
   expect(grupper(felles, mine, OSLO).map((g) => [g.navn, g.rabatter.length])).toEqual([['H&M', 1], ['Møbler', 1]]);
   expect(Object.keys(mineButikker(felles, mine))).toEqual(['hm', 'mobler']);
+});
+
+test('valgene står under gruppene fra dataene, og ingen valg blir borte', () => {
+  const usbl: Kort = { id: 'usbl', navn: 'Usbl', type: 'medlemskap', programmer: ['usbl'], alias: [], gruppe: 'bolig' };
+  const obos: Kort = { ...usbl, id: 'obos', gruppe: undefined };
+  const grupper = [{ id: 'fagforening', navn: 'Fagforeninger' }, { id: 'bolig', navn: 'Bolig' }];
+
+  expect(finnGrupper([usbl], grupper)).toEqual(grupper);
+  expect(finnKort([usbl, obos], 'bolig', new Set()).kort).toEqual([usbl]);
+  // Lagret på telefonen fra før gruppene kom.
+  expect(finnGrupper([obos], undefined).map((g) => g.id)).toEqual(['fagforening', 'medlemskap', 'forsikring', 'kredittkort']);
+  // Et valg uten kjent gruppe får sin egen overskrift.
+  expect(finnGrupper([usbl, obos], [grupper[0]!]).slice(1)).toEqual([
+    { id: 'bolig', navn: 'Annet' },
+    { id: 'medlemskap', navn: 'Foreninger og medlemskap' },
+  ]);
+});
+
+test('viser tittelen når rabatten gjelder én bestemt butikk i kjeden', () => {
+  expect(visTittel('Sport 1 Narvik', 'Sport 1')).toBe('Sport 1 Narvik');
+  expect(visTittel('Montér', 'Montér')).toBeNull();
+  expect(visTittel('15 % rabatt hos Montér', 'Montér')).toBeNull();
+  expect(visTittel('Norli: Bonus når du handler', 'Norli')).toBeNull();
 });

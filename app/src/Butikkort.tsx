@@ -1,6 +1,6 @@
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Gruppe } from './logikk/naerhet';
-import { visAvstand, visVerdi } from './logikk/visning';
+import { visAvstand, visTittel, visVerdi } from './logikk/visning';
 import { useFarger } from './tema';
 import type { Program } from './typer';
 
@@ -41,6 +41,9 @@ export function Butikkort({ gruppe, programmer }: Props) {
               <Text style={[stil.ukjent, { color: f.dempet }]}>Sats ikke oppgitt</Text>
             )}
           </View>
+          {rabatt.beskrivelse !== '' && visTittel(rabatt.tittel, gruppe.navn) !== null && (
+            <Text style={[stil.tittel, { color: f.tekst }]}>{rabatt.tittel}</Text>
+          )}
           <Text style={[stil.tekst, { color: f.tekst }]}>{rabatt.beskrivelse || rabatt.tittel}</Text>
         </Pressable>
       ))}
@@ -59,5 +62,6 @@ const stil = StyleSheet.create({
   program: { flexShrink: 1, fontSize: 14, fontWeight: '600' },
   ukjent: { fontSize: 13 },
   verdi: { borderRadius: 8, overflow: 'hidden', paddingHorizontal: 9, paddingVertical: 3, fontSize: 15, fontWeight: '700' },
+  tittel: { fontSize: 15, lineHeight: 21, fontWeight: '600' },
   tekst: { fontSize: 15, lineHeight: 21 },
 });

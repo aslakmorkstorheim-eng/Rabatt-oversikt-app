@@ -1,8 +1,10 @@
+import { medlemskap } from './medlemskap.ts';
 import type { Kilde } from './samle.ts';
 
 // Slik legger du til en kilde. Velg formen som passer nettstedet:
 // - «start» og «lenke»: hver fordel har sin egen side, og en oversikt lenker til dem.
 // - «sider»: alle fordelene står på samme side, hver under sin overskrift.
+// - «boligbyggelag»: koden til et lag på fordelerformedlemmer.no.
 // - «utdrag»: noen få faste fordeler midt i annen tekst, som på sidene til et kredittkort.
 // Knytt kilden til et valg i kort.ts, kjør «npm run hent» og se over resultatet i data/rabatter.json.
 
@@ -10,6 +12,7 @@ const NORDEA = 'https://www.nordea.no/privat/vare-produkter/kredittkort/rabatter
 const TRUMF = 'https://www.trumf.no/trumf-kredittkort/fordeler-med-trumf-kredittkort';
 const COOP = 'https://www.coop.no/medlem/fordeler/coop-mastercard';
 const SPAREBANK1_UNG = 'https://www.sparebank1.no/nb/bank/privat/daglig-bruk/kredittkort/mastercard-ung.html';
+const HANDELSBANKEN = 'https://www.handelsbanken.no/no/privat/konto-kort-og-betale/bankkort-og-kredittkort/fordeler-kort';
 
 const LEDERNE = 'https://lederne.no/medlemsfordel';
 const JOURNALISTLAGET = 'https://www.nj.no/medlemskap/medlemsfordeler/';
@@ -47,6 +50,7 @@ export const kilder: Kilde[] = [
     lenke: /^\/medlem\/medlemsfordeler\/[^/]+$/,
     utelat: /\/(aktuelle-fordeler|kalender|julekalender-[^/]+)$/,
   },
+  ...medlemskap,
 
   // Fagforeninger: felles avtaler for hovedorganisasjonene
   {
@@ -205,7 +209,7 @@ export const kilder: Kilde[] = [
     program: { id: 'nof', navn: 'Norges offisers- og spesialistforbund', url: 'https://nof.no/medlemsfordeler' },
     sider: ['https://nof.no/medlemsfordeler'],
     // Safeback var en kampanje som gikk ut i juni.
-    utelat: /^(sjekke ut|lo favør|markedets beste|nofs rabattavtaler|safeback)/i,
+    utelat: /^(gå til|sjekke ut|lo favør|markedets beste|nofs rabattavtaler|safeback)/i,
   },
   {
     program: { id: 'flygerforbundet', navn: 'Norsk Flygerforbund', url: FLYGERFORBUNDET },
@@ -383,6 +387,18 @@ export const kilder: Kilde[] = [
   {
     program: { id: 'sparebank1-ung', navn: 'SpareBank 1 Kredittkort Ung', url: SPAREBANK1_UNG },
     utdrag: [{ url: SPAREBANK1_UNG, tittel: 'Strømmetjenester', mønster: /betaler du .*\d+ % rabatt/i, butikker: [] }],
+  },
+  {
+    program: { id: 'instabank', navn: 'Instabank', url: 'https://instabank.no/kredittkort/rabatter' },
+    utdrag: [
+      // Rabatten skifter hver måned, så tittelen må være den samme.
+      { url: 'https://instabank.no/kredittkort/rabatter', tittel: 'Månedens rabatt', mønster: /gir vi deg \d+ ?% på/i, butikker: [] },
+      { url: 'https://instabank.no/kredittkort/rabatter', tittel: 'Kollektivtransport og elbillading', mønster: /^Fast grønn rabatt/i, butikker: [] },
+    ],
+  },
+  {
+    program: { id: 'handelsbanken', navn: 'Handelsbanken', url: HANDELSBANKEN },
+    sider: [HANDELSBANKEN],
   },
   {
     program: { id: 'lofavor-ung', navn: 'LOfavør Kredittkort Ung', url: 'https://www.lofavor.no/bank/kredittkort-ung' },

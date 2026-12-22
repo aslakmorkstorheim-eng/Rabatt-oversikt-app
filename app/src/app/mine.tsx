@@ -2,19 +2,12 @@ import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { Advarsel, Knapp, Melding } from '../deler';
 import { lesVarslerPå } from '../lager';
-import { finnKort } from '../logikk/kort';
+import { finnGrupper, finnKort } from '../logikk/kort';
 import { visDato } from '../logikk/visning';
 import { useFarger } from '../tema';
 import { useTilstand } from '../tilstand';
-import type { Kort, Korttype } from '../typer';
+import type { Kort } from '../typer';
 import { kanVarsle, slåAvVarsler, slåPåVarsler } from '../varsler';
-
-const TYPER: [Korttype, string][] = [
-  ['fagforening', 'Fagforeninger'],
-  ['medlemskap', 'Foreninger og medlemskap'],
-  ['forsikring', 'Forsikring'],
-  ['kredittkort', 'Kredittkort'],
-];
 
 type Valg = { navn: string; tekst?: string; på: boolean; endre: (på: boolean) => void };
 
@@ -101,8 +94,9 @@ export default function Mine() {
   const f = useFarger();
   const { data, hentingFeilet, oppdater, valgte, velg } = useTilstand();
   const [søk, settSøk] = useState('');
-  const [visAlle, settVisAlle] = useState(false);
-  const { kort = [], kilder = [], rabatter = [] } = data?.rabatter ?? {};
+  // Gruppene brukeren har bedt om å se hele av.
+  const [åpne, settÅpne] = useState<ReadonlySet<string>>(new Set());
+  const { kort = [], grupper, kilder = [], rabatter = [] } = data?.rabatter ?? {};
 
   const status = ({ programmer }: Kort) => {
     const antall = rabatter.filter((r) => programmer.includes(r.programId)).length;
@@ -113,9 +107,12 @@ export default function Mine() {
     return `${antall} rabatter, sist oppdatert ${visDato(sist)}`;
   };
 
-  const deler = TYPER.map(([type, overskrift]) => ({ type, overskrift, ...finnKort(kort, type, valgte, { søk, visAlle }) }));
+  const deler = finnGrupper(kort, grupper).map((gruppe) => ({
+    ...gruppe,
+    ...finnKort(kort, gruppe.id, valgte, { søk, visAlle: åpne.has(gruppe.id) }),
+  }));
 
-  const valgteKort = TYPER.flatMap(([type]) => kort.filter((k) => k.type === type && valgte.has(k.id)));
+  const valgteKort = deler.flatMap(({ id }) => finnKort(kort, id, valgte, { visAlle: true }).kort).filter((k) => valgte.has(k.id));
 
   return (
     <ScrollView
@@ -141,20 +138,20 @@ export default function Mine() {
         <TextInput
           value={søk}
           onChangeText={settSøk}
-          placeholder="Søk etter forbund, forsikring eller kort"
+          placeholder="Søk etter forening, forbund eller kort"
           placeholderTextColor={f.dempet}
-          accessibilityLabel="Søk etter forbund, forsikring eller kort"
+          accessibilityLabel="Søk etter forening, forbund eller kort"
           autoCorrect={false}
           clearButtonMode="while-editing"
           style={[stil.søk, { backgroundColor: f.flate, borderColor: f.strek, color: f.tekst }]}
         />
       )}
-      {deler.map(({ type, overskrift, kort: treff, skjult }) => {
+      {deler.map(({ id, navn, kort: treff, skjult }) => {
         if (treff.length === 0) return null;
         return (
-          <View key={type} style={stil.del}>
+          <View key={id} style={stil.del}>
             <Text accessibilityRole="header" style={[stil.overskrift, { color: f.dempet }]}>
-              {overskrift}
+              {navn}
             </Text>
             <View style={[stil.boks, { backgroundColor: f.flate, borderColor: f.strek }]}>
               {treff.map((k) => (
@@ -163,7 +160,8 @@ export default function Mine() {
               {skjult > 0 && (
                 <Pressable
                   accessibilityRole="button"
-                  onPress={() => settVisAlle(true)}
+                  accessibilityLabel={`Vis ${skjult} til under ${navn}`}
+                  onPress={() => settÅpne(new Set([...åpne, id]))}
                   style={({ pressed }) => [stil.visAlle, { opacity: pressed ? 0.6 : 1 }]}
                 >
                   <Text style={[stil.navn, { color: f.aksent }]}>Vis {skjult} til</Text>

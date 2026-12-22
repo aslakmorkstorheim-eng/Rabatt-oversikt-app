@@ -18,8 +18,14 @@ export const Kort = z.object({
   programmer: z.array(z.string()).min(1),
   /** Forkortelser og tidligere navn som det går an å søke på. */
   alias: z.array(z.string()).default([]),
+  /** Overskriften valget står under i appen. Uten den brukes typen. */
+  gruppe: z.string().optional(),
 });
 export type Kort = z.infer<typeof Kort>;
+
+/** En overskrift på «Mine fordeler». Ligger i datafilen, så nye grupper vises uten at appen må oppdateres. */
+export const Gruppe = z.object({ id: z.string(), navn: z.string() });
+export type Gruppe = z.infer<typeof Gruppe>;
 
 export const Verdi = z.object({
   enhet: z.enum(['prosent', 'kroner', 'øre/liter', 'øre/kWh']),
@@ -80,6 +86,8 @@ export type KildeStatus = z.infer<typeof KildeStatus>;
 
 export const Rabattfil = z.object({
   oppdatert: z.iso.datetime(),
+  /** Mangler i filer fra før gruppene kom. */
+  grupper: z.array(Gruppe).default([]),
   kort: z.array(Kort),
   programmer: z.array(Program),
   kilder: z.array(KildeStatus),

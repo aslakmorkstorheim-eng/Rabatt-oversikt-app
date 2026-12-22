@@ -20,7 +20,7 @@ const rå = (slug: string, tall: number): RåRabatt => ({
 const ok = (...rabatter: RåRabatt[]): Kilderesultat => ({ program, ok: true, rabatter });
 const dag = (n: number) => new Date(Date.UTC(2026, 0, n, 5));
 const kjør = (forrige: Rabattfil | null, r: Kilderesultat, d: number) =>
-  Rabattfil.parse(sammenstill(forrige, [r], butikker, [], dag(d)));
+  Rabattfil.parse(sammenstill(forrige, [r], butikker, { grupper: [], kort: [] }, dag(d)));
 
 test('første innhenting melder ingen endringer', () => {
   const fil = kjør(null, ok(rå('a', 10)), 1);
@@ -60,6 +60,17 @@ test('beholder gamle data når kilden feiler eller nesten alt er borte', () => {
   }
 });
 
+test('godtar at mange rabatter er borte når det varer i flere dager', () => {
+  let fil = kjør(null, ok(rå('a', 1), rå('b', 2), rå('c', 3), rå('d', 4)), 1);
+  for (const d of [2, 3]) fil = kjør(fil, ok(rå('a', 1)), d);
+  expect(fil.rabatter).toHaveLength(4);
+  fil = kjør(fil, ok(rå('a', 1)), 4);
+  expect(fil.rabatter).toHaveLength(1);
+  expect(fil.kilder[0]!.feil).toBeNull();
+  // En tom liste godtas aldri. Da er siden lagt om.
+  expect(kjør(fil, ok(), 20).rabatter).toHaveLength(1);
+});
+
 test.each([
   ['Rabatt hos H&M', 'x', ['hm']],
   ['Rabatt hos H & M', 'x', ['hm']],
@@ -81,4 +92,15 @@ test('kobler ikke vanlige ord til en butikk, men følger kilden når den oppgir 
   const uten = rå('spar-penger', 10);
   const fil = kjør(null, ok(uten, { ...rå('bonus', 2), butikker: ['spar'] }), 1);
   expect(fil.rabatter.map((r) => r.butikker)).toEqual([[], ['spar']]);
+  // Kilden vet hvilken kjede den gjelder, men teksten går foran.
+  const felles = { ...ok(uten, rå('circle-k', 10)), butikker: ['hm'] };
+  expect(kjør(null, felles, 1).rabatter.map((r) => r.butikker)).toEqual([['hm'], ['circle-k']]);
+  expect(finnButikker({ tittel: 'Hennes.no', url: 'https://eksempel.no/hm', beskrivelse: '' }, butikker)).toEqual([]);
+  const finn = (tittel: string, beskrivelse: string) =>
+    finnButikker({ tittel, url: 'https://eksempel.no/x', beskrivelse }, [...butikker, Butikk.parse({ id: 'scandic', navn: 'Scandic', ikke: ['markiser'] })]);
+  expect(finn('H&M', 'Få 15 % rabatt i H&M sin nettbutikk.')).toEqual([]);
+  expect(finn('H&M', 'Gjelder både på nett og i butikk.')).toEqual(['hm']);
+  expect(finn('Scandic Markiser', '20 % rabatt')).toEqual([]);
+  // Hele adressen er navnet på butikken.
+  expect(finnButikker({ tittel: 'Handle og spar', url: 'https://eksempel.no/spar', beskrivelse: '' }, butikker)).toEqual(['spar']);
 });

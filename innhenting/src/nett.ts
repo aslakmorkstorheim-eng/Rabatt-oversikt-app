@@ -55,6 +55,9 @@ export function lagHenter(): Henter {
         await vent(PAUSE_MS);
         const svar = await hentRå(url);
         if (svar.status === 404 || svar.status === 410) throw new Utilgjengelig(`${url} finnes ikke`);
+        if (svar.redirected && pathname !== '/' && new URL(svar.url).pathname === '/') {
+          throw new Utilgjengelig(`${url} sender videre til forsiden`);
+        }
         if (!svar.ok) throw new Error(`${url} svarte ${svar.status}`);
         return svar.text();
       });
