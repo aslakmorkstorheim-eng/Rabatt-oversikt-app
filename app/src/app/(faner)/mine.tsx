@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Advarsel, Boks, Bryter, Knapp, Melding, Søkefelt, Velger } from '../../deler';
 import { lesVarslerPå } from '../../lager';
@@ -7,7 +7,7 @@ import { finnGrupper, finnKort, lagStatus } from '../../logikk/kort';
 import { visDato } from '../../logikk/visning';
 import { versjonsdato } from '../../oppdatering';
 import { useFarger } from '../../tema';
-import { useTilstand } from '../../tilstand';
+import { usePosisjon, useTilstand } from '../../tilstand';
 import type { Kort, Rabattfil } from '../../typer';
 import { kanVarsle, slåAvVarsler, slåPåVarsler } from '../../varsler';
 
@@ -18,7 +18,8 @@ const SIDER = [
 type Side = (typeof SIDER)[number][0];
 
 function Varselvalg() {
-  const { her, valgte, slåPåPosisjon } = useTilstand();
+  const { data, valgte } = useTilstand();
+  const { her, slåPåPosisjon } = usePosisjon();
   const [på, settPå] = useState(false);
   const [problem, settProblem] = useState<string | null>(null);
   useEffect(() => void lesVarslerPå().then(settPå), []);
@@ -33,8 +34,9 @@ function Varselvalg() {
       settProblem('Appen vet ikke hvor du er ennå. Slå på posisjon, og prøv igjen om et øyeblikk.');
       return slåPåPosisjon();
     }
+    if (!data) return;
     settPå(true);
-    const feil = await slåPåVarsler(her, valgte).catch(() => 'Fikk ikke slått på varsler. Prøv igjen.');
+    const feil = await slåPåVarsler(her, valgte, data).catch(() => 'Fikk ikke slått på varsler. Prøv igjen.');
     if (feil) {
       settProblem(feil);
       settPå(false);
@@ -55,9 +57,24 @@ function Varselvalg() {
   );
 }
 
+type Rad = { kort: Kort; tekst: string; på: boolean; velg: (id: string, valgt: boolean) => void };
+
+/** Trykk på navnet viser fordelene, og bryteren velger det. Uten `memo` tegnes alle radene på nytt når én slås på. */
+const Valgrad = memo(function Valgrad({ kort, tekst, på, velg }: Rad) {
+  return (
+    <Bryter
+      navn={kort.navn}
+      tekst={tekst}
+      på={på}
+      endre={(v) => velg(kort.id, v)}
+      åpne={() => router.navigate(`/fordeler/${kort.id}`)}
+    />
+  );
+});
+
 type Del = { navn: string; kort: Kort[]; status: (kort: Kort) => string; children?: ReactNode };
 
-/** Valgene under en overskrift. Trykk på et navn viser fordelene, og bryteren velger det. */
+/** Valgene under en overskrift. */
 function Valgliste({ navn, kort, status, children }: Del) {
   const f = useFarger();
   const { valgte, velg } = useTilstand();
@@ -68,14 +85,7 @@ function Valgliste({ navn, kort, status, children }: Del) {
       </Text>
       <Boks>
         {kort.map((k) => (
-          <Bryter
-            key={k.id}
-            navn={k.navn}
-            tekst={status(k)}
-            på={valgte.has(k.id)}
-            endre={(v) => velg(k.id, v)}
-            åpne={() => router.navigate(`/fordeler/${k.id}`)}
-          />
+          <Valgrad key={k.id} kort={k} tekst={status(k)} på={valgte.has(k.id)} velg={velg} />
         ))}
         {children}
       </Boks>

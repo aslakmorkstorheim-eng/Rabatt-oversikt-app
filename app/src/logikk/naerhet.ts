@@ -11,6 +11,28 @@ export function avstandMeter(a: Punkt, b: Punkt): number {
   return 2 * JORDRADIUS_M * Math.asin(Math.sqrt(h));
 }
 
+const BOKSTAVER: Record<string, string> = { æ: '{', ä: '{', ø: '|', ö: '|', å: '}' };
+
+/**
+ * Gir norsk alfabetisk rekkefølge med vanlig sammenligning: «{», «|» og «}» kommer rett etter «z». `localeCompare` går
+ * via Java på Android for hver eneste sammenligning, og gjorde lange lister trege.
+ */
+export function sorteringsnøkkel(navn: string): string {
+  const nøkkel = navn.toLowerCase().replace(/[æäøöå]/g, (b) => BOKSTAVER[b]!);
+  return /[^ -~]/.test(nøkkel) ? nøkkel.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : nøkkel;
+}
+
+const søketekster = new WeakMap<Rabatt, string>();
+/** Teksten et søk leter i. Huskes, ellers gjøres all tekst om til små bokstaver for hver bokstav brukeren skriver. */
+function søketekst(rabatt: Rabatt): string {
+  let tekst = søketekster.get(rabatt);
+  if (tekst === undefined) {
+    tekst = `${rabatt.tittel}\n${rabatt.beskrivelse}`.toLowerCase();
+    søketekster.set(rabatt, tekst);
+  }
+  return tekst;
+}
+
 export function nærmesteAvstand(her: Punkt, punkter: Punkt[] | undefined): number | null {
   if (!punkter?.length) return null;
   return punkter.reduce((min, p) => Math.min(min, avstandMeter(her, p)), Infinity);
@@ -65,13 +87,16 @@ export function grupper(data: Data, mine: ReadonlySet<string>, her: Punkt | null
 
   const ord = søk.trim().toLowerCase();
   const treffer = (g: Gruppe) =>
-    [g.navn, ...g.rabatter.flatMap((r) => [r.tittel, r.beskrivelse])].some((t) => t.toLowerCase().includes(ord));
+    g.navn.toLowerCase().includes(ord) || g.rabatter.some((r) => søketekst(r).includes(ord));
 
   const resultat = [...alle.values()].filter((g) => !ord || treffer(g));
   for (const gruppe of resultat) gruppe.rabatter.sort(besteFørst);
-  return resultat.sort(
-    (a, b) => (a.avstand ?? Infinity) - (b.avstand ?? Infinity) || a.navn.localeCompare(b.navn, 'nb'),
-  );
+  const alfabetisk = new Map(resultat.map((g) => [g, sorteringsnøkkel(g.navn)]));
+  return resultat.sort((a, b) => {
+    const avstand = (a.avstand ?? Infinity) - (b.avstand ?? Infinity);
+    if (avstand) return avstand;
+    return alfabetisk.get(a)! < alfabetisk.get(b)! ? -1 : 1;
+  });
 }
 
 /** Butikkene brukeren har rabatt hos, med posisjonene deres. */

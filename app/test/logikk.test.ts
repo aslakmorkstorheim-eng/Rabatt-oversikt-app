@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { fordel, VIS_VERDIER, type Rad } from '../src/logikk/fordeling';
 import { finnGrupper, finnKort, lagStatus, mineProgrammer, VIS_FØRST } from '../src/logikk/kort';
-import { avstandMeter, butikkerInnen, grupper, mineButikker } from '../src/logikk/naerhet';
+import { avstandMeter, butikkerInnen, grupper, mineButikker, sorteringsnøkkel } from '../src/logikk/naerhet';
 import { FLYTTET, MAKS_OMRÅDER, velgOmråder } from '../src/logikk/regioner';
 import { listeOpp, visAvstand, visDato, visTittel, visVerdi } from '../src/logikk/visning';
 import type { Data, Kort, Punkt, Rabatt } from '../src/typer';
@@ -62,6 +62,12 @@ test('viser bare egne rabatter, med den beste først', () => {
 
 test('søker og virker uten posisjon', () => {
   expect(grupper(data, mine, null, 'møb').map((g) => [g.navn, g.avstand])).toEqual([['Møbler', null]]);
+});
+
+test('sorterer norsk', () => {
+  const navn = ['Åre', 'Ærlig', 'Zoo', 'Østbø', 'Café', 'Cafe Å', 'H&M', '3T', 'apotek', 'Bohus', 'Mönster', 'Møbler'];
+  const riktig = navn.toSorted((a, b) => a.localeCompare(b, 'nb'));
+  expect(navn.toSorted((a, b) => (sorteringsnøkkel(a) < sorteringsnøkkel(b) ? -1 : 1))).toEqual(riktig);
 });
 
 test('finner butikkene ved et punkt', () => {

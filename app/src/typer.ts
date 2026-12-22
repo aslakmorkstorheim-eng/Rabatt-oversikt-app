@@ -71,4 +71,11 @@ export type Butikk = { id: string; navn: string; kategori?: string };
 export type Punkt = [bredde: number, lengde: number];
 export type Posisjoner = Record<string, Punkt[]>;
 
-export type Data = { rabatter: Rabattfil; butikker: Butikk[]; posisjoner: Posisjoner };
+export type Data = {
+  rabatter: Rabattfil;
+  butikker: Butikk[];
+  posisjoner: Posisjoner;
+  /** Versjonen av hver fil, slik tjeneren oppgir den. Er den uendret, trengs ikke filen å lastes ned igjen. */
+  versjoner?: Partial<Record<Datafil, string>>;
+};
+export type Datafil = 'rabatter' | 'butikker' | 'posisjoner';

@@ -24,12 +24,10 @@ const punktFra = ({ coords }: Location.LocationObject): Punkt => [coords.latitud
 async function ferskeData(): Promise<Data | null> {
   const lagret = await lesLagretData();
   if (lagret && Date.now() - Date.parse(lagret.rabatter.oppdatert) < 24 * TIME) return lagret;
-  return hentData().catch(() => lagret);
+  return hentData(lagret).catch(() => lagret);
 }
 
-async function overvåk(her: Punkt, valgte: ReadonlySet<string>): Promise<void> {
-  const data = await ferskeData();
-  if (!data) return;
+async function overvåk(her: Punkt, valgte: ReadonlySet<string>, data: Data): Promise<void> {
   const områder = velgOmråder(her, mineButikker(data, mineProgrammer(data.rabatter.kort, valgte)));
   if (områder.length === 0) return stopp();
   await Location.startGeofencingAsync(
@@ -79,7 +77,8 @@ if (kanVarsle) {
       if (region.identifier === FLYTTET) {
         if (eventType !== Location.GeofencingEventType.Exit) return;
         const posisjon = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-        await overvåk(punktFra(posisjon), new Set(await lesMine()));
+        const rabatter = await ferskeData();
+        if (rabatter) await overvåk(punktFra(posisjon), new Set(await lesMine()), rabatter);
       } else if (eventType === Location.GeofencingEventType.Enter) {
         await varsleVed([region.latitude, region.longitude]);
       }
@@ -100,7 +99,7 @@ async function stopp(): Promise<void> {
 }
 
 /** Slår på varsler. Returnerer en forklaring når brukeren mangler en tillatelse. */
-export async function slåPåVarsler(her: Punkt, valgte: ReadonlySet<string>): Promise<string | null> {
+export async function slåPåVarsler(her: Punkt, valgte: ReadonlySet<string>, data: Data): Promise<string | null> {
   if (Platform.OS === 'android') {
     // Android 13 viser ikke spørsmålet om varsler før appen har en varselkanal.
     await Notifications.setNotificationChannelAsync(KANAL, {
@@ -115,7 +114,7 @@ export async function slåPåVarsler(her: Punkt, valgte: ReadonlySet<string>): P
     return 'Velg «Alltid» for posisjon i innstillingene på telefonen. Ellers kan ikke appen varsle når den er lukket.';
   }
   await lagreVarslerPå(true);
-  await overvåk(her, valgte);
+  await overvåk(her, valgte, data);
   return null;
 }
 
@@ -125,8 +124,8 @@ export async function slåAvVarsler(): Promise<void> {
 }
 
 /** Velger områder på nytt når brukeren har flyttet seg eller endret medlemskapene sine. */
-export async function oppdaterOvervåking(her: Punkt, valgte: ReadonlySet<string>): Promise<void> {
+export async function oppdaterOvervåking(her: Punkt, valgte: ReadonlySet<string>, data: Data): Promise<void> {
   if (!kanVarsle || !(await lesVarslerPå())) return;
   if (!(await Location.getBackgroundPermissionsAsync()).granted) return;
-  await overvåk(her, valgte);
+  await overvåk(her, valgte, data);
 }

@@ -1,11 +1,11 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useDeferredValue, useMemo, useState, type ReactNode } from 'react';
 import { FlatList, Linking, Platform, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { Butikkort } from './Butikkort';
 import { Knapp, Melding, Søkefelt, Velger } from './deler';
 import { fordel, type Måte, type Rad } from './logikk/fordeling';
 import { grupper } from './logikk/naerhet';
 import { useFarger } from './tema';
-import { useTilstand } from './tilstand';
+import { usePosisjon, useTilstand } from './tilstand';
 import type { Data } from './typer';
 
 const MÅTER = [
@@ -28,8 +28,13 @@ type Props = {
 /** Rabattene fra ett eller flere programmer, med søk og valg av rekkefølge. */
 export function Rabattliste({ data, fra, topp, ingenTreff, tom, bunn = 0 }: Props) {
   const f = useFarger();
-  const { henter, oppdater, her, posisjonsstatus, slåPåPosisjon } = useTilstand();
-  const [søk, settSøk] = useState('');
+  const { oppdater } = useTilstand();
+  const { her, posisjonsstatus, slåPåPosisjon } = usePosisjon();
+  // Hjulet vises bare når brukeren selv drar i listen, ikke når appen ser etter nytt av seg selv.
+  const [drar, settDrar] = useState(false);
+  const [skrevet, settSkrevet] = useState('');
+  // Listen får komme etter, så søkefeltet svarer med én gang.
+  const søk = useDeferredValue(skrevet);
   const [måte, settMåte] = useState<Måte>('nærmest');
   const [åpne, settÅpne] = useState<ReadonlySet<string>>(new Set());
   const programmer = useMemo(() => new Map(data.rabatter.programmer.map((p) => [p.id, p])), [data]);
@@ -38,6 +43,12 @@ export function Rabattliste({ data, fra, topp, ingenTreff, tom, bunn = 0 }: Prop
     () => fordel(butikker, måte, { kategorier: data.rabatter.kategorier, åpne, søker: søk.trim() !== '' }),
     [butikker, måte, data, åpne, søk],
   );
+
+  const dra = async () => {
+    settDrar(true);
+    await oppdater();
+    settDrar(false);
+  };
 
   const bytt = (nøkkel: string) => {
     const nye = new Set(åpne);
@@ -77,14 +88,17 @@ export function Rabattliste({ data, fra, topp, ingenTreff, tom, bunn = 0 }: Prop
       data={rader}
       keyExtractor={(rad) => `${rad.slag}-${rad.nøkkel}`}
       renderItem={({ item }) => tegn(item)}
+      // Standard er ti skjermer med kort klare i hver retning. Det er mange kort å tegne hver gang listen endres.
+      windowSize={9}
+      initialNumToRender={6}
       contentContainerStyle={[stil.innhold, { paddingBottom: 16 + bunn }]}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
-      refreshControl={<RefreshControl refreshing={henter} onRefresh={() => void oppdater()} tintColor={f.aksent} />}
+      refreshControl={<RefreshControl refreshing={drar} onRefresh={() => void dra()} tintColor={f.aksent} />}
       ListHeaderComponent={
         <View style={stil.topp}>
           {topp}
-          <Søkefelt hva="Søk etter butikk eller vare" søk={søk} settSøk={settSøk} />
+          <Søkefelt hva="Søk etter butikk eller vare" søk={skrevet} settSøk={settSkrevet} />
           <Velger valg={MÅTER} valgt={måte} velg={settMåte} />
           {måte === 'nærmest' && posisjonsstatus === 'ukjent' && (
             <Melding tittel="Se butikkene nærmest deg først" tekst="Posisjonen brukes bare på telefonen og sendes ikke videre.">

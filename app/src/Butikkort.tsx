@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Gruppe } from './logikk/naerhet';
 import { visAvstand, visTittel, visVerdi } from './logikk/visning';
@@ -8,18 +9,30 @@ const VED_BUTIKKEN_M = 150;
 
 type Props = { gruppe: Gruppe; programmer: Map<string, Program> };
 
-export function Butikkort({ gruppe, programmer }: Props) {
+const erVed = ({ avstand }: Gruppe) => avstand !== null && avstand <= VED_BUTIKKEN_M;
+const stedstekst = (g: Gruppe) => (g.avstand === null ? null : erVed(g) ? 'Du er her' : visAvstand(g.avstand));
+
+/** Gruppene lages på nytt hver gang brukeren flytter seg. Kortet tegnes bare når noe som vises, er endret. */
+const likt = (a: Props, b: Props) =>
+  a.programmer === b.programmer &&
+  a.gruppe.navn === b.gruppe.navn &&
+  stedstekst(a.gruppe) === stedstekst(b.gruppe) &&
+  a.gruppe.rabatter.length === b.gruppe.rabatter.length &&
+  a.gruppe.rabatter.every((r, i) => r === b.gruppe.rabatter[i]);
+
+export const Butikkort = memo(function Butikkort({ gruppe, programmer }: Props) {
   const f = useFarger();
-  const ved = gruppe.avstand !== null && gruppe.avstand <= VED_BUTIKKEN_M;
+  const ved = erVed(gruppe);
+  const sted = stedstekst(gruppe);
   return (
     <View style={[stil.kort, { backgroundColor: f.flate, borderColor: ved ? f.aksent : f.strek }, ved && stil.ved]}>
       <View style={stil.topp}>
         <Text accessibilityRole="header" style={[stil.navn, { color: f.tekst }]}>
           {gruppe.navn}
         </Text>
-        {gruppe.avstand !== null && (
+        {sted && (
           <Text style={[stil.avstand, { color: ved ? f.aksent : f.dempet }]}>
-            {ved ? 'Du er her' : visAvstand(gruppe.avstand)}
+            {sted}
           </Text>
         )}
       </View>
@@ -49,7 +62,7 @@ export function Butikkort({ gruppe, programmer }: Props) {
       ))}
     </View>
   );
-}
+}, likt);
 
 const stil = StyleSheet.create({
   kort: { borderRadius: 16, borderWidth: 1, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 },
