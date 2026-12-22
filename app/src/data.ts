@@ -1,11 +1,13 @@
-import { les, skriv } from './lager';
+import { lesStort, skrivStort, slett } from './lager';
 import type { Butikk, Data, Posisjoner, Rabattfil } from './typer';
 
 const URL_BASE =
   process.env.EXPO_PUBLIC_DATA_URL ??
   'https://raw.githubusercontent.com/aslakmorkstorheim-eng/rabatt-oversikt-app/main/data';
 
-const NØKKEL = 'data-v2';
+const NØKKEL = 'data-v3';
+/** Der eldre versjoner av appen lagret alt under ett. */
+const GAMMEL_NØKKEL = 'data-v2';
 const TIDSAVBRUDD_MS = 15_000;
 
 async function hentJson<T>(fil: string): Promise<T> {
@@ -20,7 +22,7 @@ async function hentJson<T>(fil: string): Promise<T> {
   }
 }
 
-export const lesLagretData = () => les<Data | null>(NØKKEL, null);
+export const lesLagretData = () => lesStort<Data>(NØKKEL);
 
 /** Henter dagens rabatter og lagrer dem, slik at appen også virker uten nett. */
 export async function hentData(): Promise<Data> {
@@ -30,6 +32,7 @@ export async function hentData(): Promise<Data> {
     hentJson<{ posisjoner: Posisjoner }>('posisjoner.json'),
   ]);
   const data = { rabatter, butikker, posisjoner: posisjoner.posisjoner };
-  await skriv(NØKKEL, data);
+  await slett(GAMMEL_NØKKEL);
+  await skrivStort(NØKKEL, data);
   return data;
 }

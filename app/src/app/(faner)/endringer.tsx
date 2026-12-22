@@ -1,9 +1,9 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { Melding } from '../deler';
-import { visDato } from '../logikk/visning';
-import { useFarger } from '../tema';
-import { useTilstand } from '../tilstand';
-import type { Endring } from '../typer';
+import { Melding } from '../../deler';
+import { visDato } from '../../logikk/visning';
+import { useFarger } from '../../tema';
+import { useTilstand } from '../../tilstand';
+import type { Endring } from '../../typer';
 
 const MERKE = { ny: 'Ny', endret: 'Endret', fjernet: 'Utgått' };
 

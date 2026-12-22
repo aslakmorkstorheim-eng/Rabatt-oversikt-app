@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { finnKategori, kategorier } from './kategori.ts';
 import { finnButikker } from './kobling.ts';
 import type { Butikk, Endring, Gruppe, Kort, Program, Rabatt, Rabattfil, RåRabatt } from './typer.ts';
 import { visVerdi } from './verdi.ts';
@@ -17,6 +18,13 @@ export const rabattId = (programId: string, url: string) =>
   `${programId}-${createHash('sha256').update(url).digest('hex').slice(0, 10)}`;
 
 const oppsummer = (r: Pick<Rabatt, 'verdi' | 'pris' | 'beskrivelse'>) => visVerdi(r.verdi) ?? r.pris ?? r.beskrivelse;
+
+/** Regnes ut på nytt hver dag, også for kilder som feilet. En ny kategori er ikke en endring i rabatten. */
+export const medKategori = (rabatter: Rabatt[], butikker: Butikk[]): Rabatt[] =>
+  rabatter.map((r) => ({
+    ...r,
+    kategori: finnKategori(r, r.programId, butikker.find((b) => b.id === r.butikker[0])?.kategori),
+  }));
 
 /**
  * Slår dagens innhenting sammen med forrige fil. En kilde som feiler, eller som plutselig
@@ -102,10 +110,11 @@ export function sammenstill(
   return {
     oppdatert: nå.toISOString(),
     grupper,
+    kategorier,
     kort,
     programmer: resultater.map((r) => r.program),
     kilder,
-    rabatter,
+    rabatter: medKategori(rabatter, butikker),
     endringer: [...nye, ...(forrige?.endringer ?? []).filter((e) => e.dato >= grense)],
   };
 }

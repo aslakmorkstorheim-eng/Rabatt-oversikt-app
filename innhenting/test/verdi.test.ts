@@ -4,6 +4,7 @@ import { finnPris, finnVerdi, visVerdi } from '../src/verdi.ts';
 test.each([
   ['Få 15 % rabatt på maling', { enhet: 'prosent', tall: 15, opptil: false, bonus: false }],
   ['Opptil 55 øre per liter i rabatt på drivstoff', { enhet: 'øre/liter', tall: 55, opptil: true, bonus: false }],
+  ['Medlemsrabatt: spotpris + 3,5 øre/kWh', null],
   ['Rabatt på 45 øre per kWh', { enhet: 'øre/kWh', tall: 45, opptil: false, bonus: false }],
   ['Opptill 15 % rabatt på leiebil', { enhet: 'prosent', tall: 15, opptil: true, bonus: false }],
   ['10–20 prosent rabatt på leiebil', { enhet: 'prosent', tall: 20, opptil: true, bonus: false }],

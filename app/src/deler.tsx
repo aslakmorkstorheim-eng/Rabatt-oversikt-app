@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useFarger } from './tema';
 
 export function Knapp({ tekst, onPress }: { tekst: string; onPress: () => void }) {
@@ -33,6 +33,71 @@ export function Advarsel({ tekst }: { tekst: string }) {
   );
 }
 
+export function Boks({ children }: { children: ReactNode }) {
+  const f = useFarger();
+  return <View style={[stil.boks, { backgroundColor: f.flate, borderColor: f.strek }]}>{children}</View>;
+}
+
+type Brytervalg = { navn: string; tekst?: string; på: boolean; endre: (på: boolean) => void; åpne?: () => void };
+
+/** Et navn med en bryter. Med `åpne` kan også teksten trykkes på, og fører til en egen side. */
+export function Bryter({ navn, tekst, på, endre, åpne }: Brytervalg) {
+  const f = useFarger();
+  return (
+    <View style={stil.rad}>
+      <Pressable
+        disabled={!åpne}
+        accessibilityRole={åpne ? 'link' : undefined}
+        accessibilityLabel={åpne && `Se fordelene med ${navn}, ${tekst}`}
+        onPress={åpne}
+        style={({ pressed }) => [stil.radtekst, { opacity: pressed ? 0.6 : 1 }]}
+      >
+        <Text style={[stil.radnavn, { color: f.tekst }]}>{navn}</Text>
+        {tekst && <Text style={[stil.liten, { color: åpne ? f.aksent : f.dempet }]}>{åpne ? `${tekst}  ›` : tekst}</Text>}
+      </Pressable>
+      <Switch accessibilityLabel={navn} value={på} onValueChange={endre} trackColor={{ true: f.aksent, false: f.strek }} />
+    </View>
+  );
+}
+
+type Velgervalg<T extends string> = { valg: readonly (readonly [id: T, navn: string])[]; valgt: T; velg: (id: T) => void };
+
+/** Knapper side om side, der én er valgt. */
+export function Velger<T extends string>({ valg, valgt, velg }: Velgervalg<T>) {
+  const f = useFarger();
+  return (
+    <View accessibilityRole="tablist" style={[stil.velger, { backgroundColor: f.strek }]}>
+      {valg.map(([id, navn]) => (
+        <Pressable
+          key={id}
+          accessibilityRole="tab"
+          aria-selected={id === valgt}
+          onPress={() => velg(id)}
+          style={({ pressed }) => [stil.velgerknapp, id === valgt && { backgroundColor: f.flate }, { opacity: pressed ? 0.6 : 1 }]}
+        >
+          <Text style={[stil.velgertekst, { color: id === valgt ? f.aksent : f.tekst }]}>{navn}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+export function Søkefelt({ hva, søk, settSøk }: { hva: string; søk: string; settSøk: (søk: string) => void }) {
+  const f = useFarger();
+  return (
+    <TextInput
+      value={søk}
+      onChangeText={settSøk}
+      placeholder={hva}
+      placeholderTextColor={f.dempet}
+      accessibilityLabel={hva}
+      autoCorrect={false}
+      clearButtonMode="while-editing"
+      style={[stil.søk, { backgroundColor: f.flate, borderColor: f.strek, color: f.tekst }]}
+    />
+  );
+}
+
 const stil = StyleSheet.create({
   knapp: { borderRadius: 12, minHeight: 48, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
   knappetekst: { fontSize: 16, fontWeight: '600' },
@@ -40,4 +105,13 @@ const stil = StyleSheet.create({
   tittel: { fontSize: 18, fontWeight: '700' },
   tekst: { fontSize: 15, lineHeight: 21 },
   advarsel: { borderRadius: 12, padding: 12, fontSize: 14, lineHeight: 20, overflow: 'hidden' },
+  boks: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 4 },
+  rad: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60 },
+  radtekst: { flex: 1, gap: 2, minHeight: 60, justifyContent: 'center', paddingVertical: 8 },
+  radnavn: { fontSize: 16, fontWeight: '600' },
+  liten: { fontSize: 14 },
+  velger: { flexDirection: 'row', borderRadius: 12, padding: 3, gap: 3 },
+  velgerknapp: { flex: 1, minHeight: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  velgertekst: { fontSize: 15, fontWeight: '600' },
+  søk: { borderWidth: 1, borderRadius: 12, minHeight: 48, paddingHorizontal: 14, fontSize: 16 },
 });

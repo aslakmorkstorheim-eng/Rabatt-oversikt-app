@@ -21,19 +21,26 @@ export type Gruppe = {
   navn: string;
   /** Meter til nærmeste butikk. Null uten posisjon, eller når rabatten ikke hører til et sted. */
   avstand: number | null;
+  kategori: string;
   rabatter: Rabatt[];
 };
 
 const ENHETER: Verdi['enhet'][] = ['prosent', 'kroner', 'øre/liter', 'øre/kWh'];
 
-function besteFørst(a: Rabatt, b: Rabatt): number {
+/** Er tallene like, går en sikker rabatt foran «opptil», og avslag i prisen foran bonus. */
+export function besteFørst(a: Rabatt, b: Rabatt): number {
   if (!a.verdi || !b.verdi) return Number(!a.verdi) - Number(!b.verdi);
-  return ENHETER.indexOf(a.verdi.enhet) - ENHETER.indexOf(b.verdi.enhet) || b.verdi.tall - a.verdi.tall;
+  return (
+    ENHETER.indexOf(a.verdi.enhet) - ENHETER.indexOf(b.verdi.enhet) ||
+    b.verdi.tall - a.verdi.tall ||
+    Number(a.verdi.opptil) - Number(b.verdi.opptil) ||
+    Number(a.verdi.bonus) - Number(b.verdi.bonus)
+  );
 }
 
 /** Brukerens rabatter gruppert per butikk, med den nærmeste butikken øverst. */
 export function grupper(data: Data, mine: ReadonlySet<string>, her: Punkt | null, søk = ''): Gruppe[] {
-  const navn = new Map(data.butikker.map((b) => [b.id, b.navn]));
+  const butikker = new Map(data.butikker.map((b) => [b.id, b]));
   const alle = new Map<string, Gruppe>();
   for (const rabatt of data.rabatter.rabatter) {
     if (!mine.has(rabatt.programId)) continue;
@@ -42,10 +49,12 @@ export function grupper(data: Data, mine: ReadonlySet<string>, her: Punkt | null
       const nøkkel = butikkId ?? rabatt.id;
       let gruppe = alle.get(nøkkel);
       if (!gruppe) {
+        const butikk = butikkId ? butikker.get(butikkId) : undefined;
         gruppe = {
           nøkkel,
-          navn: (butikkId && navn.get(butikkId)) || rabatt.tittel,
+          navn: butikk?.navn ?? rabatt.tittel,
           avstand: her && butikkId ? nærmesteAvstand(her, data.posisjoner[butikkId]) : null,
+          kategori: butikk?.kategori ?? rabatt.kategori ?? 'annet',
           rabatter: [],
         };
         alle.set(nøkkel, gruppe);
