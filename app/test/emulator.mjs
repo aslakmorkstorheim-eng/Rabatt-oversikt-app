@@ -60,6 +60,7 @@ skall('settings', 'put', 'global', 'hide_error_dialogs', '1');
 trykk(await til('viser søkefeltet', finn(/^Søk etter forbund/, 'EditText'), 150));
 skall('input', 'text', 'trumf');
 trykk(await til('finner Trumf-kortet', finn(/^Trumf Kredittkort$/, 'Switch')));
+await til('viser valget øverst', finn(/^Fjern Trumf Kredittkort$/));
 bilde('1-mine-fordeler');
 
 åpne('');
