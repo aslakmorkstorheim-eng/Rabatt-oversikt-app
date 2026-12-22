@@ -5,13 +5,12 @@ type Forbund = [id: string, navn: string, ...alias: string[]];
 const medlemmer = (programmer: string[], ...forbund: Forbund[]) =>
   forbund.map(([id, navn, ...alias]): Kort => ({ id, navn, type: 'fagforening', programmer, alias }));
 
-const kredittkort = (id: string, navn: string, ...alias: string[]): Kort => ({
-  id,
-  navn,
-  type: 'kredittkort',
-  programmer: [id],
-  alias,
-});
+const medEgenKilde =
+  (type: Kort['type']) =>
+  (id: string, navn: string, ...alias: string[]): Kort => ({ id, navn, type, programmer: [id], alias });
+
+const kredittkort = medEgenKilde('kredittkort');
+const forsikring = medEgenKilde('forsikring');
 
 /** Medlemmer per 31.12.2025 (SSB, tabell 03546). Appen viser de største forbundene først. */
 const STØRRELSE: Record<string, number> = {
@@ -151,6 +150,13 @@ export const kort: Kort[] = [
   ...forbund.sort((a, b) => (STØRRELSE[b.id] ?? 0) - (STØRRELSE[a.id] ?? 0)),
   { id: 'obos', navn: 'OBOS', type: 'medlemskap', programmer: ['obos'], alias: [] },
   { id: 'naf', navn: 'NAF', type: 'medlemskap', programmer: ['naf'], alias: [] },
+  forsikring('gjensidige', 'Gjensidige'),
+  forsikring('if', 'If'),
+  forsikring('sparebank1-forsikring', 'SpareBank 1 Forsikring', 'Fremtind'),
+  forsikring('tryg', 'Tryg'),
+  forsikring('storebrand-forsikring', 'Storebrand Forsikring'),
+  forsikring('frende', 'Frende'),
+  forsikring('agria', 'Agria Dyreforsikring'),
   kredittkort('trumf-kredittkort', 'Trumf Kredittkort', 'Trumf Visa', 'NorgesGruppen'),
   kredittkort('coop-mastercard', 'Coop Mastercard'),
   kredittkort('circle-k-mastercard', 'Circle K EXTRA Mastercard'),

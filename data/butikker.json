@@ -70,5 +70,8 @@
   {"id": "hadeland-glassverk", "navn": "Hadeland Glassverk"},
   {"id": "mondi", "navn": "Mondi", "alias": ["Mondi Tønsberg"]},
   {"id": "seven", "navn": "SeVen Tønsberg"},
-  {"id": "bull-ski-kajakk", "navn": "Bull Ski & Kajakk", "alias": ["Bull Ski og Kajakk", "Bull Ski Og Kayak"]}
+  {"id": "bull-ski-kajakk", "navn": "Bull Ski & Kajakk", "alias": ["Bull Ski og Kajakk", "Bull Ski Og Kayak"]},
+  {"id": "mps-bilskade", "navn": "MPS Bilskade", "alias": ["MPS Bil"]},
+  {"id": "carglass", "navn": "Carglass", "alias": ["Hurtigruta Carglass"]},
+  {"id": "dr-dropin", "navn": "Dr.Dropin", "alias": ["Dr Dropin", "DrDropin"]}
 ]

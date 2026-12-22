@@ -12,6 +12,7 @@ import { kanVarsle, slåAvVarsler, slåPåVarsler } from '../varsler';
 const TYPER: [Korttype, string][] = [
   ['fagforening', 'Fagforeninger'],
   ['medlemskap', 'Foreninger og medlemskap'],
+  ['forsikring', 'Forsikring'],
   ['kredittkort', 'Kredittkort'],
 ];
 

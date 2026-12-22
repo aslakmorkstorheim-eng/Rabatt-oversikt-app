@@ -37,6 +37,7 @@ Brukeren velger kort og medlemskap. Hvert valg gir rabattene fra én eller flere
 | Legeforeningen, Samfunnsviterne, Psykologforeningen, Lektorlaget m.fl. | Akademikerne Pluss |
 | Tekna, NITO, Econa, Juristforbundet, Finansforbundet | Forbundets egne sider |
 | OBOS, NAF | Egne sider |
+| Gjensidige, If, SpareBank 1 Forsikring (Fremtind), Tryg, Storebrand, Frende, Agria | Selskapets sider om kundefordeler |
 | Trumf Kredittkort, Coop Mastercard, Circle K EXTRA Mastercard, Esso Mastercard, Nordea Mastercard, Bank Norwegian, re:member, SpareBank 1 Ung, LOfavør Ung | Kortets egne sider |
 
 Hele listen ligger i `innhenting/src/kort.ts`. Forbundene er sortert etter medlemstall per 31.12.2025 fra
@@ -44,8 +45,10 @@ Hele listen ligger i `innhenting/src/kort.ts`. Forbundene er sortert etter medle
 
 Dette er ikke med:
 
-- **DNB og SAS EuroBonus Mastercard:** DNB slipper ikke innhentingen til på sidene sine. EuroBonus gir dessuten
+- **DNB (også forsikring) og SAS EuroBonus Mastercard:** DNB slipper ikke innhentingen til på sidene sine. EuroBonus gir dessuten
   poeng, ikke rabatt.
+- **Rabatter på forsikring gjennom arbeidsgiver eller forening:** Forsikringsvalgene viser fordelene alle kunder får.
+  Noen krever en bestemt forsikring, og da står det i teksten.
 - **Rabatter bak innlogging:** Finansforbundet og Politiets Fellesforbund har egne rabattportaler i tillegg til det
   som står åpent.
 - **Lokale avtaler** i fylkeslag og klubber, med mindre de står på forbundets nasjonale sider.

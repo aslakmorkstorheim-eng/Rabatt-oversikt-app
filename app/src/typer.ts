@@ -3,7 +3,7 @@
 /** En samling rabatter som hentes fra ett sted. */
 export type Program = { id: string; navn: string; url: string };
 
-export type Korttype = 'fagforening' | 'kredittkort' | 'medlemskap';
+export type Korttype = 'fagforening' | 'kredittkort' | 'medlemskap' | 'forsikring';
 /** Det brukeren velger. Medlemmer av Fagforbundet får for eksempel rabattene i LOfavør. */
 export type Kort = { id: string; navn: string; type: Korttype; programmer: string[]; alias: string[] };
 

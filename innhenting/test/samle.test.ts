@@ -117,5 +117,8 @@ test('leser utdrag, og feiler når teksten er borte', async () => {
       butikker: ['circle-k'],
     },
   ]);
+  const vilkår = { url, tittel: 'Dekk', mønster: /rabatt på dekk/, butikker: [], gjelder: 'Gjelder deg med bilforsikring.' };
+  const [dekk] = await samle({ program: kilde.program, utdrag: [vilkår] }, async () => '<li>10 % rabatt på dekk</li>');
+  expect(dekk?.beskrivelse).toBe('10 % rabatt på dekk. Gjelder deg med bilforsikring.');
   await expect(les('<p>Nytt design</p>')).rejects.toThrow('Drivstoff');
 });

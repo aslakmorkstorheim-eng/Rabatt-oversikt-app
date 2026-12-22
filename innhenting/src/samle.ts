@@ -38,7 +38,14 @@ type Listekilde = {
 /** Et knippe faste fordeler, der hver leses fra den første linjen på siden som treffer mønsteret. */
 type Utdragskilde = {
   program: Program;
-  utdrag: { url: string; tittel: string; mønster: RegExp; butikker: string[] }[];
+  utdrag: {
+    url: string;
+    tittel: string;
+    mønster: RegExp;
+    butikker: string[];
+    /** Hvem fordelen gjelder for, når kilden sier det et annet sted på siden enn i setningen selv. */
+    gjelder?: string;
+  }[];
 };
 
 export type Kilde = Lenkekilde | Listekilde | Utdragskilde;
@@ -171,14 +178,17 @@ export function lesListe(html: string, url: string, kilde: Omit<Listekilde, 'pro
   return rabatter;
 }
 
+/** Setter punktum når det kommer mer tekst etter, siden punktlister sjelden har det selv. */
+const avslutt = (tekst: string, mer?: string) => (mer && !/[.!?…]$/.test(tekst) ? `${tekst}.` : tekst);
+
 /** Feiler når teksten er borte. Da er siden lagt om eller fordelen avviklet, og kilden må ses over. */
-export function lesUtdrag(html: string, { url, tittel, mønster, butikker }: Utdragskilde['utdrag'][number]): RåRabatt {
+export function lesUtdrag(html: string, { url, tittel, mønster, butikker, gjelder }: Utdragskilde['utdrag'][number]): RåRabatt {
   const linje = lesLinjer(lesInnhold(cheerio.load(html), false).text()).find((l) => mønster.test(l));
   if (!linje) throw new Error(`Fant ikke teksten om «${tittel}» på ${url}`);
   // Hopper over reklamesetninger foran selve fordelen.
   const setninger = delSetninger(linje);
   const tekst = setninger.slice(Math.max(0, setninger.findIndex((s) => mønster.test(s)))).join(' ');
-  return { url: delAvSide(url, tittel), tittel, beskrivelse: forkort(tekst), verdi: finnVerdi(tekst), butikker };
+  return { url: delAvSide(url, tittel), tittel, beskrivelse: [avslutt(forkort(tekst), gjelder), gjelder].filter(Boolean).join(' '), verdi: finnVerdi(tekst), butikker };
 }
 
 export async function samle(kilde: Kilde, hent: Henter): Promise<RåRabatt[]> {
