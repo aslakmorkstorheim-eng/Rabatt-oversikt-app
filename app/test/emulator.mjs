@@ -69,7 +69,17 @@ gåTil(VED_KIWI);
 
 åpne('mine');
 // Emulatoren mangler ofte nett det første minuttet. Appen skal da prøve igjen av seg selv.
-trykk(await til('viser søkefeltet', finn(/^Søk etter forening/, 'EditText'), 150));
+// En sjelden gang kommer nettet aldri. Da slås det av og på én gang.
+let nyttNett = Date.now() + 75_000;
+const søkefelt = () => {
+  if (Date.now() > nyttNett && finn(/^Fikk ikke hentet listen$/)()) {
+    nyttNett = Infinity;
+    console.log('emulatoren mangler nett, slår det av og på');
+    for (const hva of ['disable', 'enable']) for (const nett of ['wifi', 'data']) skall('svc', nett, hva);
+  }
+  return finn(/^Søk etter forening/, 'EditText')();
+};
+trykk(await til('viser søkefeltet', søkefelt, 240));
 skall('input', 'text', 'trumf');
 trykk(await til('finner Trumf-kortet', finn(/^Trumf Kredittkort$/, 'Switch')));
 trykk(await til('har fanen «Mine valg»', finn(/^Mine valg$/)));

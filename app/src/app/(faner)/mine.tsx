@@ -58,7 +58,7 @@ function Varselvalg() {
   );
 }
 
-type Rad = { kort: Kort; tekst: string; poeng?: number; på: boolean; velg: (id: string, valgt: boolean) => void };
+type Rad = { kort: Kort; tekst: string; poeng?: number | null; på: boolean; velg: (id: string, valgt: boolean) => void };
 
 /** Trykk på navnet viser fordelene, og bryteren velger det. Uten `memo` tegnes alle radene på nytt når én slås på. */
 const Valgrad = memo(function Valgrad({ kort, tekst, poeng, på, velg }: Rad) {
@@ -79,7 +79,7 @@ type Del = { navn: string; kort: Kort[]; status: (kort: Kort) => string; childre
 /** Valgene under en overskrift. */
 function Valgliste({ navn, kort, status, children }: Del) {
   const f = useFarger();
-  const { valgte, velg, vurderinger } = useTilstand();
+  const { valgte, velg, vurderinger, vurderingPå } = useTilstand();
   return (
     <View style={stil.del}>
       <Text accessibilityRole="header" style={[stil.overskrift, { color: f.dempet }]}>
@@ -87,7 +87,14 @@ function Valgliste({ navn, kort, status, children }: Del) {
       </Text>
       <Boks>
         {kort.map((k) => (
-          <Valgrad key={k.id} kort={k} tekst={status(k)} poeng={vurderinger.get(k.id)?.poeng} på={valgte.has(k.id)} velg={velg} />
+          <Valgrad
+            key={k.id}
+            kort={k}
+            tekst={status(k)}
+            poeng={vurderingPå ? (vurderinger.get(k.id)?.poeng ?? null) : undefined}
+            på={valgte.has(k.id)}
+            velg={velg}
+          />
         ))}
         {children}
       </Boks>
