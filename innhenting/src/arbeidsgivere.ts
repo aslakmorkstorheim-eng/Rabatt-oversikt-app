@@ -37,7 +37,7 @@ export const arbeidsgivere: Kilde[] = [
   {
     program: {
       id: 'aker-solutions-stord',
-      navn: 'Velferdsforeninga Aker Solutions Stord',
+      navn: 'Aker Solutions Stord',
       url: 'https://velferd-stord.no/medlemsfordelar/rabattar-og-avtalar/',
     },
     sider: ['https://velferd-stord.no/medlemsfordelar/rabattar-og-avtalar/'],
@@ -49,7 +49,7 @@ export const arbeidsgivere: Kilde[] = [
     utelat: /\buke \d+|^tilbud til aker solutions ansatte$/i,
   },
   {
-    program: { id: 'aker-solutions-verdal', navn: 'Velferdsstiftelsen Aker Solutions i Verdal', url: 'https://www.velferdverdal.no/rabatter/' },
+    program: { id: 'aker-solutions-verdal', navn: 'Aker Solutions Verdal', url: 'https://www.velferdverdal.no/rabatter/' },
     sider: ['https://www.velferdverdal.no/rabatter/'],
     område: 'article.et_pb_post',
     overskrift: 'h2',
@@ -68,12 +68,12 @@ export const arbeidsgivere: Kilde[] = [
     ['Sammen, trening i Bergen', /^Som ansatt i Sammen, UiB/i, [], 'Lokal avtale. Ta med lønnsslipp.', /12 måneder binding:\s*Kr (\d+),-/i],
   ),
   utdrag(
-    ['uio', 'Bedriftsidrettslaget ved UiO', 'https://foreninger.uio.no/bil/medlem/'],
+    ['uio', 'Universitetet i Oslo', 'https://foreninger.uio.no/bil/medlem/'],
     ['Oslo Sportslager', /rabatt hos Oslo Sportslager/i, ['oslo-sportslager'], UIO],
     ['Torshov Sport', /rabatt hos Torshov Sport/i, ['torshov-sport'], UIO],
   ),
   utdrag(
-    ['oslo-kommune', 'Oslo kommunes bedriftsidrettslag', 'https://oslo-kommunes-bedriftsidrettslag.idrettenonline.no/next/p/87762/medlemsfordeler'],
+    ['oslo-kommune', 'Oslo kommune', 'https://oslo-kommunes-bedriftsidrettslag.idrettenonline.no/next/p/87762/medlemsfordeler'],
     ['SATS', /^Medlemmer av OKBIL som ønsker å melde seg inn i SATS/i, ['sats']],
     ['Skullerud Sport Senter, trening', /^Som OKBIL-medlem får du nå \d+ ?% rabatt/i, [], `Lokal avtale. ${OKBIL}`],
     ['Myrens Sportssenter, trening', /^OKBIL medlemmer får heretter rabatt på Myrens/i, [], 'Lokal avtale.'],
@@ -84,7 +84,7 @@ export const arbeidsgivere: Kilde[] = [
     ['Treningssentre og svømmehaller', /rabattavtaler med en rekke treningssentre/i, [], 'Lokal avtale.'],
   ),
   utdrag(
-    ['si-aktiv', 'SI aktiv, Sykehuset Innlandet', 'https://www.siaktiv.no/next/p/51143/rabattavtaler'],
+    ['si-aktiv', 'Sykehuset Innlandet', 'https://www.siaktiv.no/next/p/51143/rabattavtaler'],
     ['Alfa Sko', /^\d+ ?% rabatt ved kjøp på nettsiden/i, [], SI_AKTIV],
     ['Hafjell og Kvitfjell, heiskort for dagen', /^\d+ ?% rabatt på dagskort/i, [], SI_AKTIV],
     ['Hafjell og Kvitfjell, heiskort for sesongen', /^\d+ ?% rabatt på sesongkort/i, [], SI_AKTIV],
@@ -94,13 +94,13 @@ export const arbeidsgivere: Kilde[] = [
     ['Norse Camp, taktelt', /rabattkoden SIAKTIV/i, [], SI_AKTIV],
   ),
   utdrag(
-    ['susi', 'SUSi, Stavanger universitetssjukehus', 'https://www.susbil.no/medlemsfordeler/helsestudioavtaler/'],
+    ['susi', 'Helse Stavanger', 'https://www.susbil.no/medlemsfordeler/helsestudioavtaler/'],
     ['Balanz Treningssenter', /^Balanz Treningssenter tilbyr/i, [], SUSI, /Pris kr (\d+),- per mnd/i],
     ['BRAVE Sportssenter, trening', /^BRAVE Sportssenter tilbyr/i, [], SUSI, /Pris kr (\d+),- per mnd/i],
     ['Easyfit', /avtale med Easyfit/i, [], SUSI, /sum av (\d+),- per mnd/i],
   ),
   utdrag(
-    ['st-olavs', 'St. Olavs hospitals bedriftsidrettslag', 'https://sohobil.idrettenonline.no/'],
+    ['st-olavs', 'St. Olavs hospital', 'https://sohobil.idrettenonline.no/'],
     ['Axel Bruun Sport', /rabattordning hos Axel Bruun Sport/i, [], 'Lokal avtale.'],
   ),
   utdrag(
