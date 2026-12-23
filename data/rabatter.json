@@ -6,6 +6,10 @@
    "navn": "Fagforeninger"
   },
   {
+   "id": "arbeidsgiver",
+   "navn": "Arbeidsgiver"
+  },
+  {
    "id": "bolig",
    "navn": "Boligbyggelag og bolig"
   },
@@ -1219,6 +1223,199 @@
     "drosje"
    ],
    "gruppe": "bil-og-bat"
+  },
+  {
+   "id": "klp",
+   "navn": "KLP, ansatt i kommune eller sykehus",
+   "type": "medlemskap",
+   "programmer": [
+    "klp"
+   ],
+   "alias": [
+    "Kommunal Landspensjonskasse",
+    "pensjon",
+    "helseforetak"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "equinor",
+   "navn": "Equinor",
+   "type": "medlemskap",
+   "programmer": [
+    "equinor"
+   ],
+   "alias": [
+    "Statoil"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "aker-solutions-stord",
+   "navn": "Aker Solutions Stord",
+   "type": "medlemskap",
+   "programmer": [
+    "aker-solutions-stord"
+   ],
+   "alias": [
+    "Kværner"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "aker-solutions-verdal",
+   "navn": "Aker Solutions Verdal",
+   "type": "medlemskap",
+   "programmer": [
+    "aker-solutions-verdal"
+   ],
+   "alias": [
+    "Kværner"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "helse-bergen",
+   "navn": "Helse Bergen",
+   "type": "medlemskap",
+   "programmer": [
+    "klp"
+   ],
+   "alias": [
+    "Haukeland universitetssjukehus"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "helse-stavanger",
+   "navn": "Helse Stavanger",
+   "type": "medlemskap",
+   "programmer": [
+    "klp",
+    "susi"
+   ],
+   "alias": [
+    "Stavanger universitetssjukehus",
+    "SUS",
+    "SUSi"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "st-olavs",
+   "navn": "St. Olavs hospital",
+   "type": "medlemskap",
+   "programmer": [
+    "klp",
+    "st-olavs"
+   ],
+   "alias": [
+    "sykehus Trondheim"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "sykehuset-innlandet",
+   "navn": "Sykehuset Innlandet",
+   "type": "medlemskap",
+   "programmer": [
+    "si-aktiv"
+   ],
+   "alias": [
+    "SI aktiv"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "oslo-kommune",
+   "navn": "Oslo kommune",
+   "type": "medlemskap",
+   "programmer": [
+    "oslo-kommune"
+   ],
+   "alias": [
+    "OKBIL"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "stavanger-kommune",
+   "navn": "Stavanger kommune",
+   "type": "medlemskap",
+   "programmer": [
+    "stavanger-kommune"
+   ],
+   "alias": [],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "uib",
+   "navn": "Universitetet i Bergen",
+   "type": "medlemskap",
+   "programmer": [
+    "uib"
+   ],
+   "alias": [
+    "UiB"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "uio",
+   "navn": "Universitetet i Oslo",
+   "type": "medlemskap",
+   "programmer": [
+    "uio"
+   ],
+   "alias": [
+    "UiO"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "ntnu",
+   "navn": "NTNU",
+   "type": "medlemskap",
+   "programmer": [
+    "ntnu"
+   ],
+   "alias": [
+    "Norges teknisk-naturvitenskapelige universitet"
+   ],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "oslomet",
+   "navn": "OsloMet",
+   "type": "medlemskap",
+   "programmer": [
+    "oslomet"
+   ],
+   "alias": [],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "norconsult",
+   "navn": "Norconsult",
+   "type": "medlemskap",
+   "programmer": [
+    "norconsult"
+   ],
+   "alias": [],
+   "gruppe": "arbeidsgiver"
+  },
+  {
+   "id": "bedriftsidretten-vestland",
+   "navn": "Bedriftsidrettslag i Vestland",
+   "type": "medlemskap",
+   "programmer": [
+    "bedriftsidretten-vestland"
+   ],
+   "alias": [
+    "Bedriftsidretten",
+    "BIL Bergen"
+   ],
+   "gruppe": "arbeidsgiver"
   },
   {
    "id": "njff",
@@ -2510,6 +2707,81 @@
    "url": "https://www.agderposten.no/fordel"
   },
   {
+   "id": "equinor",
+   "navn": "Equinor",
+   "url": "http://marked.dekk1.no/ext/webpage/show.php?p=412767a81095bed164ad5643ecaf868bc00816c&EMTID=ca2c668ada0373fe9fad"
+  },
+  {
+   "id": "aker-solutions-stord",
+   "navn": "Velferdsforeninga Aker Solutions Stord",
+   "url": "https://velferd-stord.no/medlemsfordelar/rabattar-og-avtalar/"
+  },
+  {
+   "id": "aker-solutions-verdal",
+   "navn": "Velferdsstiftelsen Aker Solutions i Verdal",
+   "url": "https://www.velferdverdal.no/rabatter/"
+  },
+  {
+   "id": "klp",
+   "navn": "KLP",
+   "url": "https://www.klp.no/medlemsfordeler"
+  },
+  {
+   "id": "uib",
+   "navn": "Universitetet i Bergen",
+   "url": "https://sammen.no/no/trening/finn-medlemskap"
+  },
+  {
+   "id": "uio",
+   "navn": "Bedriftsidrettslaget ved UiO",
+   "url": "https://foreninger.uio.no/bil/medlem/"
+  },
+  {
+   "id": "oslo-kommune",
+   "navn": "Oslo kommunes bedriftsidrettslag",
+   "url": "https://oslo-kommunes-bedriftsidrettslag.idrettenonline.no/next/p/87762/medlemsfordeler"
+  },
+  {
+   "id": "stavanger-kommune",
+   "navn": "Stavanger kommune",
+   "url": "https://www.stavanger.kommune.no/jobb-i-stavanger-kommune/fordeler-for-ansatte-i-stavanger-kommune/"
+  },
+  {
+   "id": "si-aktiv",
+   "navn": "SI aktiv, Sykehuset Innlandet",
+   "url": "https://www.siaktiv.no/next/p/51143/rabattavtaler"
+  },
+  {
+   "id": "susi",
+   "navn": "SUSi, Stavanger universitetssjukehus",
+   "url": "https://www.susbil.no/medlemsfordeler/helsestudioavtaler/"
+  },
+  {
+   "id": "st-olavs",
+   "navn": "St. Olavs hospitals bedriftsidrettslag",
+   "url": "https://sohobil.idrettenonline.no/"
+  },
+  {
+   "id": "ntnu",
+   "navn": "NTNU",
+   "url": "https://i.ntnu.no/wiki/-/wiki/Norsk/Ansattgoder+og+fordeler"
+  },
+  {
+   "id": "oslomet",
+   "navn": "OsloMet",
+   "url": "https://ansatt.oslomet.no/trening"
+  },
+  {
+   "id": "norconsult",
+   "navn": "Norconsult",
+   "url": "https://nobil.norconsult.com/next/blog/post/267837/rabattavtale-med-bruce-studios"
+  },
+  {
+   "id": "bedriftsidretten-vestland",
+   "navn": "Bedriftsidretten Vestland",
+   "url": "https://vestland.bedriftsidretten.no/home/index.rails?pid=40230"
+  },
+  {
    "id": "lofavor",
    "navn": "LOfavør",
    "url": "https://www.lofavor.no"
@@ -3164,6 +3436,81 @@
   {
    "programId": "agderposten",
    "sistHentet": "2026-12-22T16:52:58.769Z",
+   "feil": null
+  },
+  {
+   "programId": "equinor",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "aker-solutions-stord",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "aker-solutions-verdal",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "klp",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "uib",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "uio",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "oslo-kommune",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "stavanger-kommune",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "si-aktiv",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "susi",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "st-olavs",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "ntnu",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "oslomet",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "norconsult",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
+   "feil": null
+  },
+  {
+   "programId": "bedriftsidretten-vestland",
+   "sistHentet": "2026-12-23T09:38:19.794Z",
    "feil": null
   },
   {
@@ -43757,6 +44104,1076 @@
    "url": "https://www.agderposten.no/fordel/i/gkxbL5",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "equinor-539cbeb79c",
+   "programId": "equinor",
+   "butikker": [],
+   "tittel": "Dekk1, dekk",
+   "beskrivelse": "8% rabatt på butikkpris - Gjelder alle dekk. Vis Equinor ID-kort.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 8,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bil",
+   "url": "http://marked.dekk1.no/ext/webpage/show.php?p=412767a81095bed164ad5643ecaf868bc00816c&EMTID=ca2c668ada0373fe9fad#dekk1-dekk",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "equinor-c12fb9453d",
+   "programId": "equinor",
+   "butikker": [],
+   "tittel": "Dekk1, felger",
+   "beskrivelse": "8% rabatt på butikkpris - Gjelder alle felger. Vis Equinor ID-kort.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 8,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bil",
+   "url": "http://marked.dekk1.no/ext/webpage/show.php?p=412767a81095bed164ad5643ecaf868bc00816c&EMTID=ca2c668ada0373fe9fad#dekk1-felger",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "equinor-832ebeed59",
+   "programId": "equinor",
+   "butikker": [],
+   "tittel": "Dekk1, dekkhotell",
+   "beskrivelse": "10% rabatt på butikkpris - Dekkhotell. Vis Equinor ID-kort.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bil",
+   "url": "http://marked.dekk1.no/ext/webpage/show.php?p=412767a81095bed164ad5643ecaf868bc00816c&EMTID=ca2c668ada0373fe9fad#dekk1-dekkhotell",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-0329c6e987",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Avtale med Peppes PIZZA på Stord",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "mat",
+   "url": "https://velferd-stord.no/rabattar/avtale-med-peppes-pa-stord/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-56ee4cb621",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Avtale med MOVA",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://velferd-stord.no/rabattar/avtale-med-mova/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-c085548399",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Leirvik Kebab AS",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "mat",
+   "url": "https://velferd-stord.no/rabattar/leirvik-kebab/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-af2710d87d",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Ny avtale med Loxam Ramirent",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://velferd-stord.no/rabattar/ny-avtale-med-loxam-ramirent/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-524ce2f0ee",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Vågen`s KeyTech AS",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://velferd-stord.no/rabattar/vagens-keytech-as/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-b869b32ce4",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Energy-Fitnes Stord",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://velferd-stord.no/rabattar/energy-fitnes/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-b2ccdfb55c",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "SKY Fitnes Stord",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://velferd-stord.no/rabattar/sky-fitnes-stord/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-c4b564f77f",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Ansatt avtale med Stord Dekkservice",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://velferd-stord.no/rabattar/ansatt-avtale-med-stord-dekkservice/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-27a6730e09",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "XL-Bygg Valvatne",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://velferd-stord.no/rabattar/xl-bygg-valvatne/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-d159c77ff6",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Velvære Frisør",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "helse",
+   "url": "https://velferd-stord.no/rabattar/velvaere-frisor/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-ab22e88d24",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Tools",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://velferd-stord.no/rabattar/tools/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-7b48d73ab6",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Tilbud til Aker Solutions ansatte fra Stord Sauna",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://velferd-stord.no/rabattar/tilbud-til-aker-solutions-ansatte-fra-stord-sauna/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-f17ce4b398",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Tilbud fra SkyFitness Bømlo",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://velferd-stord.no/rabattar/tilbud-fra-skyfitness-bomlo/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-dd79d0c582",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Sunnhordland fasadevask",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://velferd-stord.no/rabattar/sunnhordland-fasadevask/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-025f391ff5",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Stord Lagerhotell",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "hotell",
+   "url": "https://velferd-stord.no/rabattar/stord-lagerhotell/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-179ead431d",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Skyfitness",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://velferd-stord.no/rabattar/skyfitnes/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-6a45cebba3",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Rabatt hos Smil Tannhelsesenter",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "helse",
+   "url": "https://velferd-stord.no/rabattar/rabatt-hos-smil-tannhelsesenter/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-3bd20b6c37",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Rabatt hos May Design Frisør & velvære",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "helse",
+   "url": "https://velferd-stord.no/rabattar/rabatt-hos-may-design-frisor-velvaere/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-ea4a8e1ebd",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Rabatt avtale hos Cut`n go stord",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://velferd-stord.no/rabattar/rabatt-avtale-hos-cutn-go-stord/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-818f28265d",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Nytt tilbud fra XL bygg",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://velferd-stord.no/rabattar/nytt-tilbud-fra-xl-bygg/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-cf38869c80",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Megavask AS",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://velferd-stord.no/rabattar/megavask-as/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-d37fe42e1e",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Få 20 % rabatt på EL-billadere hos Helgevold",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://velferd-stord.no/rabattar/fa-20-rabatt-pa-el-billadere-hos-helgevold/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-f54da30684",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "El-bil ladere & Installasjon",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://velferd-stord.no/rabattar/el-bil-ladere-installasjon/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-61d9f6e3b7",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "B3 Helse",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "helse",
+   "url": "https://velferd-stord.no/rabattar/b3-helse/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-e9b1e93a7d",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Avtale med Fitnessinvest",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://velferd-stord.no/rabattar/avtale-med-fitnessinvest/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-a3bc5daa28",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "Avtale med aritec & STORD Rørleggerforetning",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://velferd-stord.no/rabattar/avtale-med-aritec-stord-rorleggerforetning/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-stord-df9c117f9b",
+   "programId": "aker-solutions-stord",
+   "butikker": [],
+   "tittel": "25% rabatt på leie av lifter",
+   "beskrivelse": "Lokal avtale på Stord. Åpne siden for å se hele avtalen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://velferd-stord.no/rabattar/7946/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-e0805d0cc6",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Rabatt for ansatte – EVO",
+   "beskrivelse": "Link til rabattert pris: Fast lav pris med bedriftsavtale • EVO. Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://www.velferdverdal.no/rabatt-for-ansatte-evo/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-f58658034e",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "YX Verdal – rabatt",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://www.velferdverdal.no/yx-verdal/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-c1d6404f4d",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Bygger’n Verdal",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://www.velferdverdal.no/byggern-verdal/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-c25003cf3c",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Bjørns Trafikkskole",
+   "beskrivelse": "15% Rabatt på all føreropplæring i klassene B og BE. Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://www.velferdverdal.no/bjorns-trafikkskole/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-980070177d",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Svømmehall",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://www.velferdverdal.no/svommehall/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-49db1d2e36",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Parkeringsavtale med Sandfærhus Parkering",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "reise",
+   "url": "https://www.velferdverdal.no/parkeringsavtale-med-sandfaerhus-parkering-2022-24/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-007240f85e",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Fagmøbler",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "hjem",
+   "url": "https://www.velferdverdal.no/241142/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-f2ce2f2763",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Sprek – rabatt",
+   "beskrivelse": "https://sprek.treningssenter.no/bli-medlem/. Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://www.velferdverdal.no/trening/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-bf9c859a8b",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Intersport Magneten",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://www.velferdverdal.no/intersport-magneten/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-9f7c4a4136",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "25% på brilleinnfatninger på Interoptik Verdal",
+   "beskrivelse": "Privat-rabatt for ansatte i Aker Verdal: 25% rabatt på brilleinnfatninger. (Gjelder komplett brille, kan ikke kombineres med andre rabatt/tilbud). Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "helse",
+   "url": "https://www.velferdverdal.no/25-pa-brilleinnfatninger-pa-interoptik-verdal/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-18adaeb141",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Garret Gym",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://www.velferdverdal.no/240823/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-6ea2a10651",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Spinneriet",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://www.velferdverdal.no/240384/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-3a97ce3d89",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Tools",
+   "beskrivelse": "Tools – Leverandør av verktøy, maskiner og personlig verneutstyr. Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://www.velferdverdal.no/240283/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-42c0d20102",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "UMAS: 20% på all utleie",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://www.velferdverdal.no/20-pa-umas-utleie/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-43e65eb09c",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Verdal Last og Buss",
+   "beskrivelse": "10% på fastjobber (PKK og dekkhotell), arbeidstimer og alle deler som handles via vår hovedleverandør. 20% på servicedeler, olje og batteri. Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "reise",
+   "url": "https://www.velferdverdal.no/rabatt-pa-3/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-98a8fbe2ef",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "20% på alle varer* til ordinær pris på InterSport Verdal",
+   "beskrivelse": "Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://www.velferdverdal.no/20-pa-alle-varer-til-ordinaer-pris-pa-intersport-verdal/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-04e1b7d663",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Tilbud på dekk og service/bilservice på Vianor Verdal",
+   "beskrivelse": "Service dekk og bil, dekkhotell, Meca deler m.m. Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://www.velferdverdal.no/rabatt-pa-2/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "aker-solutions-verdal-0761af0e1e",
+   "programId": "aker-solutions-verdal",
+   "butikker": [],
+   "tittel": "Rabatt på kjente merker fra NavaSport Verdal",
+   "beskrivelse": "Karti Traa, Dæhlie, Swixm Haglöfs m.m. Lokal avtale i Verdal. Åpne siden for å se hele avtalen.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "sport",
+   "url": "https://www.velferdverdal.no/rabatt-pa/",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "klp-d03648bbbc",
+   "programId": "klp",
+   "butikker": [],
+   "tittel": "KLP Forsikring",
+   "beskrivelse": "Som medlem i KLP får du alltid vår beste pris på forsikring. Gjelder deg som har pensjonen din i KLP.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bank",
+   "url": "https://www.klp.no/medlemsfordeler#klp-forsikring",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "klp-0cb0540d2f",
+   "programId": "klp",
+   "butikker": [],
+   "tittel": "KLP Banken, boliglån og sparekonto",
+   "beskrivelse": "Som medlem i KLP får du tilgang til ulike sparekontoer, boliglån og andre dagligbanktjenester til veldig gode priser i KLP Banken. Gjelder deg som har pensjonen din i KLP.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bank",
+   "url": "https://www.klp.no/medlemsfordeler#klp-banken-boliglån-og-sparekonto",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "uib-2fdff44b67",
+   "programId": "uib",
+   "butikker": [],
+   "tittel": "Sammen, trening i Bergen",
+   "beskrivelse": "Som ansatt i Sammen, UiB, BI, og Fagskolen Hordaland har du mulighet til å kjøpe et rimeligere avtalegiromedlemskap. Medlemskapet gir deg tilgang til alle våre sentre. Lokal avtale. Ta med lønnsslipp.",
+   "verdi": null,
+   "pris": "Pris 259 kr/md.",
+   "kategori": "trening",
+   "url": "https://sammen.no/no/trening/finn-medlemskap#sammen-trening-i-bergen",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "uio-95789d8f11",
+   "programId": "uio",
+   "butikker": [
+    "oslo-sportslager"
+   ],
+   "tittel": "Oslo Sportslager",
+   "beskrivelse": "Mot å vise fram gyldig UiO ansattkort eller medlemskort får du rabatt hos Oslo Sportslager, Torggata 20. Her har vi 15% rabatt. Tilbudet gjelder ikke allerede rabatterte varer. Vis ansattkort fra UiO.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "sport",
+   "url": "https://foreninger.uio.no/bil/medlem/#oslo-sportslager",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "uio-53fa572b83",
+   "programId": "uio",
+   "butikker": [
+    "torshov-sport"
+   ],
+   "tittel": "Torshov Sport",
+   "beskrivelse": "Mot å vise fram gyldig UiO ansattkort eller medlemskort får du rabatt hos Torshov Sport, Vogts gate 70. Vi har 15-20% rabatt, bortsett fra sykler og fiskeutstyr hvor du får 10% rabatt. Tilbudet gjelder ikke allerede rabatterte varer. Tilbudet gjelder i alle Torshov sport sine … Vis ansattkort fra UiO.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "sport",
+   "url": "https://foreninger.uio.no/bil/medlem/#torshov-sport",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "oslo-kommune-a31cc98a6f",
+   "programId": "oslo-kommune",
+   "butikker": [
+    "sats"
+   ],
+   "tittel": "SATS",
+   "beskrivelse": "Medlemmer av OKBIL som ønsker å melde seg inn i SATS eller oppgradere sitt eksisterende medlemskap, får 20 % rabatt. Rabatten er gjeldende ned til minsteprisen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://oslo-kommunes-bedriftsidrettslag.idrettenonline.no/next/p/87762/medlemsfordeler#sats",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "oslo-kommune-a3ea3eb58b",
+   "programId": "oslo-kommune",
+   "butikker": [],
+   "tittel": "Skullerud Sport Senter, trening",
+   "beskrivelse": "Som OKBIL-medlem får du nå 10 % rabatt* på medlemskap! Lokal avtale. Gjelder medlemmer av Oslo kommunes bedriftsidrettslag.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "sport",
+   "url": "https://oslo-kommunes-bedriftsidrettslag.idrettenonline.no/next/p/87762/medlemsfordeler#skullerud-sport-senter-trening",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "oslo-kommune-349a18acc1",
+   "programId": "oslo-kommune",
+   "butikker": [],
+   "tittel": "Myrens Sportssenter, trening",
+   "beskrivelse": "OKBIL medlemmer får heretter rabatt på Myrens Sportssenter som har åtte squashbaner. Lokal avtale.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://oslo-kommunes-bedriftsidrettslag.idrettenonline.no/next/p/87762/medlemsfordeler#myrens-sportssenter-trening",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "stavanger-kommune-2c66c0d471",
+   "programId": "stavanger-kommune",
+   "butikker": [],
+   "tittel": "HjemJobbHjem, buss, tog og båt",
+   "beskrivelse": "Du får tilbud om å kjøpe HjemJobbHjem-billetten. Dette er et rabattert månedskort som gjelder på buss, tog, buss og båtruter. Som ansatt i kommunen kan du også bruke bysyklene gratis. Lokal avtale.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "reise",
+   "url": "https://www.stavanger.kommune.no/jobb-i-stavanger-kommune/fordeler-for-ansatte-i-stavanger-kommune/#hjemjobbhjem-buss-tog-og-båt",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "stavanger-kommune-7beb25cb9b",
+   "programId": "stavanger-kommune",
+   "butikker": [],
+   "tittel": "Treningssentre og svømmehaller",
+   "beskrivelse": "Stavanger kommune har rabattavtaler med en rekke treningssentre. Som ansatt kan du også kjøpe Stavangerkortet (årskort) som gir deg adgang til kommunens svømmehaller til rabattert pris. Lokal avtale.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://www.stavanger.kommune.no/jobb-i-stavanger-kommune/fordeler-for-ansatte-i-stavanger-kommune/#treningssentre-og-svømmehaller",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "si-aktiv-f4de69a921",
+   "programId": "si-aktiv",
+   "butikker": [],
+   "tittel": "Alfa Sko",
+   "beskrivelse": "35% rabatt ved kjøp på nettsiden. Rabatten gjelder for medlemmet ved bestilling online, bruk nettsiden www.alfa.no. Rabattkode: ALFASILBIL. Gjelder medlemmer av SI aktiv.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 35,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "klaer",
+   "url": "https://www.siaktiv.no/next/p/51143/rabattavtaler#alfa-sko",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "si-aktiv-afae07fb0d",
+   "programId": "si-aktiv",
+   "butikker": [],
+   "tittel": "Hafjell og Kvitfjell, heiskort for dagen",
+   "beskrivelse": "15 % rabatt på dagskort. Gjelder medlemmer av SI aktiv.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.siaktiv.no/next/p/51143/rabattavtaler#hafjell-og-kvitfjell-heiskort-for-dagen",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "si-aktiv-bbf0aa0953",
+   "programId": "si-aktiv",
+   "butikker": [],
+   "tittel": "Hafjell og Kvitfjell, heiskort for sesongen",
+   "beskrivelse": "10 % rabatt på sesongkort. Gjelder medlemmer av SI aktiv.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.siaktiv.no/next/p/51143/rabattavtaler#hafjell-og-kvitfjell-heiskort-for-sesongen",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "si-aktiv-da1e08fb94",
+   "programId": "si-aktiv",
+   "butikker": [],
+   "tittel": "Hafjell og Kvitfjell, heiskort sommer",
+   "beskrivelse": "15 % rabatt på heiskort sommer. Gjelder medlemmer av SI aktiv.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.siaktiv.no/next/p/51143/rabattavtaler#hafjell-og-kvitfjell-heiskort-sommer",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "si-aktiv-c3f156ca34",
+   "programId": "si-aktiv",
+   "butikker": [],
+   "tittel": "Sport 1 i Innlandet",
+   "beskrivelse": "15% på veiledende priser. Lokal avtale. Gjelder medlemmer av SI aktiv.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "sport",
+   "url": "https://www.siaktiv.no/next/p/51143/rabattavtaler#sport-1-i-innlandet",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "si-aktiv-e37a6a371d",
+   "programId": "si-aktiv",
+   "butikker": [],
+   "tittel": "Espern treningssenter, Hamar",
+   "beskrivelse": "Avtalegirokontrakt med 12 mnd binding: 20% rabatt på ordinær pris (659,-). Lokal avtale. Gjelder medlemmer av SI aktiv.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://www.siaktiv.no/next/p/51143/rabattavtaler#espern-treningssenter-hamar",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "si-aktiv-d2e1f566b2",
+   "programId": "si-aktiv",
+   "butikker": [],
+   "tittel": "Norse Camp, taktelt",
+   "beskrivelse": "Ved å benytte rabattkoden SIAKTIV3000 gir vi 3.000,- i rabatt på alle våre taktelt modeller. Rabatten gjelder også om teltet skulle være på tilbud. Gjelder medlemmer av SI aktiv.",
+   "verdi": {
+    "enhet": "kroner",
+    "tall": 3000,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "annet",
+   "url": "https://www.siaktiv.no/next/p/51143/rabattavtaler#norse-camp-taktelt",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "susi-726923832d",
+   "programId": "susi",
+   "butikker": [],
+   "tittel": "Balanz Treningssenter",
+   "beskrivelse": "Balanz Treningssenter tilbyr medlemmer i SUSi følgende: Pris kr 308,- per mnd. En gratis prøveuke. Gratis oppsett av treningsopplegg hvis ønskelig. Rabattert pris på massasjebehandling kr 400 for 30 min, og 20 % rabatt på pt-timer. Lokal avtale. Gjelder medlemmer av bedriftsidrettslaget SUSi.",
+   "verdi": null,
+   "pris": "Pris 308 kr/md.",
+   "kategori": "trening",
+   "url": "https://www.susbil.no/medlemsfordeler/helsestudioavtaler/#balanz-treningssenter",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "susi-facb324461",
+   "programId": "susi",
+   "butikker": [],
+   "tittel": "BRAVE Sportssenter, trening",
+   "beskrivelse": "BRAVE Sportssenter tilbyr alle SUSi medlemmer følgende: Pris kr 389,- per mnd uten bindingstid (alt inkludert). Verdikupong på 100kr hos Brune og Blid og 10 % rabatt hos HUD - Han og Henne, får ved inmelding hos BRAVE Sportssenter. Lokal avtale. Gjelder medlemmer av bedriftsidrettslaget SUSi.",
+   "verdi": null,
+   "pris": "Pris 389 kr/md.",
+   "kategori": "trening",
+   "url": "https://www.susbil.no/medlemsfordeler/helsestudioavtaler/#brave-sportssenter-trening",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "susi-6e9de9ec8a",
+   "programId": "susi",
+   "butikker": [],
+   "tittel": "Easyfit",
+   "beskrivelse": "Nå er det inngått en spenstig avtale med Easyfit for den nette sum av 189,- per mnd uten ekstra omkostninger.Vi har åpent alle dager i året mellom 05-24. Lokal avtale. Gjelder medlemmer av bedriftsidrettslaget SUSi.",
+   "verdi": null,
+   "pris": "Pris 189 kr/md.",
+   "kategori": "trening",
+   "url": "https://www.susbil.no/medlemsfordeler/helsestudioavtaler/#easyfit",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "st-olavs-abf28549ee",
+   "programId": "st-olavs",
+   "butikker": [],
+   "tittel": "Axel Bruun Sport",
+   "beskrivelse": "I tillegg til rabattordning hos Axel Bruun Sport, som alle St. Olavs ansatte har tilgang på, får bedriftsidrettslaget medlemmer tilgang til en rabattkode hos Vertical Playground (VPG). Lokal avtale.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "sport",
+   "url": "https://sohobil.idrettenonline.no/#axel-bruun-sport",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "ntnu-24ff43acc0",
+   "programId": "ntnu",
+   "butikker": [],
+   "tittel": "Trondheim Symfoniorkester",
+   "beskrivelse": "Trondheim Symfoniorkester - Rabatterte billetter på et utvalg av TSO sine konserter. Lokal avtale.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://i.ntnu.no/wiki/-/wiki/Norsk/Ansattgoder+og+fordeler#trondheim-symfoniorkester",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "oslomet-37a0be2df8",
+   "programId": "oslomet",
+   "butikker": [],
+   "tittel": "Friskis & Svettis",
+   "beskrivelse": "OsloMet har avtale med Friskis & Svettis med en rabatt avtale på 15 prosent avslag på medlemskapet.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://ansatt.oslomet.no/trening#friskis-svettis",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "norconsult-8fd04a1dd9",
+   "programId": "norconsult",
+   "butikker": [],
+   "tittel": "Bruce Studios",
+   "beskrivelse": "Rabattavtalen gir mulighet til å prøve Bruce Studios gratis i 14 dager, samt en 20% rabatt på alle medlemskap.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "trening",
+   "url": "https://nobil.norconsult.com/next/blog/post/267837/rabattavtale-med-bruce-studios#bruce-studios",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
+  },
+  {
+   "id": "bedriftsidretten-vestland-157e40ccb0",
+   "programId": "bedriftsidretten-vestland",
+   "butikker": [],
+   "tittel": "Sammen, trening i Bergen",
+   "beskrivelse": "Per måned med binding: Kr 399,- (12.mnd binding) (ord.pris kr. 499,-). Lokal avtale.",
+   "verdi": null,
+   "pris": "Pris 399 kr/md.",
+   "kategori": "trening",
+   "url": "https://vestland.bedriftsidretten.no/home/index.rails?pid=40230#sammen-trening-i-bergen",
+   "førstSett": "2026-12-23",
+   "sistEndret": "2026-12-23"
   },
   {
    "id": "lofavor-008615928a",

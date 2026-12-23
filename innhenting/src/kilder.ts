@@ -1,3 +1,4 @@
+import { arbeidsgivere } from './arbeidsgivere.ts';
 import { medlemskap } from './medlemskap.ts';
 import type { Kilde } from './samle.ts';
 
@@ -51,6 +52,7 @@ export const kilder: Kilde[] = [
     utelat: /\/(aktuelle-fordeler|kalender|julekalender-[^/]+)$/,
   },
   ...medlemskap,
+  ...arbeidsgivere,
 
   // Fagforeninger: felles avtaler for hovedorganisasjonene
   {

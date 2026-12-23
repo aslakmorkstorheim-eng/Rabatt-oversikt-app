@@ -51,6 +51,9 @@ Brukeren velger kort og medlemskap. Hvert valg gir rabattene fra én eller flere
 | Tekna, NITO, Econa, Juristforbundet, Finansforbundet | Forbundets egne sider |
 | Lederne, Farmaceutene, Norsk Journalistlag, Jordmorforeningen, Filmforbundet, Skuespillerforbundet, Norske Dansekunstnere | Forbundets egne sider |
 | NOF, Flygerforbundet, Manuellterapeutforeningen, YTF, SAFE, BFO, Ergoterapeutforbundet, Logopedforbundet, Arkitektenes fagforbund | Forbundets egne sider i tillegg til LOfavør, YS, Unio eller Akademikerne Pluss |
+| Equinor, Aker Solutions (Stord og Verdal), Oslo og Stavanger kommune, Sykehuset Innlandet, Helse Stavanger, St. Olavs hospital, UiB, UiO, NTNU, OsloMet, Norconsult | Åpne sider hos arbeidsgiveren, velferdsforeningen, bedriftsidrettslaget eller butikken |
+| KLP, Helse Bergen, Helse Stavanger, St. Olavs hospital | Medlemsfordelene til KLP |
+| Bedriftsidrettslag i Vestland | Bedriftsidretten Vestland |
 | OBOS, Vebl, Usbl, TOBB, Bate, BORI, NBBO, BONORD, ABBL, LABO | Lagets egne sider |
 | 18 andre boligbyggelag, fra Bosør til Rjukan og Tinn | Fordeler for medlemmer (fordelerformedlemmer.no) |
 | Huseierne, Norges Hytteforbund | Egne sider |
@@ -98,12 +101,15 @@ med enkelte punkter fra [OpenStreetMap](https://www.openstreetmap.org/copyright)
 
 **Ny rabattkilde:** legg den til i `innhenting/src/kilder.ts`, og la et valg i `innhenting/src/kort.ts` peke på
 den. Kjør `npm run hent` og se over resultatet. Boligbyggelag, foreninger, kundeklubber og aviser står i
-`innhenting/src/medlemskap.ts`. En kilde beskrives på én av fire måter:
+`innhenting/src/medlemskap.ts`, og arbeidsgivere i `innhenting/src/arbeidsgivere.ts`. En kilde beskrives på én av fire måter:
 
 - `start` og `lenke`: en oversikt som lenker til én side per fordel.
 - `sider`: alle fordelene står på samme side, delt med overskrifter.
 - `boligbyggelag`: koden til et lag på fordelerformedlemmer.no.
 - `utdrag`: enkeltsetninger på navngitte sider. Kilden melder feil hvis setningen forsvinner.
+
+Arbeidsgivere er bare med når rabattene står på åpne sider. Innhold fra et intranett skal ikke legges inn, siden både
+koden og datafilen er offentlige.
 
 Med de tre første kommer nye fordeler hos kilden med av seg selv neste natt, og fjernede forsvinner. `utdrag` følger bare
 fordelene som er lagt inn, og brukes der siden ikke lar seg dele opp.
