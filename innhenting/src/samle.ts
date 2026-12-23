@@ -46,6 +46,11 @@ type Listekilde = {
   skill?: string;
   /** Sant når hvert område er et kort med lenke til fordelens egen side. */
   lenker?: boolean;
+  /**
+   * Settes når listen er lokale avtaler, og legges til i beskrivelsen. Da kommer alle med, også de som bare har satsen
+   * i et bilde, og de kobles ikke til kjeder: Intersport i Verdal er ikke alle Intersport-butikker.
+   */
+  lokal?: string;
 };
 
 /** Et knippe faste fordeler, der hver leses fra den første linjen på siden som treffer mønsteret. */
@@ -58,6 +63,8 @@ type Utdragskilde = {
     butikker: string[];
     /** Hvem fordelen gjelder for, når kilden sier det et annet sted på siden enn i setningen selv. */
     gjelder?: string;
+    /** Månedsprisen for ansatte, når fordelen er en pris og prosentene i teksten gjelder noe annet. Leses etter linjen. */
+    månedspris?: RegExp;
   }[];
 };
 
@@ -262,16 +269,18 @@ export function lesListe(html: string, url: string, kilde: Omit<Listekilde, 'pro
     const tittel = rensTittel(overskrift ?? '');
     // Noen lister har publiseringsdatoen klistret foran teksten: «16.01.202015% rabatt».
     const linjer = alle.map((l) => l.replace(/^\d{2}\.\d{2}\.\d{4}/, '').trim()).filter((l) => l && !/^logg inn\b/i.test(l));
-    if (!tittel || IKKE_FORDEL.test(tittel) || kilde.utelat?.test(tittel) || ![tittel, ...linjer].some((l) => RABATTORD.test(l))) continue;
+    // Kort uten overskrift begynner med lenken sin.
+    if (!tittel || /^les mer$/i.test(tittel) || IKKE_FORDEL.test(tittel) || kilde.utelat?.test(tittel) || !(kilde.lokal || [tittel, ...linjer].some((l) => RABATTORD.test(l)))) continue;
     const tekst = linjer.filter((l) => l.length > 20);
     const beskrivelse = tekst.find((l) => finnVerdi(l)) ?? tekst.find((l) => RABATTORD.test(l)) ?? tekst[0] ?? '';
     const verdi = finnVerdi([tittel, ...linjer].join('\n'));
     rabatter.push({
       url: lenke ?? delAvSide(url, tittel),
       tittel,
-      beskrivelse: forkort(beskrivelse),
+      beskrivelse: [beskrivelse && avslutt(forkort(beskrivelse), kilde.lokal), kilde.lokal].filter(Boolean).join(' '),
       verdi,
       pris: verdi ? null : finnPris([tittel, ...linjer].join('\n')),
+      ...(kilde.lokal && { butikker: [] }),
     });
   }
   return rabatter;
@@ -284,19 +293,22 @@ const SKJULT_ADRESSE = /\[email\s+protected\]|e-postadressen er beskyttet|aktive
 const avslutt = (tekst: string, mer?: string) => (mer && !/[.!?…:;,]$/.test(tekst) ? `${tekst}.` : tekst);
 
 /** Feiler når teksten er borte. Da er siden lagt om eller fordelen avviklet, og kilden må ses over. */
-export function lesUtdrag(html: string, { url, tittel, mønster, butikker, gjelder }: Utdragskilde['utdrag'][number]): RåRabatt {
-  const linje = lesLinjer(lesInnhold(cheerio.load(html), false).text()).find((l) => mønster.test(l));
+export function lesUtdrag(html: string, { url, tittel, mønster, butikker, gjelder, månedspris }: Utdragskilde['utdrag'][number]): RåRabatt {
+  const linjer = lesLinjer(lesInnhold(cheerio.load(html), false).text());
+  const linje = linjer.find((l) => mønster.test(l));
   if (!linje) throw new Error(`Fant ikke teksten om «${tittel}» på ${url}`);
   // Hopper over reklamesetninger foran selve fordelen.
   const setninger = delSetninger(linje).filter((s) => !SKJULT_ADRESSE.test(s));
   const tekst = setninger.slice(Math.max(0, setninger.findIndex((s) => mønster.test(s)))).join(' ');
-  const verdi = finnVerdi(tekst);
+  const kroner = månedspris?.exec(linjer.slice(linjer.indexOf(linje)).join('\n'))?.[1];
+  if (månedspris && !kroner) throw new Error(`Fant ikke prisen til «${tittel}» på ${url}`);
+  const verdi = kroner ? null : finnVerdi(tekst);
   return {
     url: delAvSide(url, tittel),
     tittel,
     beskrivelse: [avslutt(forkort(tekst), gjelder), gjelder].filter(Boolean).join(' '),
     verdi,
-    pris: verdi ? null : finnPris(tekst),
+    pris: kroner ? `Pris ${kroner} kr/md.` : verdi ? null : finnPris(tekst),
     butikker,
   };
 }

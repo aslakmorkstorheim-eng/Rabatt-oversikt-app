@@ -34,7 +34,7 @@ const REGLER: (Kategori & { ord: string })[] = [
   {
     id: 'trening',
     navn: 'Trening',
-    ord: `trening|treningssenter|*trening!|gym!|gym-|gymgrossisten|gymshark|fitness|yoga|*yoga!|pilates|sats!|evo!|evo-
+    ord: `trening|treningssenter|*trening!|gym!|gym-|gymgrossisten|gymshark|fitnes|sky fitnes|*fitness!|friskis|bruce studios|squash|spinneriet|yoga|*yoga!|pilates|sats!|evo!|evo-
       fresh fitness|family sports|crossfit|personlig trener|svømmehall|svømming|svømmekurs|actic|3t!|spenst|sprek!
       mudo|kampsport|treningsutstyr|padel|*padel!|hitpadel|avancia|puls!|naardic|house of movement|gymo!
       proteinfabrikken|frontline academy|kraft sportssenter|aktiv365`,
@@ -83,7 +83,7 @@ const REGLER: (Kategori & { ord: string })[] = [
     id: 'bil',
     navn: 'Bil, båt og drivstoff',
     ord: `bil!|bil-|*bil!|biler|bilen|bilrabatt|bilpleie|bilvask|bilverksted|verksted|*verksted!|bildeler|bilglass
-      bilskade|bilsikring|karosseri|servicebil|carwash|vaskegate|dekk!|dekk-|dekkhotell|dekkspesialist|ringdekk
+      bilskade|bilsikring|karosseri|servicebil|carwash|vaskegate|dekk!|dekk-|dekkservice|*megavask|dekkhotell|dekkspesialist|ringdekk
       vinterdekk|sommerdekk|felger|hjulskift|drivstoff|bensin|diesel|lading!|*lading!|hurtiglading|ladebrikke|elbil
       motorsykkel|mc!|mc-|moped|atv!|trafikkskole|kjøreopplæring|kjøreskole|kjørebok|førerkort|teoriprøve
       bestått.no|øvingsbane|glattkjøring|trackday|veihjelp|viking kontroll|bilberging|skiltsøknad|frontrute|båt

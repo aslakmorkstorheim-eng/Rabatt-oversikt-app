@@ -15,6 +15,7 @@ const forsikring = medEgenKilde('forsikring');
 /** Overskriftene på «Mine fordeler», i den rekkefølgen de vises. Forbund, forsikring og kredittkort bruker typen sin. */
 export const grupper: Gruppe[] = [
   { id: 'fagforening', navn: 'Fagforeninger' },
+  { id: 'arbeidsgiver', navn: 'Arbeidsgiver' },
   { id: 'bolig', navn: 'Boligbyggelag og bolig' },
   { id: 'bil-og-bat', navn: 'Bil og båt' },
   { id: 'friluft', navn: 'Friluft og idrett' },
@@ -229,6 +230,26 @@ export const kort: Kort[] = [
     ['lmk', 'LMK, motorhistoriske klubber', null, 'veteranbil'],
     ['amcar', 'AMCAR', null, 'American Car Club'],
     ['taxiforbundet', 'Norges Taxiforbund', null, 'drosje'],
+  ),
+  // Ansatte i helseforetakene her har pensjonen i KLP. Bare arbeidsgivere med åpne rabatter er med.
+  ...medlemskap(
+    'arbeidsgiver',
+    ['klp', 'KLP, ansatt i kommune eller sykehus', null, 'Kommunal Landspensjonskasse', 'pensjon', 'helseforetak'],
+    ['equinor', 'Equinor', null, 'Statoil'],
+    ['aker-solutions-stord', 'Aker Solutions Stord', null, 'Kværner'],
+    ['aker-solutions-verdal', 'Aker Solutions Verdal', null, 'Kværner'],
+    ['helse-bergen', 'Helse Bergen', ['klp'], 'Haukeland universitetssjukehus'],
+    ['helse-stavanger', 'Helse Stavanger', ['klp', 'susi'], 'Stavanger universitetssjukehus', 'SUS', 'SUSi'],
+    ['st-olavs', 'St. Olavs hospital', ['klp', 'st-olavs'], 'sykehus Trondheim'],
+    ['sykehuset-innlandet', 'Sykehuset Innlandet', ['si-aktiv'], 'SI aktiv'],
+    ['oslo-kommune', 'Oslo kommune', null, 'OKBIL'],
+    ['stavanger-kommune', 'Stavanger kommune'],
+    ['uib', 'Universitetet i Bergen', null, 'UiB'],
+    ['uio', 'Universitetet i Oslo', null, 'UiO'],
+    ['ntnu', 'NTNU', null, 'Norges teknisk-naturvitenskapelige universitet'],
+    ['oslomet', 'OsloMet'],
+    ['norconsult', 'Norconsult'],
+    ['bedriftsidretten-vestland', 'Bedriftsidrettslag i Vestland', null, 'Bedriftsidretten', 'BIL Bergen'],
   ),
   ...medlemskap(
     'friluft',

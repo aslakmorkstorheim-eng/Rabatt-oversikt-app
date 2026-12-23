@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { Utilgjengelig } from '../src/nett.ts';
-import { finnLenker, lesAvtaler, lesFordel, lesListe, samle } from '../src/samle.ts';
+import { finnLenker, lesAvtaler, lesFordel, lesListe, lesUtdrag, samle } from '../src/samle.ts';
 
 const kilde = {
   program: { id: 'test', navn: 'Test', url: 'https://eksempel.no' },
@@ -226,4 +226,21 @@ test('henter avtalene til et boligbyggelag også når siden er tom', async () =>
   await expect(les(pageProps, {})).resolves.toHaveLength(1);
   await expect(les({}, pageProps)).resolves.toHaveLength(1);
   await expect(les({}, {})).rejects.toThrow('Fant ikke avtalene');
+});
+
+test('tar med lokale avtaler uten sats, og kobler dem ikke til kjeder', () => {
+  const html = `<main><article><h3>Intersport Verdal</h3><a href="/intersport">Les mer</a></article>
+    <article><h3></h3><a href="/tom">les mer</a></article><article><h3>Bakeriet</h3><p>10 % rabatt på alt av brød</p></article></main>`;
+  const valg = { område: 'article', overskrift: 'h3', lenker: true, lokal: 'Lokal avtale.' };
+  expect(lesListe(html, 'https://eksempel.no/rabatter', valg)).toMatchObject([
+    { tittel: 'Intersport Verdal', beskrivelse: 'Lokal avtale.', verdi: null, butikker: [], url: 'https://eksempel.no/intersport' },
+    { tittel: 'Bakeriet', beskrivelse: '10 % rabatt på alt av brød. Lokal avtale.', verdi: { tall: 10 }, butikker: [] },
+  ]);
+});
+
+test('viser månedsprisen når prosentene i teksten gjelder noe annet', () => {
+  const html = '<main><p>Senteret tilbyr ansatte: Pris kr 308,- per mnd og 20 % rabatt på pt-timer.</p></main>';
+  const utdrag = { url: 'https://eksempel.no', tittel: 'Senteret', mønster: /^Senteret tilbyr/, butikker: [] };
+  expect(lesUtdrag(html, { ...utdrag, månedspris: /Pris kr (\d+),-/ })).toMatchObject({ verdi: null, pris: 'Pris 308 kr/md.' });
+  expect(() => lesUtdrag(html, { ...utdrag, månedspris: /fra (\d+) euro/ })).toThrow('Fant ikke prisen');
 });
