@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-24T11:32:17.344Z",
+ "oppdatert": "2026-12-25T11:35:40.149Z",
  "grupper": [
   {
    "id": "fagforening",
@@ -3025,622 +3025,622 @@
  "kilder": [
   {
    "programId": "naf",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "obos",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "usbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "vebl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "tobb",
    "sistHentet": "2026-12-24T11:32:17.344Z",
-   "feil": null
+   "feil": "fetch failed"
   },
   {
    "programId": "bate",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bori",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nbbo",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bonord",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "labo",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "abbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-abbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-pbbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-sbbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-bodo",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-sobbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-vansjobbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-moborana",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-gobb",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-mobo",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-kobbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-ringbo",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-habo",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-kongsberg",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-kbbl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-omt",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-notodden",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-kragero",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-aardal",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bbl-rjukantinn",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "huseierne",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "hytteforbund",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "kna",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "redningsselskapet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "knbf",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "amcar",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "lmk",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "taxiforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "njff",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "skiforeningen",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "syklistforeningen",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "golfforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "rytterforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "studentkortet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "ansa",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "pensjonistforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "ffo",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "naaf",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "hlf",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "diabetesforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "lhl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "ncf",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "hudportalen",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "blindeforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "lnt",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "agrol",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bondelaget",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "smabrukarlaget",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nkk",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "husflidslaget",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "hageselskapet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "sanitetskvinnene",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "korpsforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "korforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nrof",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nrrl",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "fortidsminneforeningen",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "trumf",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "coop-medlem",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "rema-1000",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "circle-k-extra",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "strawberry-medlem",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "vy-gronn-reise",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "talkmore",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "ice",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nte",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "haugaland-kraft",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "ishavskraft",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "aftenposten",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bergens-tidende",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "stavanger-aftenblad",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "fedrelandsvennen",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "agderposten",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "equinor",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "aker-solutions-stord",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "aker-solutions-verdal",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "klp",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "uib",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "uio",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "oslo-kommune",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "stavanger-kommune",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "si-aktiv",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "susi",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "st-olavs",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "ntnu",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "oslomet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "norconsult",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bedriftsidretten-vestland",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "lofavor",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "ys",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "unio",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "akademikerne-pluss",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nsf",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "utdanningsforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "forskerforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "politiets-fellesforbund",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "tekna",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nito",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "econa",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "juristforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "finansforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "lederne",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "farmaceutene",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "journalistlaget",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "jordmorforeningen",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "filmforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "skuespillerforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "dansekunstnere",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nof",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "flygerforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "manuellterapeutforeningen",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "ytf",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "safe",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bfo",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
@@ -3650,107 +3650,107 @@
   },
   {
    "programId": "ergoterapeutforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "logopedforbundet",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "arkitektenes",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "gjensidige",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "if",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "sparebank1-forsikring",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "tryg",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "storebrand-forsikring",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "frende",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "agria",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "circle-k-mastercard",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "esso-mastercard",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "coop-mastercard",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "trumf-kredittkort",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "nordea-mastercard",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "bank-norwegian",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "remember",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "sparebank1-ung",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "instabank",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "handelsbanken",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   },
   {
    "programId": "lofavor-ung",
-   "sistHentet": "2026-12-24T11:32:17.344Z",
+   "sistHentet": "2026-12-25T11:35:40.149Z",
    "feil": null
   }
  ],
@@ -4694,7 +4694,7 @@
    "beskrivelse": "Som NAF-medlem får du gode rabatter på briller, solbriller og kontaktlinser m.m. hos Brilleland.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 55,
+    "tall": 50,
     "opptil": true,
     "bonus": false
    },
@@ -4702,7 +4702,7 @@
    "kategori": "helse",
    "url": "https://www.naf.no/medlemskap/medlemsfordeler/brilleland",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "naf-e0117beb7f",
@@ -5002,24 +5002,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-544c2fdcf2",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Samsung Holiday Deals – opptil 60 % rabatt",
-   "beskrivelse": "Finn den perfekte gaven under Samsung Holiday Deals! Utforsk smart teknologi som du kan legge under juletreet for å overraske dine kjære, eller grip sjansen og unn deg selv noe du har hatt lyst på lenge.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 60,
-    "opptil": true,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "elektronikk",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/kampanje-samsung-holiday-deals",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-6c21db32ab",
    "programId": "obos",
    "butikker": [
@@ -5060,6 +5042,62 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-7561d68441",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Farmasiet – apotek på nett",
+   "beskrivelse": "OBOS-medlemmer får 20 % rabatt på ordinære varer på farmasiet.no, Norges største nettapotek. Handle trygt og enkelt - med rask levering.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "helse",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/farmasiet-apotek-pa-nett",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-cfbf3488dc",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Tryg Forsikring",
+   "beskrivelse": "Tryg og OBOS samarbeider for å gi deg markedets beste forsikringer til ekstra gunstige medlemspriser.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 23,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bank",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/tryg-forsikring",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-fb585bd8ae",
+   "programId": "obos",
+   "butikker": [
+    "strawberry"
+   ],
+   "tittel": "Strawberry",
+   "beskrivelse": "15–20 % rabatt på overnatting på alle Quality Hotel, Comfort Hotel, Clarion Hotel og Home Hotel i Norge, Sverige, Danmark, Finland og Baltikum.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "hotell",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/strawberry",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-704f4e3d9e",
    "programId": "obos",
    "butikker": [],
@@ -5096,22 +5134,20 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-fb585bd8ae",
+   "id": "obos-8d15e278a6",
    "programId": "obos",
-   "butikker": [
-    "strawberry"
-   ],
-   "tittel": "Strawberry",
-   "beskrivelse": "15–20 % rabatt på overnatting på alle Quality Hotel, Comfort Hotel, Clarion Hotel og Home Hotel i Norge, Sverige, Danmark, Finland og Baltikum.",
+   "butikker": [],
+   "tittel": "Backstage Hotel",
+   "beskrivelse": "Bo billigere med OBOS! Som medlem får du eksklusiv rabatt på Backstage Hotel. Opplev komfortabelt opphold til bedre pris og nyt hotelloppholdet ditt!",
    "verdi": {
     "enhet": "prosent",
-    "tall": 20,
+    "tall": 25,
     "opptil": true,
     "bonus": false
    },
    "pris": null,
    "kategori": "hotell",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/strawberry",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/backstage-hotel",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5134,42 +5170,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-8d15e278a6",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Backstage Hotel",
-   "beskrivelse": "Bo billigere med OBOS! Som medlem får du eksklusiv rabatt på Backstage Hotel. Opplev komfortabelt opphold til bedre pris og nyt hotelloppholdet ditt!",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 25,
-    "opptil": true,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "hotell",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/backstage-hotel",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-cfbf3488dc",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Tryg Forsikring",
-   "beskrivelse": "Tryg og OBOS samarbeider for å gi deg markedets beste forsikringer til ekstra gunstige medlemspriser.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 23,
-    "opptil": true,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "bank",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/tryg-forsikring",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-5b4899ea82",
    "programId": "obos",
    "butikker": [],
@@ -5179,6 +5179,24 @@
    "pris": "Pris 2110 kr",
    "kategori": "jus",
    "url": "https://www.obos.no/medlem/medlemsfordeler/legalis",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-4d92a1d4ff",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Kristiania",
+   "beskrivelse": "20% på alle enkeltemner på nett med fleksibel oppstart, samt enkeltemner knyttet til erfaringsbasert master, MBA og Master of Science in Financial Management.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "boker",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/hoyskolen-kristiania-nettstudier",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5203,40 +5221,22 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-4d92a1d4ff",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Kristiania",
-   "beskrivelse": "20% på alle enkeltemner på nett med fleksibel oppstart, samt enkeltemner knyttet til erfaringsbasert master, MBA og Master of Science in Financial Management.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "boker",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/hoyskolen-kristiania-nettstudier",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-1d9bf2b167",
+   "id": "obos-3c5db0be89",
    "programId": "obos",
    "butikker": [
-    "elon"
+    "byggmakker"
    ],
-   "tittel": "Elon",
-   "beskrivelse": "Som OBOS-medlem får du 15 % på all elektronikk på elon.no – utenom Apple-produkter.",
+   "tittel": "Byggmakker",
+   "beskrivelse": "Pusse opp? Som OBOS-medlem får du 12 % fast rabatt på ordinære byggevarer hos Byggmakker, i varehus over hele landet.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 15,
+    "tall": 12,
     "opptil": false,
     "bonus": false
    },
    "pris": null,
-   "kategori": "hjem",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/elon",
+   "kategori": "bolig",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/byggmakker",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5261,22 +5261,42 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-3c5db0be89",
+   "id": "obos-1d9bf2b167",
    "programId": "obos",
    "butikker": [
-    "byggmakker"
+    "elon"
    ],
-   "tittel": "Byggmakker",
-   "beskrivelse": "Pusse opp? Som OBOS-medlem får du 12 % fast rabatt på ordinære byggevarer hos Byggmakker, i varehus over hele landet.",
+   "tittel": "Elon",
+   "beskrivelse": "Som OBOS-medlem får du 15 % på all elektronikk på elon.no – utenom Apple-produkter.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 12,
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "hjem",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/elon",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-c19bbe0ad2",
+   "programId": "obos",
+   "butikker": [
+    "flugger"
+   ],
+   "tittel": "Flügger farve",
+   "beskrivelse": "Hos Flügger farve får du produkter som gir deg det beste resultatet. Som OBOS-medlem får du 20 % rabatt på maling, tapet og utstyr – pluss fargekonsultasjon.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
     "opptil": false,
     "bonus": false
    },
    "pris": null,
    "kategori": "bolig",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/byggmakker",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/flugger-farve",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5297,24 +5317,6 @@
    "pris": null,
    "kategori": "hjem",
    "url": "https://www.obos.no/medlem/medlemsfordeler/bohus",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-39612d126f",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Samsung",
-   "beskrivelse": "Inntil 30 % rabatt på produkter fra Samsung, som: TV-er, smarttelefoner, nettbrett, wearables, skjermer, PC-er og hvitevarer.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": true,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "elektronikk",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/samsung",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5359,13 +5361,29 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-85ee18b2fb",
+   "id": "obos-d7a7cd3ad3",
    "programId": "obos",
-   "butikker": [
-    "kistefos"
-   ],
-   "tittel": "Kistefos",
-   "beskrivelse": "Kistefos byr på arkitektur i verdensklasse, industrihistorie, kunstutstillinger og en imponerende skulpturpark i naturskjønne omgivelser.",
+   "butikker": [],
+   "tittel": "Norsk Folkemuseum",
+   "beskrivelse": "Velkommen til Norsk Folkemuseum på Bygdøy i Oslo. Norsk Folkemuseum er et stort friluftsmuseum som viser dagliglivets kulturhistorie i Norge fra 1500-tallet og fram til i dag.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/norsk-folkemuseum",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-8614caf8c9",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Nobels Fredssenter",
+   "beskrivelse": "Nobels Fredssenter presenterer fredsprisvinnerne og deres arbeid, samt historien om Alfred Nobel og Nobels fredspris.",
    "verdi": {
     "enhet": "prosent",
     "tall": 25,
@@ -5374,38 +5392,16 @@
    },
    "pris": null,
    "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/kistefos",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/nobels-fredssenter",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-cfb90878fe",
+   "id": "obos-83f46b94ac",
    "programId": "obos",
-   "butikker": [
-    "den-nationale-scene"
-   ],
-   "tittel": "Den Nationale Scene",
-   "beskrivelse": "I Bergens storstue får du oppleve mange dramatiske, morsomme, romantiske og spennende teaterforestillinger.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 25,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/den-nationale-scene",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-36c9b1f292",
-   "programId": "obos",
-   "butikker": [
-    "operaen"
-   ],
-   "tittel": "Den Norske Opera & Ballett",
-   "beskrivelse": "OBOS-medlemmer får 20 prosent rabatt på billetter i Operaen, omvisninger i operahuset og varer i operabutikken. Se spilleplanen og kjøp billetter.",
+   "butikker": [],
+   "tittel": "Wallmans Oslo",
+   "beskrivelse": "Som OBOS-medlem får du 20 % rabatt på inntil seks billetter hos Wallmans Oslo.",
    "verdi": {
     "enhet": "prosent",
     "tall": 20,
@@ -5414,7 +5410,7 @@
    },
    "pris": null,
    "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/den-norske-opera-and-ballett",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/wallmans-oslo",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5433,24 +5429,6 @@
    "pris": null,
    "kategori": "elektronikk",
    "url": "https://www.obos.no/medlem/medlemsfordeler/talkmore",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-48e9db0a3d",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Tibber",
-   "beskrivelse": "Spar 995 kroner på sanntidsmåler. Som OBOS-medlem og ny kunde hos Tibber får du sanntidsmåleren Tibber Pulse kostnadsfritt ved innmelding.",
-   "verdi": {
-    "enhet": "kroner",
-    "tall": 995,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "strom",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/tibber",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5487,6 +5465,24 @@
    "pris": null,
    "kategori": "opplevelser",
    "url": "https://www.obos.no/medlem/medlemsfordeler/strim",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-48e9db0a3d",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Tibber",
+   "beskrivelse": "Spar 995 kroner på sanntidsmåler. Som OBOS-medlem og ny kunde hos Tibber får du sanntidsmåleren Tibber Pulse kostnadsfritt ved innmelding.",
+   "verdi": {
+    "enhet": "kroner",
+    "tall": 995,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "strom",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/tibber",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5531,6 +5527,46 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-5e80a60d71",
+   "programId": "obos",
+   "butikker": [
+    "lambertseter-bad"
+   ],
+   "tittel": "Lambertseter Bad",
+   "beskrivelse": "Er det noen svømmeglade barn eller voksne i familien? Plask rundt i bassenget på Lambertseter hele helgen til halv pris.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/lambertseter-bad",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-e0034eee2a",
+   "programId": "obos",
+   "butikker": [
+    "hoyt-under-taket"
+   ],
+   "tittel": "Høyt Under Taket",
+   "beskrivelse": "Høyt Under Taket tilbyr klatreopplevelser for alle aldre og nivåer, og har fem klatresentre på tvers av hele Sør-Norge. Som OBOS-medlem har du 20 prosent rabatt.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/hoyt-under-taket",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-217fb60d48",
    "programId": "obos",
    "butikker": [
@@ -5551,58 +5587,22 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-99700eeaac",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Holmenkollen Skifestival",
-   "beskrivelse": "Som OBOS-medlem få du rabatt på billetter til Holmenkollen Skifestival.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": true,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/holmenkollen-skifestival",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-a877a62b1b",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Alpinco - Hafjell, Kvitfjell og Oppdal",
-   "beskrivelse": "Som OBOS-medlem får du 5–10 % rabatt på 1–3 dagers heiskort i Hafjell, Kvitfjell og Oppdal.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 10,
-    "opptil": true,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/alpinco-hafjell-kvitfjell-og-oppdal",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-dfbc1c60d7",
+   "id": "obos-4f581073fa",
    "programId": "obos",
    "butikker": [
-    "avis"
+    "circle-k"
    ],
-   "tittel": "Avis",
-   "beskrivelse": "Som OBOS‑medlem får du inntil 30 % rabatt på leiebil hos Avis. Gjelder personbil og varebil i Norge. Se vilkår og bestill her.",
+   "tittel": "Circle K",
+   "beskrivelse": "Som OBOS‑medlem får du rabatt på drivstoff og hurtiglading hos Circle K. Se hvor mye du sparer og hvordan du aktiverer fordelen.",
    "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": true,
+    "enhet": "øre/liter",
+    "tall": 38,
+    "opptil": false,
     "bonus": false
    },
    "pris": null,
-   "kategori": "reise",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/avis",
+   "kategori": "bil",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/circle-k",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5627,22 +5627,22 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-4f581073fa",
+   "id": "obos-dfbc1c60d7",
    "programId": "obos",
    "butikker": [
-    "circle-k"
+    "avis"
    ],
-   "tittel": "Circle K",
-   "beskrivelse": "Som OBOS‑medlem får du rabatt på drivstoff og hurtiglading hos Circle K. Se hvor mye du sparer og hvordan du aktiverer fordelen.",
+   "tittel": "Avis",
+   "beskrivelse": "Som OBOS‑medlem får du inntil 30 % rabatt på leiebil hos Avis. Gjelder personbil og varebil i Norge. Se vilkår og bestill her.",
    "verdi": {
-    "enhet": "øre/liter",
-    "tall": 38,
-    "opptil": false,
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": true,
     "bonus": false
    },
    "pris": null,
-   "kategori": "bil",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/circle-k",
+   "kategori": "reise",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/avis",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5685,38 +5685,22 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-7561d68441",
+   "id": "obos-aa0ca81e6b",
    "programId": "obos",
-   "butikker": [],
-   "tittel": "Farmasiet – apotek på nett",
-   "beskrivelse": "OBOS-medlemmer får 20 % rabatt på ordinære varer på farmasiet.no, Norges største nettapotek. Handle trygt og enkelt - med rask levering.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "helse",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/farmasiet-apotek-pa-nett",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-6dcac83106",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Liseberg",
-   "beskrivelse": "Som OBOS-medlem får du 30 % rabatt for voksne og barn på inngangs- og turkort hos Liseberg, Skandinavias største og mest populære fornøyelsesparker.",
+   "butikker": [
+    "tusenfryd"
+   ],
+   "tittel": "TusenFryd",
+   "beskrivelse": "Som OBOS-medlem får du opptil 25–30 % rabatt på inngangsbilletter til TusenFryd, Norges største fornøyelsespark.",
    "verdi": {
     "enhet": "prosent",
     "tall": 30,
-    "opptil": false,
+    "opptil": true,
     "bonus": false
    },
    "pris": null,
    "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/liseberg",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/tusenfryd",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5739,22 +5723,22 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-aa0ca81e6b",
+   "id": "obos-15303272ea",
    "programId": "obos",
    "butikker": [
-    "tusenfryd"
+    "kongeparken"
    ],
-   "tittel": "TusenFryd",
-   "beskrivelse": "Som OBOS-medlem får du opptil 25–30 % rabatt på inngangsbilletter til TusenFryd, Norges største fornøyelsespark.",
+   "tittel": "Kongeparken",
+   "beskrivelse": "Som OBOS-medlem får du 25 % rabatt på dagskort i Kongeparken ved bestilling online.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 30,
-    "opptil": true,
+    "tall": 25,
+    "opptil": false,
     "bonus": false
    },
    "pris": null,
    "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/tusenfryd",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/kongeparken-1",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5770,6 +5754,62 @@
    "pris": "Fra 415 kr",
    "kategori": "opplevelser",
    "url": "https://www.obos.no/medlem/medlemsfordeler/hunderfossen-eventyrpark",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-0abbeb911f",
+   "programId": "obos",
+   "butikker": [
+    "bo-sommarland"
+   ],
+   "tittel": "Bø Sommarland",
+   "beskrivelse": "Som OBOS-medlem får du 15–30 % rabatt på billetter til Bø Sommarland, Norges største vannpark i Telemark.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/bo-sommarland",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-6ef256ffc9",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Storhamar Ishockey",
+   "beskrivelse": "Halv pris på billetter til voksen og barn - se storfavoritten i ishockey.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/storhamar-ishockey",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-6ed0b0e53d",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "FK Eik Tønsberg",
+   "beskrivelse": "Ta turen til Tønsberg gressbane og hei fram FK Eik Tønsberg til seier på hjemmebane med OBOS-rabatt!",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/fotballklubben-eik-tonsberg",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5792,59 +5832,33 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-82b724f165",
+   "id": "obos-c19e6ee5dd",
    "programId": "obos",
    "butikker": [],
-   "tittel": "OBOS-ligaen",
-   "beskrivelse": "Opplev ekte fotballglede og spenning fra fotballtribunen når klubbene i OBOS-ligaen møtes til kamp! Som OBOS-medlem får du rabatt på alle kamper i serien.",
+   "tittel": "KFUM Oslo",
+   "beskrivelse": "Mirakelet er et faktum, KFUM-kameratene Oslo spiller i Eliteserien for tredje året på rad! Som OBOS-medlem får du halv pris på hjemmekampene deres på Ekeberg.",
    "verdi": null,
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/obos-ligaen",
+   "pris": "Halv pris",
+   "kategori": "elektronikk",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/kfum-oslo",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-30e03232b1",
+   "id": "obos-14329135d2",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Fredrikstad FK",
-   "beskrivelse": "Bli med og heie fram Fredrikstad FK til seier i Eliteserien med OBOS-rabatt på deres hjemmekamper!",
-   "verdi": null,
-   "pris": "Pris 100 kr",
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/fredrikstad-fk",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-88624c0aa8",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Vålerenga Fotball Elite",
-   "beskrivelse": "99 kroner for voksne og 49 kroner for barn på Vålerengas hjemmekamper.",
-   "verdi": null,
-   "pris": "Pris 99 kr",
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/vif-fotball-elite",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-6fbe59ebf7",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "SK Brann",
-   "beskrivelse": "Kjenn på spenningen fra Brann Stadion når Bergen sine beste kvinnelige fotballspillere, SK Brann kjemper seg til seier i både Toppserien og NM.",
+   "tittel": "Viking Fotball",
+   "beskrivelse": "OBOS-medlemmer får 20 prosent rabatt på billetter til Vikings hjemmekamper i felt P. Og 20 prosent rabatt på årets Viking-drakt. Se kampoversikten.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 50,
+    "tall": 20,
     "opptil": false,
     "bonus": false
    },
    "pris": null,
    "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/sk-brann",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/viking-fotball",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -5901,26 +5915,6 @@
    "pris": null,
    "kategori": "hotell",
    "url": "https://www.obos.no/medlem/medlemsfordeler/novasol",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-c19bbe0ad2",
-   "programId": "obos",
-   "butikker": [
-    "flugger"
-   ],
-   "tittel": "Flügger farve",
-   "beskrivelse": "Hos Flügger farve får du produkter som gir deg det beste resultatet. Som OBOS-medlem får du 20 % rabatt på maling, tapet og utstyr – pluss fargekonsultasjon.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "bolig",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/flugger-farve",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -6073,6 +6067,24 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-39612d126f",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Samsung",
+   "beskrivelse": "Inntil 30 % rabatt på produkter fra Samsung, som: TV-er, smarttelefoner, nettbrett, wearables, skjermer, PC-er og hvitevarer.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "elektronikk",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/samsung",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-96bea2ee7f",
    "programId": "obos",
    "butikker": [],
@@ -6141,6 +6153,46 @@
    "pris": null,
    "kategori": "opplevelser",
    "url": "https://www.obos.no/medlem/medlemsfordeler/avicii-experience",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-cfb90878fe",
+   "programId": "obos",
+   "butikker": [
+    "den-nationale-scene"
+   ],
+   "tittel": "Den Nationale Scene",
+   "beskrivelse": "I Bergens storstue får du oppleve mange dramatiske, morsomme, romantiske og spennende teaterforestillinger.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/den-nationale-scene",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-36c9b1f292",
+   "programId": "obos",
+   "butikker": [
+    "operaen"
+   ],
+   "tittel": "Den Norske Opera & Ballett",
+   "beskrivelse": "OBOS-medlemmer får 20 prosent rabatt på billetter i Operaen, omvisninger i operahuset og varer i operabutikken. Se spilleplanen og kjøp billetter.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 20,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/den-norske-opera-and-ballett",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -6232,6 +6284,26 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-85ee18b2fb",
+   "programId": "obos",
+   "butikker": [
+    "kistefos"
+   ],
+   "tittel": "Kistefos",
+   "beskrivelse": "Kistefos byr på arkitektur i verdensklasse, industrihistorie, kunstutstillinger og en imponerende skulpturpark i naturskjønne omgivelser.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 25,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/kistefos",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-fc3846fd32",
    "programId": "obos",
    "butikker": [],
@@ -6264,42 +6336,6 @@
    "pris": null,
    "kategori": "opplevelser",
    "url": "https://www.obos.no/medlem/medlemsfordeler/nationaltheatret",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-8614caf8c9",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Nobels Fredssenter",
-   "beskrivelse": "Nobels Fredssenter presenterer fredsprisvinnerne og deres arbeid, samt historien om Alfred Nobel og Nobels fredspris.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 25,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/nobels-fredssenter",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-d7a7cd3ad3",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Norsk Folkemuseum",
-   "beskrivelse": "Velkommen til Norsk Folkemuseum på Bygdøy i Oslo. Norsk Folkemuseum er et stort friluftsmuseum som viser dagliglivets kulturhistorie i Norge fra 1500-tallet og fram til i dag.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 25,
-    "opptil": true,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/norsk-folkemuseum",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -6430,44 +6466,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-83f46b94ac",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "Wallmans Oslo",
-   "beskrivelse": "Som OBOS-medlem får du 20 % rabatt på inntil seks billetter hos Wallmans Oslo.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/wallmans-oslo",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-e0034eee2a",
-   "programId": "obos",
-   "butikker": [
-    "hoyt-under-taket"
-   ],
-   "tittel": "Høyt Under Taket",
-   "beskrivelse": "Høyt Under Taket tilbyr klatreopplevelser for alle aldre og nivåer, og har fem klatresentre på tvers av hele Sør-Norge. Som OBOS-medlem har du 20 prosent rabatt.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/hoyt-under-taket",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-7eae674d45",
    "programId": "obos",
    "butikker": [],
@@ -6494,6 +6492,42 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-a877a62b1b",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Alpinco - Hafjell, Kvitfjell og Oppdal",
+   "beskrivelse": "Som OBOS-medlem får du 5–10 % rabatt på 1–3 dagers heiskort i Hafjell, Kvitfjell og Oppdal.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/alpinco-hafjell-kvitfjell-og-oppdal",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-99700eeaac",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Holmenkollen Skifestival",
+   "beskrivelse": "Som OBOS-medlem få du rabatt på billetter til Holmenkollen Skifestival.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/holmenkollen-skifestival",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-2c0e4c6705",
    "programId": "obos",
    "butikker": [],
@@ -6508,26 +6542,6 @@
    "pris": null,
    "kategori": "sport",
    "url": "https://www.obos.no/medlem/medlemsfordeler/holmenkollmarsjen",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-5e80a60d71",
-   "programId": "obos",
-   "butikker": [
-    "lambertseter-bad"
-   ],
-   "tittel": "Lambertseter Bad",
-   "beskrivelse": "Er det noen svømmeglade barn eller voksne i familien? Plask rundt i bassenget på Lambertseter hele helgen til halv pris.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/lambertseter-bad",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -6568,46 +6582,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-15303272ea",
-   "programId": "obos",
-   "butikker": [
-    "kongeparken"
-   ],
-   "tittel": "Kongeparken",
-   "beskrivelse": "Som OBOS-medlem får du 25 % rabatt på dagskort i Kongeparken ved bestilling online.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 25,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/kongeparken-1",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-0abbeb911f",
-   "programId": "obos",
-   "butikker": [
-    "bo-sommarland"
-   ],
-   "tittel": "Bø Sommarland",
-   "beskrivelse": "Som OBOS-medlem får du 15–30 % rabatt på billetter til Bø Sommarland, Norges største vannpark i Telemark.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": true,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/bo-sommarland",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "obos-65fcf77868",
    "programId": "obos",
    "butikker": [],
@@ -6617,6 +6591,24 @@
    "pris": "2 for 1",
    "kategori": "opplevelser",
    "url": "https://www.obos.no/medlem/medlemsfordeler/legoland",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "obos-6dcac83106",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "Liseberg",
+   "beskrivelse": "Som OBOS-medlem får du 30 % rabatt for voksne og barn på inngangs- og turkort hos Liseberg, Skandinavias største og mest populære fornøyelsesparker.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/liseberg",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -6639,38 +6631,28 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-14329135d2",
+   "id": "obos-82b724f165",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Viking Fotball",
-   "beskrivelse": "OBOS-medlemmer får 20 prosent rabatt på billetter til Vikings hjemmekamper i felt P. Og 20 prosent rabatt på årets Viking-drakt. Se kampoversikten.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
+   "tittel": "OBOS-ligaen",
+   "beskrivelse": "Opplev ekte fotballglede og spenning fra fotballtribunen når klubbene i OBOS-ligaen møtes til kamp! Som OBOS-medlem får du rabatt på alle kamper i serien.",
+   "verdi": null,
    "pris": null,
    "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/viking-fotball",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/obos-ligaen",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-6ed0b0e53d",
+   "id": "obos-30e03232b1",
    "programId": "obos",
    "butikker": [],
-   "tittel": "FK Eik Tønsberg",
-   "beskrivelse": "Ta turen til Tønsberg gressbane og hei fram FK Eik Tønsberg til seier på hjemmebane med OBOS-rabatt!",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
+   "tittel": "Fredrikstad FK",
+   "beskrivelse": "Bli med og heie fram Fredrikstad FK til seier i Eliteserien med OBOS-rabatt på deres hjemmekamper!",
+   "verdi": null,
+   "pris": "Pris 100 kr",
    "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/fotballklubben-eik-tonsberg",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/fredrikstad-fk",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -6684,19 +6666,6 @@
    "pris": "Pris 99 kr",
    "kategori": "opplevelser",
    "url": "https://www.obos.no/medlem/medlemsfordeler/hamkam",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "obos-c19e6ee5dd",
-   "programId": "obos",
-   "butikker": [],
-   "tittel": "KFUM Oslo",
-   "beskrivelse": "Mirakelet er et faktum, KFUM-kameratene Oslo spiller i Eliteserien for tredje året på rad! Som OBOS-medlem får du halv pris på hjemmekampene deres på Ekeberg.",
-   "verdi": null,
-   "pris": "Halv pris",
-   "kategori": "elektronikk",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/kfum-oslo",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -6737,6 +6706,24 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "obos-6fbe59ebf7",
+   "programId": "obos",
+   "butikker": [],
+   "tittel": "SK Brann",
+   "beskrivelse": "Kjenn på spenningen fra Brann Stadion når Bergen sine beste kvinnelige fotballspillere, SK Brann kjemper seg til seier i både Toppserien og NM.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 50,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/sk-brann",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "obos-1945874832",
    "programId": "obos",
    "butikker": [],
@@ -6773,20 +6760,15 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "obos-6ef256ffc9",
+   "id": "obos-88624c0aa8",
    "programId": "obos",
    "butikker": [],
-   "tittel": "Storhamar Ishockey",
-   "beskrivelse": "Halv pris på billetter til voksen og barn - se storfavoritten i ishockey.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 50,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
+   "tittel": "Vålerenga Fotball Elite",
+   "beskrivelse": "99 kroner for voksne og 49 kroner for barn på Vålerengas hjemmekamper.",
+   "verdi": null,
+   "pris": "Pris 99 kr",
    "kategori": "opplevelser",
-   "url": "https://www.obos.no/medlem/medlemsfordeler/storhamar-ishockey",
+   "url": "https://www.obos.no/medlem/medlemsfordeler/vif-fotball-elite",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -20264,6 +20246,26 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "bbl-gobb-5979448cca",
+   "programId": "bbl-gobb",
+   "butikker": [
+    "flisekompaniet"
+   ],
+   "tittel": "Flisekompaniet",
+   "beskrivelse": "5 % bonus på alt av varer og tjenester. 15 % rabatt på fliser og naturstein*. 10 % rabatt på VVS-varer*. 10 % rabatt på verktøy til jobben. Gratis tegnetime. *Rabatt gjelder kun på ordinære varer, ikke fast lavpris eller kampanjevarer.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://fordelerformedlemmer.no/gobb#2982",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
+  },
+  {
    "id": "bbl-gobb-88fc0f1d37",
    "programId": "bbl-gobb",
    "butikker": [],
@@ -20296,24 +20298,6 @@
    "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/gobb#2750",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "bbl-gobb-76f760cc2d",
-   "programId": "bbl-gobb",
-   "butikker": [],
-   "tittel": "Lyreco",
-   "beskrivelse": "Som medlem i GOBB får du 5 % bonus når du handler hos Lyreco sine fysiske butikker. Betal med det samme betalingskortet som du har registrert på Min Side i GOBB. Betal med et kort du har registrert på Min Side hos GOBB. Gjelder både kreditt- og debetkort. Bonusen blir automatisk …",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 5,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "hjem",
-   "url": "https://fordelerformedlemmer.no/gobb#2772",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -20358,24 +20342,22 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-gobb-1a5a0cc4c7",
+   "id": "bbl-gobb-3f57778659",
    "programId": "bbl-gobb",
-   "butikker": [
-    "skousen"
-   ],
-   "tittel": "Skousen Hvitevarer",
-   "beskrivelse": "5 % bonus. 15 % rabatt på ordinære priser på lagerførte varer i butikk. Bonus og rabatt gjelder ikke ved betaling i nettbutikk. Viktig informasjon: ️ For å få bonus må du betale med et debetkort som du har registrert på Min Side hos GOBB. ️ Betaler du med et registrert …",
+   "butikker": [],
+   "tittel": "Sportmann",
+   "beskrivelse": "5 % bonus. 10 % rabatt på ordinære varer*. *Rabatten gjelder ikke kampanjevarer eller varer og tjenester som allerede er rabattert eller har en tilbudspris.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 15,
-    "opptil": true,
+    "tall": 10,
+    "opptil": false,
     "bonus": false
    },
    "pris": null,
-   "kategori": "hjem",
-   "url": "https://fordelerformedlemmer.no/gobb#1816",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
+   "kategori": "sport",
+   "url": "https://fordelerformedlemmer.no/gobb#2977",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-a505bd5c47",
@@ -20396,26 +20378,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-gobb-1ab9ecfe86",
-   "programId": "bbl-gobb",
-   "butikker": [
-    "carglass"
-   ],
-   "tittel": "Hurtigruta Carglass",
-   "beskrivelse": "Medlemsfordeler: 5 % bonus. 30 % rabatt på ferdig monterte vindusviskere fra Bosch. Medlemspris kr 49 på Glass spray (ordinær pris kr 79). Gratis steinsprutplaster. Gratis lånebil etter avtale. De rengjør førermiljøet, vasker bilens ruter inn- og utvendig",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "bil",
-   "url": "https://fordelerformedlemmer.no/gobb#2688",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "bbl-gobb-8d9d14275b",
    "programId": "bbl-gobb",
    "butikker": [],
@@ -20432,26 +20394,6 @@
    "url": "https://fordelerformedlemmer.no/gobb#1812",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "bbl-gobb-a3f8c5846d",
-   "programId": "bbl-gobb",
-   "butikker": [
-    "oris-dental"
-   ],
-   "tittel": "Oris Dental",
-   "beskrivelse": "5 % bonus på alle behandlinger. 8 % rabatt på tannsjekken og behandlinger. Rabatt gjelder ikke: salgsvarer, spesialistbehandlinger, hygienetillegg og tannteknikerarbeid (tjenester som kjøpes utenfra, f.eks krone, bro, protese, implantatkomponenter, invisalign)",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 8,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "helse",
-   "url": "https://fordelerformedlemmer.no/gobb#2518",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
   },
   {
    "id": "bbl-gobb-8771e3f4fb",
@@ -20498,7 +20440,7 @@
    "programId": "bbl-gobb",
    "butikker": [],
    "tittel": "Nextory",
-   "beskrivelse": "5 % bonus hver måned. Velg mellom fem ulike abonnement: Mini 6 uker gratis. (8 uker gratis 1.oktober t.o.m 11. oktober). Deretter kr 89 per måned (10 timer per månad, 1 profil). Standard: 6 uker gratis. (8 uker gratis 1.oktober t.o.m 11. oktober). Deretter kr 139 per måned (en …",
+   "beskrivelse": "5 % bonus hver måned. Velg mellom fem ulike abonnement: Mini 6 uker gratis. Deretter kr 89 per måned (10 timer per månad, 1 profil). Standard: 6 uker gratis. Deretter kr 139 per måned (en profil - 30 timer/mnd). Pluss: 6 uker gratis. Deretter kr 179 per måned (en profil 100 …",
    "verdi": {
     "enhet": "prosent",
     "tall": 5,
@@ -20509,7 +20451,25 @@
    "kategori": "boker",
    "url": "https://fordelerformedlemmer.no/gobb#2460",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
+  },
+  {
+   "id": "bbl-gobb-76f760cc2d",
+   "programId": "bbl-gobb",
+   "butikker": [],
+   "tittel": "Lyreco",
+   "beskrivelse": "Som medlem i GOBB får du 5 % bonus når du handler hos Lyreco sine fysiske butikker. Betal med det samme betalingskortet som du har registrert på Min Side i GOBB. Betal med et kort du har registrert på Min Side hos GOBB. Gjelder både kreditt- og debetkort. Bonusen blir automatisk …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 5,
+    "opptil": false,
+    "bonus": true
+   },
+   "pris": null,
+   "kategori": "hjem",
+   "url": "https://fordelerformedlemmer.no/gobb#2772",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
   },
   {
    "id": "bbl-gobb-885db5b4b6",
@@ -20528,6 +20488,66 @@
    "pris": null,
    "kategori": "bolig",
    "url": "https://fordelerformedlemmer.no/gobb#1883",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-gobb-a3f8c5846d",
+   "programId": "bbl-gobb",
+   "butikker": [
+    "oris-dental"
+   ],
+   "tittel": "Oris Dental",
+   "beskrivelse": "5 % bonus på alle behandlinger. 8 % rabatt på din årlige tannsjekk. Tannsjekken inkluderer: Grundig undersøkelse: Vi undersøker tenner, tannkjøtt og slimhinner. Røntgenbilder: Vi tar nødvendige røntgen for å undersøke om du har hull i tennene eller infeksjoner i munnhulen. Enkel …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 8,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "helse",
+   "url": "https://fordelerformedlemmer.no/gobb#2518",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-25"
+  },
+  {
+   "id": "bbl-gobb-1a5a0cc4c7",
+   "programId": "bbl-gobb",
+   "butikker": [
+    "skousen"
+   ],
+   "tittel": "Skousen Hvitevarer",
+   "beskrivelse": "5 % bonus. 15 % rabatt på ordinære priser på lagerførte varer i butikk. Bonus og rabatt gjelder ikke ved betaling i nettbutikk. Viktig informasjon: ️ For å få bonus må du betale med et debetkort som du har registrert på Min Side hos GOBB. ️ Betaler du med et registrert …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "hjem",
+   "url": "https://fordelerformedlemmer.no/gobb#1816",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-gobb-1ab9ecfe86",
+   "programId": "bbl-gobb",
+   "butikker": [
+    "carglass"
+   ],
+   "tittel": "Hurtigruta Carglass",
+   "beskrivelse": "Medlemsfordeler: 5 % bonus. 30 % rabatt på ferdig monterte vindusviskere fra Bosch. Medlemspris kr 49 på Glass spray (ordinær pris kr 79). Gratis steinsprutplaster. Gratis lånebil etter avtale. De rengjør førermiljøet, vasker bilens ruter inn- og utvendig",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://fordelerformedlemmer.no/gobb#2688",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -20582,14 +20602,14 @@
    "verdi": {
     "enhet": "prosent",
     "tall": 10,
-    "opptil": false,
+    "opptil": true,
     "bonus": false
    },
    "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/gobb#1671",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-22590f116c",
@@ -20654,10 +20674,10 @@
    "programId": "bbl-gobb",
    "butikker": [],
    "tittel": "Norli.no",
-   "beskrivelse": "8 % bonus. Bonusen gjelder kun ved kjøp på Norli.no etter å ha gått via GOBB sin Min Side. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "6 % bonus. Bonusen gjelder kun ved kjøp på Norli.no etter å ha gått via GOBB sin Min Side. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen. Bonusen gjelder ikke på Skolebøker, Fagbøker og …",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 6,
     "opptil": false,
     "bonus": true
    },
@@ -20665,17 +20685,17 @@
    "kategori": "boker",
    "url": "https://fordelerformedlemmer.no/gobb#2915",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-253f157952",
    "programId": "bbl-gobb",
    "butikker": [],
    "tittel": "Apotekhjem.no",
-   "beskrivelse": "7 % bonus. Gjelder ikke reseptbelagte varer. Bonusen vises på din bonuskonto mellom 30-90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "8 % bonus. Gjelder ikke reseptbelagte varer. Bonusen vises på din bonuskonto mellom 30-90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 7,
+    "tall": 8,
     "opptil": false,
     "bonus": true
    },
@@ -20683,7 +20703,7 @@
    "kategori": "helse",
    "url": "https://fordelerformedlemmer.no/gobb#2341",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-b7437e8292",
@@ -20711,7 +20731,7 @@
    "beskrivelse": "SPAR OPPTIL 1309,- PÅ DINE 5 FØRSTE MATKASSER",
    "verdi": {
     "enhet": "kroner",
-    "tall": 1299,
+    "tall": 1309,
     "opptil": true,
     "bonus": false
    },
@@ -20719,7 +20739,7 @@
    "kategori": "dagligvarer",
    "url": "https://fordelerformedlemmer.no/gobb#2521",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-90a0300013",
@@ -20792,24 +20812,6 @@
    "url": "https://fordelerformedlemmer.no/gobb#2818",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "bbl-gobb-01d783a73e",
-   "programId": "bbl-gobb",
-   "butikker": [],
-   "tittel": "Amisol.no",
-   "beskrivelse": "3 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 3,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "annet",
-   "url": "https://fordelerformedlemmer.no/gobb#2919",
-   "førstSett": "2026-12-24",
-   "sistEndret": "2026-12-24"
   },
   {
    "id": "bbl-gobb-f52ee456b7",
@@ -20922,6 +20924,24 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "bbl-gobb-eeed712aa5",
+   "programId": "bbl-gobb",
+   "butikker": [],
+   "tittel": "Gjøvik Hockey",
+   "beskrivelse": "40% rabatt på 2 stk kampbillett pr kamp. Lokal avtale.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 40,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://fordelerformedlemmer.no/gobb#2972",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
+  },
+  {
    "id": "bbl-gobb-2dd474d327",
    "programId": "bbl-gobb",
    "butikker": [
@@ -20964,10 +20984,10 @@
    "programId": "bbl-gobb",
    "butikker": [],
    "tittel": "Kärcher.no",
-   "beskrivelse": "10 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "7 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 10,
+    "tall": 7,
     "opptil": false,
     "bonus": true
    },
@@ -20975,7 +20995,7 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/gobb#2942",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-ed44f50bac",
@@ -21000,10 +21020,10 @@
    "programId": "bbl-gobb",
    "butikker": [],
    "tittel": "Lampemesteren.no",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -21011,17 +21031,17 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/gobb#2916",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-8afa9352c9",
    "programId": "bbl-gobb",
    "butikker": [],
    "tittel": "Lunehjem.no",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -21029,17 +21049,17 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/gobb#2918",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-50838c9b3d",
    "programId": "bbl-gobb",
    "butikker": [],
    "tittel": "Makeup Mekka",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "6 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 6,
     "opptil": false,
     "bonus": true
    },
@@ -21047,7 +21067,7 @@
    "kategori": "helse",
    "url": "https://fordelerformedlemmer.no/gobb#2917",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-f5d0be8080",
@@ -21110,10 +21130,10 @@
    "programId": "bbl-gobb",
    "butikker": [],
    "tittel": "Newport",
-   "beskrivelse": "6 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 6,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -21121,7 +21141,7 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/gobb#2921",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-gobb-6a7550e8e0",
@@ -22063,6 +22083,26 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "bbl-kobbl-b36e4d938b",
+   "programId": "bbl-kobbl",
+   "butikker": [
+    "flisekompaniet"
+   ],
+   "tittel": "Flisekompaniet",
+   "beskrivelse": "5 % bonus på alt av varer og tjenester. 15 % rabatt på fliser og naturstein*. 10 % rabatt på VVS-varer*. 10 % rabatt på verktøy til jobben. Gratis tegnetime. *Rabatt gjelder kun på ordinære varer, ikke fast lavpris eller kampanjevarer.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://fordelerformedlemmer.no/kobbl#2982",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
+  },
+  {
    "id": "bbl-kobbl-114681be01",
    "programId": "bbl-kobbl",
    "butikker": [],
@@ -22077,24 +22117,6 @@
    "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/kobbl#2750",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "bbl-kobbl-78e2ad04d0",
-   "programId": "bbl-kobbl",
-   "butikker": [],
-   "tittel": "Lyreco",
-   "beskrivelse": "Som medlem i KOBBL får du 5 % bonus når du handler hos Lyreco sine fysiske butikker. Betal med det samme betalingskortet som du har registrert på Min Side i KOBBL. Betal med et kort du har registrert på Min Side hos KOBBL. Gjelder både kreditt- og debetkort. Bonusen blir …",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 5,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "hjem",
-   "url": "https://fordelerformedlemmer.no/kobbl#2772",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -22137,24 +22159,35 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-kobbl-bf04fb13f3",
+   "id": "bbl-kobbl-38f44da5f9",
    "programId": "bbl-kobbl",
-   "butikker": [
-    "skousen"
-   ],
-   "tittel": "Skousen Hvitevarer",
-   "beskrivelse": "5 % bonus. 15 % rabatt på ordinære priser på lagerførte varer i butikk. Bonus og rabatt gjelder ikke ved betaling i nettbutikk. Viktig informasjon: ️ For å få bonus må du betale med et debetkort som du har registrert på Min Side hos KOBBL. ️ Betaler du med et registrert …",
+   "butikker": [],
+   "tittel": "Odal Sparebank",
+   "beskrivelse": "Boliglån: -0,20 %-poeng fra prisliste på boliglån. Sparing, plassering og pensjon: +0,20 %-poeng på BSU og Totalspar. Forsikring: Et godt pakketilbud på forsikringer. Personlig rådgivning: Få hjelp med boliglån, sparing og andre spørsmål om privatøkonomien din. Lokal og … Lokal avtale.",
+   "verdi": null,
+   "pris": null,
+   "kategori": "bank",
+   "url": "https://fordelerformedlemmer.no/kobbl#2983",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
+  },
+  {
+   "id": "bbl-kobbl-0551efdcc6",
+   "programId": "bbl-kobbl",
+   "butikker": [],
+   "tittel": "Sportmann",
+   "beskrivelse": "5 % bonus. 10 % rabatt på ordinære varer*. *Rabatten gjelder ikke kampanjevarer eller varer og tjenester som allerede er rabattert eller har en tilbudspris.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 15,
-    "opptil": true,
+    "tall": 10,
+    "opptil": false,
     "bonus": false
    },
    "pris": null,
-   "kategori": "hjem",
-   "url": "https://fordelerformedlemmer.no/kobbl#1816",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
+   "kategori": "sport",
+   "url": "https://fordelerformedlemmer.no/kobbl#2977",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-3a6b757342",
@@ -22213,26 +22246,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-kobbl-6632de613b",
-   "programId": "bbl-kobbl",
-   "butikker": [
-    "carglass"
-   ],
-   "tittel": "Hurtigruta Carglass",
-   "beskrivelse": "Medlemsfordeler: 5 % bonus. 30 % rabatt på ferdig monterte vindusviskere fra Bosch. Medlemspris kr 49 på Glass spray (ordinær pris kr 79). Gratis steinsprutplaster. Gratis lånebil etter avtale. De rengjør førermiljøet, vasker bilens ruter inn- og utvendig",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "bil",
-   "url": "https://fordelerformedlemmer.no/kobbl#2688",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "bbl-kobbl-a4dc0ad7b6",
    "programId": "bbl-kobbl",
    "butikker": [],
@@ -22249,26 +22262,6 @@
    "url": "https://fordelerformedlemmer.no/kobbl#1812",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "bbl-kobbl-bab187aa77",
-   "programId": "bbl-kobbl",
-   "butikker": [
-    "oris-dental"
-   ],
-   "tittel": "Oris Dental",
-   "beskrivelse": "5 % bonus på alle behandlinger. 8 % rabatt på tannsjekken og behandlinger. Rabatt gjelder ikke: salgsvarer, spesialistbehandlinger, hygienetillegg og tannteknikerarbeid (tjenester som kjøpes utenfra, f.eks krone, bro, protese, implantatkomponenter, invisalign)",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 8,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "helse",
-   "url": "https://fordelerformedlemmer.no/kobbl#2518",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
   },
   {
    "id": "bbl-kobbl-54c45a463d",
@@ -22295,7 +22288,7 @@
    "programId": "bbl-kobbl",
    "butikker": [],
    "tittel": "Nextory",
-   "beskrivelse": "5 % bonus hver måned. Velg mellom fem ulike abonnement: Mini 6 uker gratis. (8 uker gratis 1.oktober t.o.m 11. oktober). Deretter kr 89 per måned (10 timer per månad, 1 profil). Standard: 6 uker gratis. (8 uker gratis 1.oktober t.o.m 11. oktober). Deretter kr 139 per måned (en …",
+   "beskrivelse": "5 % bonus hver måned. Velg mellom fem ulike abonnement: Mini 6 uker gratis. Deretter kr 89 per måned (10 timer per månad, 1 profil). Standard: 6 uker gratis. Deretter kr 139 per måned (en profil - 30 timer/mnd). Pluss: 6 uker gratis. Deretter kr 179 per måned (en profil 100 …",
    "verdi": {
     "enhet": "prosent",
     "tall": 5,
@@ -22306,7 +22299,25 @@
    "kategori": "boker",
    "url": "https://fordelerformedlemmer.no/kobbl#2460",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
+  },
+  {
+   "id": "bbl-kobbl-78e2ad04d0",
+   "programId": "bbl-kobbl",
+   "butikker": [],
+   "tittel": "Lyreco",
+   "beskrivelse": "Som medlem i KOBBL får du 5 % bonus når du handler hos Lyreco sine fysiske butikker. Betal med det samme betalingskortet som du har registrert på Min Side i KOBBL. Betal med et kort du har registrert på Min Side hos KOBBL. Gjelder både kreditt- og debetkort. Bonusen blir …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 5,
+    "opptil": false,
+    "bonus": true
+   },
+   "pris": null,
+   "kategori": "hjem",
+   "url": "https://fordelerformedlemmer.no/kobbl#2772",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
   },
   {
    "id": "bbl-kobbl-3bb8fc1b7a",
@@ -22327,6 +22338,26 @@
    "url": "https://fordelerformedlemmer.no/kobbl#1883",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-kobbl-bab187aa77",
+   "programId": "bbl-kobbl",
+   "butikker": [
+    "oris-dental"
+   ],
+   "tittel": "Oris Dental",
+   "beskrivelse": "5 % bonus på alle behandlinger. 8 % rabatt på din årlige tannsjekk. Tannsjekken inkluderer: Grundig undersøkelse: Vi undersøker tenner, tannkjøtt og slimhinner. Røntgenbilder: Vi tar nødvendige røntgen for å undersøke om du har hull i tennene eller infeksjoner i munnhulen. Enkel …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 8,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "helse",
+   "url": "https://fordelerformedlemmer.no/kobbl#2518",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-ca532bda3c",
@@ -22361,6 +22392,46 @@
    "pris": null,
    "kategori": "jus",
    "url": "https://fordelerformedlemmer.no/kobbl#2653",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-kobbl-bf04fb13f3",
+   "programId": "bbl-kobbl",
+   "butikker": [
+    "skousen"
+   ],
+   "tittel": "Skousen Hvitevarer",
+   "beskrivelse": "5 % bonus. 15 % rabatt på ordinære priser på lagerførte varer i butikk. Bonus og rabatt gjelder ikke ved betaling i nettbutikk. Viktig informasjon: ️ For å få bonus må du betale med et debetkort som du har registrert på Min Side hos KOBBL. ️ Betaler du med et registrert …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "hjem",
+   "url": "https://fordelerformedlemmer.no/kobbl#1816",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-kobbl-6632de613b",
+   "programId": "bbl-kobbl",
+   "butikker": [
+    "carglass"
+   ],
+   "tittel": "Hurtigruta Carglass",
+   "beskrivelse": "Medlemsfordeler: 5 % bonus. 30 % rabatt på ferdig monterte vindusviskere fra Bosch. Medlemspris kr 49 på Glass spray (ordinær pris kr 79). Gratis steinsprutplaster. Gratis lånebil etter avtale. De rengjør førermiljøet, vasker bilens ruter inn- og utvendig",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://fordelerformedlemmer.no/kobbl#2688",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -22431,14 +22502,14 @@
    "verdi": {
     "enhet": "prosent",
     "tall": 10,
-    "opptil": false,
+    "opptil": true,
     "bonus": false
    },
    "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/kobbl#1671",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-c54ad1ce28",
@@ -22727,10 +22798,10 @@
    "programId": "bbl-kobbl",
    "butikker": [],
    "tittel": "Norli.no",
-   "beskrivelse": "8 % bonus. Bonusen gjelder kun ved kjøp på Norli.no etter å ha gått via KOBBL sin Min Side. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "6 % bonus. Bonusen gjelder kun ved kjøp på Norli.no etter å ha gått via KOBBL sin Min Side. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen. Bonusen gjelder ikke på Skolebøker, Fagbøker og …",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 6,
     "opptil": false,
     "bonus": true
    },
@@ -22738,17 +22809,17 @@
    "kategori": "boker",
    "url": "https://fordelerformedlemmer.no/kobbl#2915",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-c0ae935708",
    "programId": "bbl-kobbl",
    "butikker": [],
    "tittel": "Apotekhjem.no",
-   "beskrivelse": "7 % bonus. Gjelder ikke reseptbelagte varer. Bonusen vises på din bonuskonto mellom 30-90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "8 % bonus. Gjelder ikke reseptbelagte varer. Bonusen vises på din bonuskonto mellom 30-90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 7,
+    "tall": 8,
     "opptil": false,
     "bonus": true
    },
@@ -22756,7 +22827,7 @@
    "kategori": "helse",
    "url": "https://fordelerformedlemmer.no/kobbl#2341",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-1ebd2b4cec",
@@ -22784,7 +22855,7 @@
    "beskrivelse": "SPAR OPPTIL 1309,- PÅ DINE 5 FØRSTE MATKASSER",
    "verdi": {
     "enhet": "kroner",
-    "tall": 1299,
+    "tall": 1309,
     "opptil": true,
     "bonus": false
    },
@@ -22792,7 +22863,7 @@
    "kategori": "dagligvarer",
    "url": "https://fordelerformedlemmer.no/kobbl#2521",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-6c2b330ee5",
@@ -22849,24 +22920,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-kobbl-043f386d8f",
-   "programId": "bbl-kobbl",
-   "butikker": [],
-   "tittel": "Amisol.no",
-   "beskrivelse": "3 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 3,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "annet",
-   "url": "https://fordelerformedlemmer.no/kobbl#2919",
-   "førstSett": "2026-12-24",
-   "sistEndret": "2026-12-24"
-  },
-  {
    "id": "bbl-kobbl-d88630a6b3",
    "programId": "bbl-kobbl",
    "butikker": [],
@@ -22884,10 +22937,10 @@
    "programId": "bbl-kobbl",
    "butikker": [],
    "tittel": "Kärcher.no",
-   "beskrivelse": "10 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "7 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 10,
+    "tall": 7,
     "opptil": false,
     "bonus": true
    },
@@ -22895,17 +22948,17 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/kobbl#2942",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-c8363b592b",
    "programId": "bbl-kobbl",
    "butikker": [],
    "tittel": "Lampemesteren.no",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -22913,17 +22966,17 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/kobbl#2916",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-9d630c3471",
    "programId": "bbl-kobbl",
    "butikker": [],
    "tittel": "Lunehjem.no",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -22931,31 +22984,13 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/kobbl#2918",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-a932939765",
    "programId": "bbl-kobbl",
    "butikker": [],
    "tittel": "Makeup Mekka",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 8,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "helse",
-   "url": "https://fordelerformedlemmer.no/kobbl#2917",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
-  },
-  {
-   "id": "bbl-kobbl-733a7fca89",
-   "programId": "bbl-kobbl",
-   "butikker": [],
-   "tittel": "Newport",
    "beskrivelse": "6 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
@@ -22964,10 +22999,28 @@
     "bonus": true
    },
    "pris": null,
+   "kategori": "helse",
+   "url": "https://fordelerformedlemmer.no/kobbl#2917",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-25"
+  },
+  {
+   "id": "bbl-kobbl-733a7fca89",
+   "programId": "bbl-kobbl",
+   "butikker": [],
+   "tittel": "Newport",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 5,
+    "opptil": false,
+    "bonus": true
+   },
+   "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/kobbl#2921",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-kobbl-a674f307b8",
@@ -27309,6 +27362,26 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "bbl-notodden-c852007ed6",
+   "programId": "bbl-notodden",
+   "butikker": [
+    "flisekompaniet"
+   ],
+   "tittel": "Flisekompaniet",
+   "beskrivelse": "5 % bonus på alt av varer og tjenester. 15 % rabatt på fliser og naturstein*. 10 % rabatt på VVS-varer*. 10 % rabatt på verktøy til jobben. Gratis tegnetime. *Rabatt gjelder kun på ordinære varer, ikke fast lavpris eller kampanjevarer.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://fordelerformedlemmer.no/notodden#2982",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
+  },
+  {
    "id": "bbl-notodden-e379f0fc34",
    "programId": "bbl-notodden",
    "butikker": [],
@@ -27327,42 +27400,22 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-notodden-72d7fde18d",
+   "id": "bbl-notodden-5ef18cfafa",
    "programId": "bbl-notodden",
    "butikker": [],
-   "tittel": "Lyreco",
-   "beskrivelse": "Som medlem i NOBO får du 5 % bonus når du handler hos Lyreco sine fysiske butikker. Betal med det samme betalingskortet som du har registrert på Min Side i NOBO. Betal med et kort du har registrert på Min Side hos NOBO. Gjelder både kreditt- og debetkort. Bonusen blir automatisk …",
+   "tittel": "Sportmann",
+   "beskrivelse": "5 % bonus. 10 % rabatt på ordinære varer*. *Rabatten gjelder ikke kampanjevarer eller varer og tjenester som allerede er rabattert eller har en tilbudspris.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 5,
+    "tall": 10,
     "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "hjem",
-   "url": "https://fordelerformedlemmer.no/notodden#2772",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "bbl-notodden-77eca6de40",
-   "programId": "bbl-notodden",
-   "butikker": [
-    "skousen"
-   ],
-   "tittel": "Skousen Hvitevarer",
-   "beskrivelse": "5 % bonus. 15 % rabatt på ordinære priser på lagerførte varer i butikk. Bonus og rabatt gjelder ikke ved betaling i nettbutikk. Viktig informasjon: ️ For å få bonus må du betale med et debetkort som du har registrert på Min Side hos NOBO. ️ Betaler du med et registrert …",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 15,
-    "opptil": true,
     "bonus": false
    },
    "pris": null,
-   "kategori": "hjem",
-   "url": "https://fordelerformedlemmer.no/notodden#1816",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
+   "kategori": "sport",
+   "url": "https://fordelerformedlemmer.no/notodden#2977",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-7dc61c8729",
@@ -27432,26 +27485,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-notodden-e6cab7689f",
-   "programId": "bbl-notodden",
-   "butikker": [
-    "carglass"
-   ],
-   "tittel": "Hurtigruta Carglass",
-   "beskrivelse": "Medlemsfordeler: 5 % bonus. 30 % rabatt på ferdig monterte vindusviskere fra Bosch. Medlemspris kr 49 på Glass spray (ordinær pris kr 79). Gratis steinsprutplaster. Gratis lånebil etter avtale. De rengjør førermiljøet, vasker bilens ruter inn- og utvendig",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 30,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "bil",
-   "url": "https://fordelerformedlemmer.no/notodden#2688",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "bbl-notodden-d41d821582",
    "programId": "bbl-notodden",
    "butikker": [],
@@ -27494,7 +27527,7 @@
    "programId": "bbl-notodden",
    "butikker": [],
    "tittel": "Nextory",
-   "beskrivelse": "5 % bonus hver måned. Velg mellom fem ulike abonnement: Mini 6 uker gratis. (8 uker gratis 1.oktober t.o.m 11. oktober). Deretter kr 89 per måned (10 timer per månad, 1 profil). Standard: 6 uker gratis. (8 uker gratis 1.oktober t.o.m 11. oktober). Deretter kr 139 per måned (en …",
+   "beskrivelse": "5 % bonus hver måned. Velg mellom fem ulike abonnement: Mini 6 uker gratis. Deretter kr 89 per måned (10 timer per månad, 1 profil). Standard: 6 uker gratis. Deretter kr 139 per måned (en profil - 30 timer/mnd). Pluss: 6 uker gratis. Deretter kr 179 per måned (en profil 100 …",
    "verdi": {
     "enhet": "prosent",
     "tall": 5,
@@ -27505,7 +27538,7 @@
    "kategori": "boker",
    "url": "https://fordelerformedlemmer.no/notodden#2460",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-1fa9b1b76e",
@@ -27522,6 +27555,64 @@
    "pris": null,
    "kategori": "sport",
    "url": "https://fordelerformedlemmer.no/notodden#2519",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-notodden-72d7fde18d",
+   "programId": "bbl-notodden",
+   "butikker": [],
+   "tittel": "Lyreco",
+   "beskrivelse": "Som medlem i NOBO får du 5 % bonus når du handler hos Lyreco sine fysiske butikker. Betal med det samme betalingskortet som du har registrert på Min Side i NOBO. Betal med et kort du har registrert på Min Side hos NOBO. Gjelder både kreditt- og debetkort. Bonusen blir automatisk …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 5,
+    "opptil": false,
+    "bonus": true
+   },
+   "pris": null,
+   "kategori": "hjem",
+   "url": "https://fordelerformedlemmer.no/notodden#2772",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-notodden-77eca6de40",
+   "programId": "bbl-notodden",
+   "butikker": [
+    "skousen"
+   ],
+   "tittel": "Skousen Hvitevarer",
+   "beskrivelse": "5 % bonus. 15 % rabatt på ordinære priser på lagerførte varer i butikk. Bonus og rabatt gjelder ikke ved betaling i nettbutikk. Viktig informasjon: ️ For å få bonus må du betale med et debetkort som du har registrert på Min Side hos NOBO. ️ Betaler du med et registrert …",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "hjem",
+   "url": "https://fordelerformedlemmer.no/notodden#1816",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-notodden-e6cab7689f",
+   "programId": "bbl-notodden",
+   "butikker": [
+    "carglass"
+   ],
+   "tittel": "Hurtigruta Carglass",
+   "beskrivelse": "Medlemsfordeler: 5 % bonus. 30 % rabatt på ferdig monterte vindusviskere fra Bosch. Medlemspris kr 49 på Glass spray (ordinær pris kr 79). Gratis steinsprutplaster. Gratis lånebil etter avtale. De rengjør førermiljøet, vasker bilens ruter inn- og utvendig",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 30,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bil",
+   "url": "https://fordelerformedlemmer.no/notodden#2688",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -27556,14 +27647,14 @@
    "verdi": {
     "enhet": "prosent",
     "tall": 10,
-    "opptil": false,
+    "opptil": true,
     "bonus": false
    },
    "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/notodden#1671",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-bf336c2e1e",
@@ -27590,7 +27681,7 @@
     "oris-dental"
    ],
    "tittel": "Oris Dental",
-   "beskrivelse": "5 % bonus på alle behandlinger. 8 % rabatt på tannsjekken og behandlinger. Rabatt gjelder ikke: salgsvarer, spesialistbehandlinger, hygienetillegg og tannteknikerarbeid (tjenester som kjøpes utenfra, f.eks krone, bro, protese, implantatkomponenter, invisalign)",
+   "beskrivelse": "5 % bonus på alle behandlinger. 8 % rabatt på din årlige tannsjekk. Tannsjekken inkluderer: Grundig undersøkelse: Vi undersøker tenner, tannkjøtt og slimhinner. Røntgenbilder: Vi tar nødvendige røntgen for å undersøke om du har hull i tennene eller infeksjoner i munnhulen. Enkel …",
    "verdi": {
     "enhet": "prosent",
     "tall": 8,
@@ -27601,7 +27692,7 @@
    "kategori": "helse",
    "url": "https://fordelerformedlemmer.no/notodden#2518",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-bbf50ea3fd",
@@ -27644,26 +27735,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-notodden-8e980289ec",
-   "programId": "bbl-notodden",
-   "butikker": [
-    "monter"
-   ],
-   "tittel": "Montér",
-   "beskrivelse": "5 % bonus på alt du handler. 5 % rabatt på ordinære varer (Rabatt gjelder ikke nettopriser og kampanjepriser). 10 % rabatt på innerdør, ytterdør, garderobe og peis (bestillingsvarer). Inntil 35 % rabatt på vindu og balkongdør (bestillingsvarer). Husk: Fordelen gjelder kun ved …",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 5,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "bolig",
-   "url": "https://fordelerformedlemmer.no/notodden#1518",
-   "førstSett": "2026-12-24",
-   "sistEndret": "2026-12-24"
-  },
-  {
    "id": "bbl-notodden-dc68a89fd5",
    "programId": "bbl-notodden",
    "butikker": [
@@ -27688,10 +27759,10 @@
    "programId": "bbl-notodden",
    "butikker": [],
    "tittel": "Norli.no",
-   "beskrivelse": "8 % bonus. Bonusen gjelder kun ved kjøp på Norli.no etter å ha gått via NOBO sin Min Side. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "6 % bonus. Bonusen gjelder kun ved kjøp på Norli.no etter å ha gått via NOBO sin Min Side. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen. Bonusen gjelder ikke på Skolebøker, Fagbøker og …",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 6,
     "opptil": false,
     "bonus": true
    },
@@ -27699,17 +27770,17 @@
    "kategori": "boker",
    "url": "https://fordelerformedlemmer.no/notodden#2915",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-61fd73ff89",
    "programId": "bbl-notodden",
    "butikker": [],
    "tittel": "Apotekhjem.no",
-   "beskrivelse": "7 % bonus. Gjelder ikke reseptbelagte varer. Bonusen vises på din bonuskonto mellom 30-90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "8 % bonus. Gjelder ikke reseptbelagte varer. Bonusen vises på din bonuskonto mellom 30-90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 7,
+    "tall": 8,
     "opptil": false,
     "bonus": true
    },
@@ -27717,7 +27788,7 @@
    "kategori": "helse",
    "url": "https://fordelerformedlemmer.no/notodden#2341",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-944e1545fa",
@@ -27745,7 +27816,7 @@
    "beskrivelse": "SPAR OPPTIL 1309,- PÅ DINE 5 FØRSTE MATKASSER",
    "verdi": {
     "enhet": "kroner",
-    "tall": 1299,
+    "tall": 1309,
     "opptil": true,
     "bonus": false
    },
@@ -27753,7 +27824,7 @@
    "kategori": "dagligvarer",
    "url": "https://fordelerformedlemmer.no/notodden#2521",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-76a6bab4f0",
@@ -27792,32 +27863,14 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-notodden-8468ac7bba",
-   "programId": "bbl-notodden",
-   "butikker": [],
-   "tittel": "Amisol.no",
-   "beskrivelse": "3 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 3,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "annet",
-   "url": "https://fordelerformedlemmer.no/notodden#2919",
-   "førstSett": "2026-12-24",
-   "sistEndret": "2026-12-24"
-  },
-  {
    "id": "bbl-notodden-9869f83bfe",
    "programId": "bbl-notodden",
    "butikker": [],
    "tittel": "Kärcher.no",
-   "beskrivelse": "10 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "7 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 10,
+    "tall": 7,
     "opptil": false,
     "bonus": true
    },
@@ -27825,17 +27878,17 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/notodden#2942",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-0bb6ba8608",
    "programId": "bbl-notodden",
    "butikker": [],
    "tittel": "Lampemesteren.no",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -27843,17 +27896,17 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/notodden#2916",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-38484498ea",
    "programId": "bbl-notodden",
    "butikker": [],
    "tittel": "Lunehjem.no",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -27861,31 +27914,13 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/notodden#2918",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-0606562b81",
    "programId": "bbl-notodden",
    "butikker": [],
    "tittel": "Makeup Mekka",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 8,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "helse",
-   "url": "https://fordelerformedlemmer.no/notodden#2917",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
-  },
-  {
-   "id": "bbl-notodden-b315745897",
-   "programId": "bbl-notodden",
-   "butikker": [],
-   "tittel": "Newport",
    "beskrivelse": "6 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
@@ -27894,10 +27929,28 @@
     "bonus": true
    },
    "pris": null,
+   "kategori": "helse",
+   "url": "https://fordelerformedlemmer.no/notodden#2917",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-25"
+  },
+  {
+   "id": "bbl-notodden-b315745897",
+   "programId": "bbl-notodden",
+   "butikker": [],
+   "tittel": "Newport",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 5,
+    "opptil": false,
+    "bonus": true
+   },
+   "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/notodden#2921",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-notodden-dd1696b97f",
@@ -28742,6 +28795,26 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "bbl-aardal-bd186c66ab",
+   "programId": "bbl-aardal",
+   "butikker": [
+    "flisekompaniet"
+   ],
+   "tittel": "Flisekompaniet",
+   "beskrivelse": "5 % bonus på alt av varer og tjenester. 15 % rabatt på fliser og naturstein*. 10 % rabatt på VVS-varer*. 10 % rabatt på verktøy til jobben. Gratis tegnetime. *Rabatt gjelder kun på ordinære varer, ikke fast lavpris eller kampanjevarer.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": true,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "bolig",
+   "url": "https://fordelerformedlemmer.no/aardal#2982",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
+  },
+  {
    "id": "bbl-aardal-b715d81c8c",
    "programId": "bbl-aardal",
    "butikker": [],
@@ -28776,6 +28849,24 @@
    "url": "https://fordelerformedlemmer.no/aardal#2876",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "bbl-aardal-1811e50f7f",
+   "programId": "bbl-aardal",
+   "butikker": [],
+   "tittel": "Sportmann",
+   "beskrivelse": "5 % bonus. 10 % rabatt på ordinære varer*. *Rabatten gjelder ikke kampanjevarer eller varer og tjenester som allerede er rabattert eller har en tilbudspris.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 10,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "sport",
+   "url": "https://fordelerformedlemmer.no/aardal#2977",
+   "førstSett": "2026-12-25",
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-f3bf61abdd",
@@ -28834,6 +28925,24 @@
    "sistEndret": "2026-12-22"
   },
   {
+   "id": "bbl-aardal-9d9fe35863",
+   "programId": "bbl-aardal",
+   "butikker": [],
+   "tittel": "Jaktogfriluft.no",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 5,
+    "opptil": false,
+    "bonus": true
+   },
+   "pris": null,
+   "kategori": "sport",
+   "url": "https://fordelerformedlemmer.no/aardal#2519",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
    "id": "bbl-aardal-dec1bcabe8",
    "programId": "bbl-aardal",
    "butikker": [
@@ -28850,24 +28959,6 @@
    "pris": null,
    "kategori": "bil",
    "url": "https://fordelerformedlemmer.no/aardal#2688",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "bbl-aardal-9d9fe35863",
-   "programId": "bbl-aardal",
-   "butikker": [],
-   "tittel": "Jaktogfriluft.no",
-   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 5,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "sport",
-   "url": "https://fordelerformedlemmer.no/aardal#2519",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -28932,7 +29023,7 @@
    "programId": "bbl-aardal",
    "butikker": [],
    "tittel": "Nextory",
-   "beskrivelse": "5 % bonus hver måned. Velg mellom fem ulike abonnement: Mini 6 uker gratis. (8 uker gratis 1.oktober t.o.m 11. oktober). Deretter kr 89 per måned (10 timer per månad, 1 profil). Standard: 6 uker gratis. (8 uker gratis 1.oktober t.o.m 11. oktober). Deretter kr 139 per måned (en …",
+   "beskrivelse": "5 % bonus hver måned. Velg mellom fem ulike abonnement: Mini 6 uker gratis. Deretter kr 89 per måned (10 timer per månad, 1 profil). Standard: 6 uker gratis. Deretter kr 139 per måned (en profil - 30 timer/mnd). Pluss: 6 uker gratis. Deretter kr 179 per måned (en profil 100 …",
    "verdi": {
     "enhet": "prosent",
     "tall": 5,
@@ -28943,7 +29034,7 @@
    "kategori": "boker",
    "url": "https://fordelerformedlemmer.no/aardal#2460",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-7268aa1770",
@@ -29032,14 +29123,14 @@
    "verdi": {
     "enhet": "prosent",
     "tall": 10,
-    "opptil": false,
+    "opptil": true,
     "bonus": false
    },
    "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/aardal#1671",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-30e36d0abe",
@@ -29106,7 +29197,7 @@
     "oris-dental"
    ],
    "tittel": "Oris Dental",
-   "beskrivelse": "5 % bonus på alle behandlinger. 8 % rabatt på tannsjekken og behandlinger. Rabatt gjelder ikke: salgsvarer, spesialistbehandlinger, hygienetillegg og tannteknikerarbeid (tjenester som kjøpes utenfra, f.eks krone, bro, protese, implantatkomponenter, invisalign)",
+   "beskrivelse": "5 % bonus på alle behandlinger. 8 % rabatt på din årlige tannsjekk. Tannsjekken inkluderer: Grundig undersøkelse: Vi undersøker tenner, tannkjøtt og slimhinner. Røntgenbilder: Vi tar nødvendige røntgen for å undersøke om du har hull i tennene eller infeksjoner i munnhulen. Enkel …",
    "verdi": {
     "enhet": "prosent",
     "tall": 8,
@@ -29117,7 +29208,7 @@
    "kategori": "helse",
    "url": "https://fordelerformedlemmer.no/aardal#2518",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-a0720e7e19",
@@ -29162,10 +29253,10 @@
    "programId": "bbl-aardal",
    "butikker": [],
    "tittel": "Norli.no",
-   "beskrivelse": "8 % bonus. Bonusen gjelder kun ved kjøp på Norli.no etter å ha gått via Boligbyggelaget sin Min Side. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "6 % bonus. Bonusen gjelder kun ved kjøp på Norli.no etter å ha gått via Boligbyggelaget sin Min Side. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen. Bonusen gjelder ikke på Skolebøker, Fagbøker og …",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 6,
     "opptil": false,
     "bonus": true
    },
@@ -29173,17 +29264,17 @@
    "kategori": "boker",
    "url": "https://fordelerformedlemmer.no/aardal#2915",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-08e0c7413e",
    "programId": "bbl-aardal",
    "butikker": [],
    "tittel": "Apotekhjem.no",
-   "beskrivelse": "7 % bonus. Gjelder ikke reseptbelagte varer. Bonusen vises på din bonuskonto mellom 30-90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "8 % bonus. Gjelder ikke reseptbelagte varer. Bonusen vises på din bonuskonto mellom 30-90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 7,
+    "tall": 8,
     "opptil": false,
     "bonus": true
    },
@@ -29191,7 +29282,7 @@
    "kategori": "helse",
    "url": "https://fordelerformedlemmer.no/aardal#2341",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-3766838ae9",
@@ -29201,7 +29292,7 @@
    "beskrivelse": "SPAR OPPTIL 1309,- PÅ DINE 5 FØRSTE MATKASSER",
    "verdi": {
     "enhet": "kroner",
-    "tall": 1299,
+    "tall": 1309,
     "opptil": true,
     "bonus": false
    },
@@ -29209,7 +29300,7 @@
    "kategori": "dagligvarer",
    "url": "https://fordelerformedlemmer.no/aardal#2521",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-6cd4b6e8e7",
@@ -29248,32 +29339,14 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "bbl-aardal-0cc372e957",
-   "programId": "bbl-aardal",
-   "butikker": [],
-   "tittel": "Amisol.no",
-   "beskrivelse": "3 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 3,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "annet",
-   "url": "https://fordelerformedlemmer.no/aardal#2919",
-   "førstSett": "2026-12-24",
-   "sistEndret": "2026-12-24"
-  },
-  {
    "id": "bbl-aardal-d6c777fa54",
    "programId": "bbl-aardal",
    "butikker": [],
    "tittel": "Kärcher.no",
-   "beskrivelse": "10 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "7 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 10,
+    "tall": 7,
     "opptil": false,
     "bonus": true
    },
@@ -29281,17 +29354,17 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/aardal#2942",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-37d1197045",
    "programId": "bbl-aardal",
    "butikker": [],
    "tittel": "Lampemesteren.no",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -29299,17 +29372,17 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/aardal#2916",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-7df037f1b0",
    "programId": "bbl-aardal",
    "butikker": [],
    "tittel": "Lunehjem.no",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
-    "tall": 8,
+    "tall": 5,
     "opptil": false,
     "bonus": true
    },
@@ -29317,31 +29390,13 @@
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/aardal#2918",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-f499301d85",
    "programId": "bbl-aardal",
    "butikker": [],
    "tittel": "Makeup Mekka",
-   "beskrivelse": "8 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 8,
-    "opptil": false,
-    "bonus": true
-   },
-   "pris": null,
-   "kategori": "helse",
-   "url": "https://fordelerformedlemmer.no/aardal#2917",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
-  },
-  {
-   "id": "bbl-aardal-c506cbfbb6",
-   "programId": "bbl-aardal",
-   "butikker": [],
-   "tittel": "Newport",
    "beskrivelse": "6 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
    "verdi": {
     "enhet": "prosent",
@@ -29350,10 +29405,28 @@
     "bonus": true
    },
    "pris": null,
+   "kategori": "helse",
+   "url": "https://fordelerformedlemmer.no/aardal#2917",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-25"
+  },
+  {
+   "id": "bbl-aardal-c506cbfbb6",
+   "programId": "bbl-aardal",
+   "butikker": [],
+   "tittel": "Newport",
+   "beskrivelse": "5 % bonus. Bonusen vises på din bonuskonto mellom 30 - 90 dager etter at vi har mottatt transaksjonen fra butikken grunnet returordningen.",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 5,
+    "opptil": false,
+    "bonus": true
+   },
+   "pris": null,
    "kategori": "hjem",
    "url": "https://fordelerformedlemmer.no/aardal#2921",
    "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-24"
+   "sistEndret": "2026-12-25"
   },
   {
    "id": "bbl-aardal-29aff59726",
@@ -43687,24 +43760,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "stavanger-aftenblad-4e2a83e8c0",
-   "programId": "stavanger-aftenblad",
-   "butikker": [],
-   "tittel": "Fisketorgets signaturrett - fiskesuppe",
-   "beskrivelse": "",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "mat",
-   "url": "https://www.aftenbladet.no/fordel/f/rPmOAA",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "stavanger-aftenblad-1e415e9238",
    "programId": "stavanger-aftenblad",
    "butikker": [],
@@ -43831,24 +43886,6 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "fedrelandsvennen-305bcce829",
-   "programId": "fedrelandsvennen",
-   "butikker": [],
-   "tittel": "Årets kuleste julegave - AquaLAN i høstferien",
-   "beskrivelse": "Kr 1360,- (20 % rabatt)",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "hjem",
-   "url": "https://www.fvn.no/fordel/i/g3W6Pq",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
    "id": "fedrelandsvennen-7834ad75dd",
    "programId": "fedrelandsvennen",
    "butikker": [],
@@ -43863,6 +43900,24 @@
    "pris": null,
    "kategori": "opplevelser",
    "url": "https://www.fvn.no/fordel/i/2vGOXx",
+   "førstSett": "2026-12-22",
+   "sistEndret": "2026-12-22"
+  },
+  {
+   "id": "fedrelandsvennen-8d1bf93e67",
+   "programId": "fedrelandsvennen",
+   "butikker": [],
+   "tittel": "Skyland Trampolinepark",
+   "beskrivelse": "15% rabatt på hopping og bursdagsfeiringer",
+   "verdi": {
+    "enhet": "prosent",
+    "tall": 15,
+    "opptil": false,
+    "bonus": false
+   },
+   "pris": null,
+   "kategori": "opplevelser",
+   "url": "https://www.fvn.no/fordel/i/q6PvwO",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -43883,24 +43938,6 @@
    "pris": null,
    "kategori": "opplevelser",
    "url": "https://www.fvn.no/fordel/i/gkwdp9",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "fedrelandsvennen-8d1bf93e67",
-   "programId": "fedrelandsvennen",
-   "butikker": [],
-   "tittel": "Skyland Trampolinepark",
-   "beskrivelse": "15% rabatt på hopping og bursdagsfeiringer",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 15,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.fvn.no/fordel/i/q6PvwO",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -43959,11 +43996,13 @@
    "sistEndret": "2026-12-22"
   },
   {
-   "id": "agderposten-989a101dea",
+   "id": "agderposten-29823c6310",
    "programId": "agderposten",
-   "butikker": [],
-   "tittel": "Årets kuleste julegave - AquaLAN i høstferien",
-   "beskrivelse": "Kr 1360,- (20 % rabatt)",
+   "butikker": [
+    "vitensenteret-sorlandet"
+   ],
+   "tittel": "Vitensenteret Sørlandet",
+   "beskrivelse": "Kr 120,- (20% rabatt)",
    "verdi": {
     "enhet": "prosent",
     "tall": 20,
@@ -43971,8 +44010,8 @@
     "bonus": false
    },
    "pris": null,
-   "kategori": "hjem",
-   "url": "https://www.agderposten.no/fordel/i/g3W6Pq",
+   "kategori": "opplevelser",
+   "url": "https://www.agderposten.no/fordel/i/43BOro",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -43991,26 +44030,6 @@
    "pris": null,
    "kategori": "opplevelser",
    "url": "https://www.agderposten.no/fordel/i/q6PvwO",
-   "førstSett": "2026-12-22",
-   "sistEndret": "2026-12-22"
-  },
-  {
-   "id": "agderposten-29823c6310",
-   "programId": "agderposten",
-   "butikker": [
-    "vitensenteret-sorlandet"
-   ],
-   "tittel": "Vitensenteret Sørlandet",
-   "beskrivelse": "Kr 120,- (20% rabatt)",
-   "verdi": {
-    "enhet": "prosent",
-    "tall": 20,
-    "opptil": false,
-    "bonus": false
-   },
-   "pris": null,
-   "kategori": "opplevelser",
-   "url": "https://www.agderposten.no/fordel/i/43BOro",
    "førstSett": "2026-12-22",
    "sistEndret": "2026-12-22"
   },
@@ -51804,6 +51823,582 @@
   }
  ],
  "endringer": [
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "naf-fc0951f587",
+   "programId": "naf",
+   "tittel": "Brilleland: Briller og synsundersøkelse",
+   "før": "opptil 55 %",
+   "etter": "opptil 50 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "obos-544c2fdcf2",
+   "programId": "obos",
+   "tittel": "Samsung Holiday Deals – opptil 60 % rabatt",
+   "før": "opptil 60 %",
+   "etter": null
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-gobb-5979448cca",
+   "programId": "bbl-gobb",
+   "tittel": "Flisekompaniet",
+   "før": null,
+   "etter": "opptil 15 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-gobb-3f57778659",
+   "programId": "bbl-gobb",
+   "tittel": "Sportmann",
+   "før": null,
+   "etter": "10 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-f4e3f9b306",
+   "programId": "bbl-gobb",
+   "tittel": "Nextory",
+   "før": "5 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-a3f8c5846d",
+   "programId": "bbl-gobb",
+   "tittel": "Oris Dental",
+   "før": "8 %",
+   "etter": "8 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-0247b45a42",
+   "programId": "bbl-gobb",
+   "tittel": "Hadeland Glassverk",
+   "før": "10 %",
+   "etter": "opptil 10 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-058d7f7571",
+   "programId": "bbl-gobb",
+   "tittel": "Norli.no",
+   "før": "8 % bonus",
+   "etter": "6 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-253f157952",
+   "programId": "bbl-gobb",
+   "tittel": "Apotekhjem.no",
+   "før": "7 % bonus",
+   "etter": "8 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-d7bb2538f5",
+   "programId": "bbl-gobb",
+   "tittel": "HelloFresh",
+   "før": "opptil 1299 kr",
+   "etter": "opptil 1309 kr"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-gobb-eeed712aa5",
+   "programId": "bbl-gobb",
+   "tittel": "Gjøvik Hockey",
+   "før": null,
+   "etter": "40 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-5ea096f249",
+   "programId": "bbl-gobb",
+   "tittel": "Kärcher.no",
+   "før": "10 % bonus",
+   "etter": "7 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-611aaf86d5",
+   "programId": "bbl-gobb",
+   "tittel": "Lampemesteren.no",
+   "før": "8 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-8afa9352c9",
+   "programId": "bbl-gobb",
+   "tittel": "Lunehjem.no",
+   "før": "8 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-50838c9b3d",
+   "programId": "bbl-gobb",
+   "tittel": "Makeup Mekka",
+   "før": "8 % bonus",
+   "etter": "6 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-gobb-dabe09a387",
+   "programId": "bbl-gobb",
+   "tittel": "Newport",
+   "før": "6 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "bbl-gobb-01d783a73e",
+   "programId": "bbl-gobb",
+   "tittel": "Amisol.no",
+   "før": "3 % bonus",
+   "etter": null
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-kobbl-b36e4d938b",
+   "programId": "bbl-kobbl",
+   "tittel": "Flisekompaniet",
+   "før": null,
+   "etter": "opptil 15 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-kobbl-38f44da5f9",
+   "programId": "bbl-kobbl",
+   "tittel": "Odal Sparebank",
+   "før": null,
+   "etter": "Boliglån: -0,20 %-poeng fra prisliste på boliglån. Sparing, plassering og pensjon: +0,20 %-poeng på BSU og Totalspar. Forsikring: Et godt pakketilbud på forsikringer. Personlig rådgivning: Få hjelp med boliglån, sparing og andre spørsmål om privatøkonomien din. Lokal og … Lokal avtale."
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-kobbl-0551efdcc6",
+   "programId": "bbl-kobbl",
+   "tittel": "Sportmann",
+   "før": null,
+   "etter": "10 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-b80c98f983",
+   "programId": "bbl-kobbl",
+   "tittel": "Nextory",
+   "før": "5 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-bab187aa77",
+   "programId": "bbl-kobbl",
+   "tittel": "Oris Dental",
+   "før": "8 %",
+   "etter": "8 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-54aab4be3f",
+   "programId": "bbl-kobbl",
+   "tittel": "Hadeland Glassverk",
+   "før": "10 %",
+   "etter": "opptil 10 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-780034c89b",
+   "programId": "bbl-kobbl",
+   "tittel": "Norli.no",
+   "før": "8 % bonus",
+   "etter": "6 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-c0ae935708",
+   "programId": "bbl-kobbl",
+   "tittel": "Apotekhjem.no",
+   "før": "7 % bonus",
+   "etter": "8 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-f4f822a9eb",
+   "programId": "bbl-kobbl",
+   "tittel": "HelloFresh",
+   "før": "opptil 1299 kr",
+   "etter": "opptil 1309 kr"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-78ff2b69bf",
+   "programId": "bbl-kobbl",
+   "tittel": "Kärcher.no",
+   "før": "10 % bonus",
+   "etter": "7 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-c8363b592b",
+   "programId": "bbl-kobbl",
+   "tittel": "Lampemesteren.no",
+   "før": "8 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-9d630c3471",
+   "programId": "bbl-kobbl",
+   "tittel": "Lunehjem.no",
+   "før": "8 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-a932939765",
+   "programId": "bbl-kobbl",
+   "tittel": "Makeup Mekka",
+   "før": "8 % bonus",
+   "etter": "6 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-kobbl-733a7fca89",
+   "programId": "bbl-kobbl",
+   "tittel": "Newport",
+   "før": "6 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "bbl-kobbl-043f386d8f",
+   "programId": "bbl-kobbl",
+   "tittel": "Amisol.no",
+   "før": "3 % bonus",
+   "etter": null
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-notodden-c852007ed6",
+   "programId": "bbl-notodden",
+   "tittel": "Flisekompaniet",
+   "før": null,
+   "etter": "opptil 15 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-notodden-5ef18cfafa",
+   "programId": "bbl-notodden",
+   "tittel": "Sportmann",
+   "før": null,
+   "etter": "10 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-2fbc912e80",
+   "programId": "bbl-notodden",
+   "tittel": "Nextory",
+   "før": "5 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-4362c71081",
+   "programId": "bbl-notodden",
+   "tittel": "Hadeland Glassverk",
+   "før": "10 %",
+   "etter": "opptil 10 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-1db6a8ca75",
+   "programId": "bbl-notodden",
+   "tittel": "Oris Dental",
+   "før": "8 %",
+   "etter": "8 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-affb92075e",
+   "programId": "bbl-notodden",
+   "tittel": "Norli.no",
+   "før": "8 % bonus",
+   "etter": "6 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-61fd73ff89",
+   "programId": "bbl-notodden",
+   "tittel": "Apotekhjem.no",
+   "før": "7 % bonus",
+   "etter": "8 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-7a48116d71",
+   "programId": "bbl-notodden",
+   "tittel": "HelloFresh",
+   "før": "opptil 1299 kr",
+   "etter": "opptil 1309 kr"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-9869f83bfe",
+   "programId": "bbl-notodden",
+   "tittel": "Kärcher.no",
+   "før": "10 % bonus",
+   "etter": "7 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-0bb6ba8608",
+   "programId": "bbl-notodden",
+   "tittel": "Lampemesteren.no",
+   "før": "8 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-38484498ea",
+   "programId": "bbl-notodden",
+   "tittel": "Lunehjem.no",
+   "før": "8 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-0606562b81",
+   "programId": "bbl-notodden",
+   "tittel": "Makeup Mekka",
+   "før": "8 % bonus",
+   "etter": "6 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-notodden-b315745897",
+   "programId": "bbl-notodden",
+   "tittel": "Newport",
+   "før": "6 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "bbl-notodden-8e980289ec",
+   "programId": "bbl-notodden",
+   "tittel": "Montér",
+   "før": "5 %",
+   "etter": null
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "bbl-notodden-8468ac7bba",
+   "programId": "bbl-notodden",
+   "tittel": "Amisol.no",
+   "før": "3 % bonus",
+   "etter": null
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-aardal-bd186c66ab",
+   "programId": "bbl-aardal",
+   "tittel": "Flisekompaniet",
+   "før": null,
+   "etter": "opptil 15 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "ny",
+   "rabattId": "bbl-aardal-1811e50f7f",
+   "programId": "bbl-aardal",
+   "tittel": "Sportmann",
+   "før": null,
+   "etter": "10 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-0624608139",
+   "programId": "bbl-aardal",
+   "tittel": "Nextory",
+   "før": "5 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-84dca80c2a",
+   "programId": "bbl-aardal",
+   "tittel": "Hadeland Glassverk",
+   "før": "10 %",
+   "etter": "opptil 10 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-8d8da41109",
+   "programId": "bbl-aardal",
+   "tittel": "Oris Dental",
+   "før": "8 %",
+   "etter": "8 %"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-47c712fe3d",
+   "programId": "bbl-aardal",
+   "tittel": "Norli.no",
+   "før": "8 % bonus",
+   "etter": "6 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-08e0c7413e",
+   "programId": "bbl-aardal",
+   "tittel": "Apotekhjem.no",
+   "før": "7 % bonus",
+   "etter": "8 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-3766838ae9",
+   "programId": "bbl-aardal",
+   "tittel": "HelloFresh",
+   "før": "opptil 1299 kr",
+   "etter": "opptil 1309 kr"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-d6c777fa54",
+   "programId": "bbl-aardal",
+   "tittel": "Kärcher.no",
+   "før": "10 % bonus",
+   "etter": "7 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-37d1197045",
+   "programId": "bbl-aardal",
+   "tittel": "Lampemesteren.no",
+   "før": "8 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-7df037f1b0",
+   "programId": "bbl-aardal",
+   "tittel": "Lunehjem.no",
+   "før": "8 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-f499301d85",
+   "programId": "bbl-aardal",
+   "tittel": "Makeup Mekka",
+   "før": "8 % bonus",
+   "etter": "6 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "endret",
+   "rabattId": "bbl-aardal-c506cbfbb6",
+   "programId": "bbl-aardal",
+   "tittel": "Newport",
+   "før": "6 % bonus",
+   "etter": "5 % bonus"
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "bbl-aardal-0cc372e957",
+   "programId": "bbl-aardal",
+   "tittel": "Amisol.no",
+   "før": "3 % bonus",
+   "etter": null
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "stavanger-aftenblad-4e2a83e8c0",
+   "programId": "stavanger-aftenblad",
+   "tittel": "Fisketorgets signaturrett - fiskesuppe",
+   "før": "20 %",
+   "etter": null
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "fedrelandsvennen-305bcce829",
+   "programId": "fedrelandsvennen",
+   "tittel": "Årets kuleste julegave - AquaLAN i høstferien",
+   "før": "20 %",
+   "etter": null
+  },
+  {
+   "dato": "2026-12-25",
+   "type": "fjernet",
+   "rabattId": "agderposten-989a101dea",
+   "programId": "agderposten",
+   "tittel": "Årets kuleste julegave - AquaLAN i høstferien",
+   "før": "20 %",
+   "etter": null
+  },
   {
    "dato": "2026-12-24",
    "type": "endret",
